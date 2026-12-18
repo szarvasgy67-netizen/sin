@@ -750,7 +750,191 @@
         "Fiziológiai sóhaj (2 gyors belégzés orron át, 1 hosszú kilégzés szájon át) a szimpatikus idegrendszer azonnali megnyugtatására.",
         "Hírfogyasztás korlátozása napi 1×15 percre."
       ]
-    }
+    },
+        {
+      "id": "manipulacio",
+      "name": "Manipuláció / Érzelmi Zsarolás",
+      "latinName": "Manipulatio",
+      "category": "Összetett Bűnök (Társadalmi & Kapcsolati)",
+      "legoIngredients": ["Kevélység (kontrollvágy)", "Hazugság (valóságtorzítás)", "Aggodalmaskodás (félelem a veszteségtől)"],
+      "biblicalRoots": [
+        "1Mózes 3:1–6 (A kígyó manipulációja Évával)",
+        "Bírák 16:15–17 (Delila érzelmi zsarolása Sámsonnal)",
+        "Galata 4:17 (Akik buzgólkodnak értetek, nem jó szándékkal teszik, hanem el akarnak szakítani)"
+      ],
+      "replacesTrueNeed": "A kölcsönös tiszteleten alapuló, szabad beleegyezést és az őszinte kérést helyettesíti a másik ember bűntudatának vagy félelmének kijátszásával.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Tesztoszteron", "Kortizol (az áldozatban)"],
+        "explanation": "A másik ember irányítása és a sikeres megtévesztés ('duper's delight') dopamin- és tesztoszteron-löketet ad a manipulátornak, miközben elaltatja az empátiáért felelős területeket. Az áldozatban pedig folyamatos kortizol-emelkedést és bizonytalanságot (gaslighting-hatást) okoz."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Rejtett szándék",
+          "description": "Egy cél kitűzése, amelyet nem mersz vagy nem akarsz nyíltan felvállalni."
+        },
+        {
+          "step": 2,
+          "phase": "Gyenge pont felmérése",
+          "description": "A másik ember félelmeinek, empátiájának vagy bűntudatának feltérképezése."
+        },
+        {
+          "step": 3,
+          "phase": "Érzelmi csapda / Gaslighting",
+          "description": "A valóság elferdítése ('csak képzelődsz', 'ha szeretnél, megtennéd'), hogy a másik önmagában kételkedjen."
+        },
+        {
+          "step": 4,
+          "phase": "Mérgező függőség",
+          "description": "A valódi szeretet és bizalom teljes pusztulása, a másik fél kimerülése."
+        }
+      ],
+      "modernVersions": [
+        "Gaslighting (a másik valóságérzékelésének módszeres elbizonytalanítása)",
+        "Love bombing (túlzott, gyors rajongás, majd hirtelen érzelmi megvonás)",
+        "Sötét pszichológiai marketing és szektás közösségi nyomásgyakorlás"
+      ],
+      "selfDeceptionShield": "Én csak jót akarok neki, és mivel ő nem látja át a helyzetet, kénytelen vagyok egy kicsit terelgetni a helyes irányba.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "A ti beszédetekben az igen legyen igen, a nem pedig nem; ami ezen felül van, az a gonosztól van.",
+          "reference": "Máté 5:37 (és a szabadság tisztelete: Jelenések 3:20 – 'Íme, az ajtó előtt állok és zörgetek')"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Lemondtunk a titkolt, szégyenletes dolgokról, nem járunk ravaszságban, és nem hamisítjuk meg Isten igéjét.",
+            "reference": "2Korinthus 4:2"
+          },
+          {
+            "author": "1Péter",
+            "quote": "Ne uralkodjatok a rátok bízottakon, hanem legyetek példaképei a nyájnak!",
+            "reference": "1Péter 5:3"
+          }
+        ],
+        "realWorldMechanism": "A manipulatív kontroll folyamatos kognitív terhelést és bizalmatlanságot szül (magas kortizol, alacsony oxitocin). Az őszinte, nyílt kérés és a másik nemet mondási jogának tiszteletben tartása biztonságos kötődést (oxitocin-alapú bizalmat) épít, ami megszünteti a játszmák kényszerét."
+      },
+      "practicalCountermeasures": [
+        "Direkt kérés gyakorlása: utalások és bűntudatkeltés helyett mondd ki egyenesen, mire van szükséged.",
+        "A 'nem' elfogadása: gyakorold, hogy nem sértődsz meg és nem büntetsz hallgatással, ha a másik nemet mond.",
+        "Határhúzás manipulátorral szemben: mindig a tetteket nézd, ne a szavakat, és írásban rögzítsd a megállapodásokat."
+      ]
+    },
+    {
+      "id": "csalas_sikkasztas",
+      "name": "Csalás / Sikkasztás / Lopás",
+      "latinName": "Fraus et Furtum",
+      "category": "Összetett Bűnök (Társadalmi & Kapcsolati)",
+      "legoIngredients": ["Kapzsiság (jogtalan haszon)", "Hazugság (bizalom kijátszása)", "Restség (tisztességes munka megkerülése)"],
+      "biblicalRoots": [
+        "2Mózes 20:15 (Ne lopj!)",
+        "Példabeszédek 11:1 (A hamis mérleg utálatos az Úr előtt)",
+        "Lukács 19:8 (Zákeus megtérése és négyszeres kártérítése)"
+      ],
+      "replacesTrueNeed": "A becsületes munka gyümölcsét és az Isten gondviselésébe vetett bizalmat cseréli le gyors, mások megkárosításán alapuló haszonszerzésre.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Adrenalin", "Kortizol"],
+        "explanation": "A 'könnyű pénz' és a szabályok kijátszásának izgalma erős dopamin- és adrenalin-löketet ad (hasonlóan a szerencsejátékhoz), amit a lebukástól való állandó félelem (krónikus kortizol) követ."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Lehetőség és Nyomás",
+          "description": "Anyagi szorultság vagy mohóság találkozása egy ellenőrizetlen kiskapuval."
+        },
+        {
+          "step": 2,
+          "phase": "Az 'Átmeneti kölcsön' önámítás",
+          "description": "A sikkasztó elhiteti magával, hogy 'csak ideiglenesen veszem el, amint bejön a pénz, visszateszem'."
+        },
+        {
+          "step": 3,
+          "phase": "Érzéketlenedés",
+          "description": "Az áldozat elszemélytelenítése ('a cégnek úgyis sok van', 'megérdemli, mert naiv volt')."
+        },
+        {
+          "step": 4,
+          "phase": "Összeomlás és Büntetés",
+          "description": "A hiány lelepleződése, egzisztenciális és morális bukás."
+        }
+      ],
+      "modernVersions": [
+        "Online adathalászat, kriptós 'rug pull' projektek és piramisjátékok",
+        "Munkahelyi sikkasztás, számlagyárak és adócsalás",
+        "Szellemi tulajdon és mások munkájának ellopása (plágium)"
+      ],
+      "selfDeceptionShield": "Csak visszaveszem azt, ami amúgy is járna nekem ennyi munka után – a cég/állam úgysem veszi észre ezt az összeget.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Aki a legkevesebben hű, az a sokon is hű; és aki a legkevesebben hamis, az a sokon is hamis.",
+          "reference": "Lukács 16:10 (és Zákeus jóvátétele: Lukács 19:8)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Aki lopott, többé ne lopjon, hanem inkább dolgozzék, és saját kezével szerezze meg a javakat, hogy legyen mit adnia a szűkölködőnek.",
+            "reference": "Efézus 4:28"
+          }
+        ],
+        "realWorldMechanism": "A tisztességes munka és a jóvátétel megszünteti a rejtőzködés okozta krónikus stresszt (kortizol-csökkenés), a saját erőből elért eredmény pedig tartós, egészséges dopamin- és szerotonin-szintet biztosít a lebukás félelme nélkül."
+      },
+      "practicalCountermeasures": [
+        "Átláthatóság (négy szem elve): pénzügyekben soha ne dolgozz teljes ellenőrzés nélkül.",
+        "Azonnali jóvátétel: ha bármit jogtalanul vettél el (akár munkaidőt vagy tárgyat), térítsd meg.",
+        "Költségvetési fegyelem: ne élj a lehetőségeiden túl, mert a tartozás a sikkasztás leggyakoribb előszobája."
+      ]
+    },
+    {
+      "id": "korrupcio",
+      "name": "Korrupció / Hatalommal való Visszaélés",
+      "latinName": "Corruptio",
+      "category": "Összetett Bűnök (Társadalmi & Kapcsolati)",
+      "legoIngredients": ["Kapzsiság (megvesztegethetőség)", "Képmutatás (törvényesség látszata)", "Kevélység (törvények felett állás)"],
+      "biblicalRoots": [
+        "2Mózes 23:8 (Ajándékot el ne fogadj, mert az ajándék megvakítja a látókat és elferdíti az igazak ügyét)",
+        "Ámósz 5:12 (Elnyomjátok az igazat, váltságdíjat fogadtok el, és a szegényeket elutasítjátok a kapuban)",
+        "Lukács 3:14 (Senkit ne zsaroljatok, ne vádoljatok hamisan, és elégedjetek meg zsoldotokkal)"
+      ],
+      "replacesTrueNeed": "A közösség szolgálatát és az igazságos rendet cseréli le kiváltságokra, lojalitási hálózatokra és személyes meggazdagodásra.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Tesztoszteron", "Dopamin"],
+        "explanation": "A hatalom és a büntetlenség érzése (magas tesztoszteron és dopamin) kutatások szerint fizikailag csökkenti az agy tükörneuron-aktivitását – azaz a korrupt hatalom birtokosa szó szerint képtelenné válik átérezni az átlagemberek szenvedését."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Apró kivételezések",
+          "description": "Baráti szívességek és apró ajándékok elfogadása döntéshozói pozícióban."
+        },
+        {
+          "step": 2,
+          "phase": "Lojalitás az igazság felett",
+          "description": "A szakmai és erkölcsi szempontok feláldozása a belső kör érdekeiért."
+        },
+        {
+          "step": 3,
+          "phase": "Rendszerszintű visszaélés",
+          "description": "A szabályok tudatos úgy alakítása, hogy az a kiváltságosoknak kedvezzen."
+        },
+        {
+          "step": 4,
+          "phase": "Társadalmi bizalomvesztés",
+          "description": "A közösség morális szétzilálódása és a kiszolgáltatottak kifosztása."
+        }
+      ],
+      "modernVersions": [
+        "Kenőpénzek, túlárazott közbeszerzések és mutyik",
+        "Nepotizmus (szakértelem helyett rokonok/barátok pozícióba ültetése)",
+        "Hálapénz és kivételezés az egészségügyben, oktatásban vagy hivatalokban"
+      ],
+      "selfDeceptionShield": "Mindenki így csinálja, ez a rendszer része – ha én nem fogadom el, más úgyis elteszi, legalább jó helyre kerül.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "A pogányok fejedelmei uralkodnak rajtuk... Köztetek azonban ne így legyen, hanem aki naggyá akar lenni köztetek, az legyen a szolgátok!",
+          "reference": "Máté 20:25–26"
+        },
+        "apostlesAdvice": [
+
   ],
   "triggers": [
     {
