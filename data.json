@@ -934,6 +934,158 @@
           "reference": "Máté 20:25–26"
         },
         "apostlesAdvice": [
+          {
+            "author": "Jakab",
+            "quote": "Testvéreim, a mi dicsőséges Urunk Jézus Krisztusba vetett hitetek ne férjen össze a személyválogatással!",
+            "reference": "Jakab 2:1"
+          }
+        ],
+        "realWorldMechanism": "A hatalom okozta empátia-vesztés egyetlen ellenszere a számonkérhetőség és a közvetlen kapcsolat azokkal, akikre a döntéseink hatnak (tükörneuronok újraaktiválása)."
+      },
+      "practicalCountermeasures": [
+        "Ajándék- és szívesség-tilalom: döntési helyzetben utasíts vissza minden olyan juttatást, ami elkötelezne.",
+        "Nyilvános döntési kritériumok: olyan szabályok szerint dönts, amelyeket nyilvánosan is vállalni tudsz.",
+        "Kis dolgokban való feddhetetlenség: ne kérj és ne adj 'soron kívüli' kivételezést."
+      ]
+    },
+    {
+      "id": "eroszak_bantalmazas",
+      "name": "Erőszak / Bántalmazás / Elnyomás",
+      "latinName": "Violentia",
+      "category": "Összetett Bűnök (Társadalmi & Kapcsolati)",
+      "legoIngredients": ["Harag (kontrollálatlan indulat)", "Kevélység (felsőbbrendűség-tudat)", "Manipuláció (félelemkeltés)"],
+      "biblicalRoots": [
+        "1Mózes 4:8 (Káin rátámad Ábelre)",
+        "Zsoltárok 11:5 (Aki erőszakot szeret, azt gyűlöli az Úr)",
+        "Máté 26:52 (Aki fegyvert fog, fegyver által vész el)"
+      ],
+      "replacesTrueNeed": "A belső tehetetlenség feloldását, a biztonságérzetet és a konfliktusok békés rendezését cseréli le a másik fél fizikai vagy lelki megtörésére.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Adrenalin", "Tesztoszteron", "Dopamin (agresszió-jutalom)"],
+        "explanation": "Az extrém adrenalin- és tesztoszteron-löket kikapcsolja az empátiát és a fájdalomérzékelést, miközben egyeseknél a dominancia és a hatalomgyakorlás az agy dopamin-jutalmazó rendszerét is aktiválja (reaktív vagy predátor agresszió)."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Frusztráció vagy Kontrollvesztés",
+          "description": "Tehetetlenség érzése, amelyet az elkövető gyengeségként él meg."
+        },
+        {
+          "step": 2,
+          "phase": "Dehumanizálás",
+          "description": "A másik ember tárgyiasítása vagy ellenségként való beállítása ('megérdemli', 'csak ebből ért')."
+        },
+        {
+          "step": 3,
+          "phase": "Határátlépés (Verbális vagy Fizikai)",
+          "description": "Megfélemlítés, üvöltözés, tárgyak dobálása vagy fizikai bántalmazás."
+        },
+        {
+          "step": 4,
+          "phase": "Trauma és Láncreakció",
+          "description": "Az áldozat maradandó sérülése, miközben az elkövetőben is rögzül az erőszakos mintázat."
+        }
+      ],
+      "modernVersions": [
+        "Családon belüli fizikai, verbális és gazdasági bántalmazás",
+        "Iskolai és munkahelyi zaklatás (bullying / mobbing)",
+        "Online gyűlöletkampányok és fizikai erőszakra buzdítás"
+      ],
+      "selfDeceptionShield": "Ő provokált ki belőlem mindent, nem hagyott más választást – ha rendesen viselkedett volna, nem kellett volna felemelnem a kezem/hangom.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Boldogok a békességszerzők, mert ők Isten fiainak mondatnak.",
+          "reference": "Máté 5:9 (és a kard hüvelybe tétele: Máté 26:52)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Ne győzzön le téged a rossz, hanem te győzd le a jóval a rosszat!",
+            "reference": "Róma 12:21"
+          },
+          {
+            "author": "Kolossé",
+            "quote": "Férjek, szeressétek feleségeteket, és ne legyetek irántuk keserűek (kemények)!",
+            "reference": "Kolossé 3:19"
+          }
+        ],
+        "realWorldMechanism": "Az erőszakos impulzus megszakítása azonnali fizikai távolságtartást igényel, amíg az adrenalin kiürül. Hosszú távon a szomatikus stresszkezelés és az empátia-tréning építi újra a prefrontális kéreg gátló funkcióját az amygdala felett."
+      },
+      "practicalCountermeasures": [
+        "Azonnali 'Time-out': ha érzed, hogy elborul az agyad, azonnal hagyd el a helyiséget legalább 20 percre.",
+        "Zéró tolerancia a verbális agresszióra: a kiabálás és a fenyegetés már a fizikai erőszak előszobája.",
+        "Szakmai segítség és indulatkezelési terápia igénybevétele, ha visszatérő mintázatról van szó."
+      ]
+    },
+    {
+      "id": "ragalmazas_karaktergyilkossag",
+      "name": "Rágalmazás / Pletyka / Karaktergyilkosság",
+      "latinName": "Calumnia",
+      "category": "Összetett Bűnök (Társadalmi & Kapcsolati)",
+      "legoIngredients": ["Irigység (másik lerombolása)", "Kevélység (felsőbbrendűség)", "Hazugság (torzítás)"],
+      "biblicalRoots": [
+        "Jakab 3:5–6 (A nyelv tűz, a gonoszság világa)",
+        "Példabeszédek 16:28 (A rágalmazó elválasztja a jó barátokat is)",
+        "3Mózes 19:16 (Ne járj rágalmazva néped között)"
+      ],
+      "replacesTrueNeed": "A valódi közösségi összetartozást és a saját értékesség megélését cseréli le egy közös ellenségkép kreálására és mások bemocskolására.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Oxitocin (kirekesztő kötődés)"],
+        "explanation": "A titkok megosztása és mások kibeszélése gyors dopamin-izgalmat ad, és hamis 'mi kontra ők' oxitocin-összetartozást hoz létre a pletykálók között, miközben csökkenti a saját szorongásukat."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Kíváncsiság és Ítélkezés",
+          "description": "Egy félreértett helyzet vagy hiba kiszúrása valaki más életében."
+        },
+        {
+          "step": 2,
+          "phase": "'Aggódó' megosztás",
+          "description": "A pletyka becsomagolása ('csak azért mondom el, hogy imádkozzunk érte / tudd, mire számíts')."
+        },
+        {
+          "step": 3,
+          "phase": "Felnagyítás és Torzítás",
+          "description": "A történet minden továbbadásnál egyre sötétebb és valótlanabb lesz."
+        },
+        {
+          "step": 4,
+          "phase": "Becsületrombolás",
+          "description": "Az áldozat társas elszigetelése és jó hírének helyrehozhatatlan tönkretétele."
+        }
+      ],
+      "modernVersions": [
+        "Online lejárató kampányok, kiforgatott képernyőfotók és kontextusból kiragadott idézetek",
+        "Munkahelyi fúrás és háttérben történő intrikálás",
+        "Bulvár- és kibeszélő csoportok a közösségi médiában"
+      ],
+      "selfDeceptionShield": "Én nem pletykálok és nem rágalmazok, csak tényeket közlök – végül is mindenkinek joga van tudni, milyen ember valójában.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Ha vétkezik atyádfia, menj el hozzá, intsd meg négyszemközt!",
+          "reference": "Máté 18:15"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Semmiféle bomlasztó beszéd ne jöjjön ki a szátokon, hanem csak akkor szóljatok, ha az jó a szükséges építésre!",
+            "reference": "Efézus 4:29"
+          },
+          {
+            "author": "Jakab",
+            "quote": "Ne rágalmazzátok egymást, testvéreim!",
+            "reference": "Jakab 4:11"
+          }
+        ],
+        "realWorldMechanism": "Jézus 'négyszemközti' szabálya (Máté 18:15) megszünteti a háromszögelést (triangulációt), amely a legtöbb mérgező közösségi konfliktus forrása. Ha nem beszélsz a másikról a háta mögött, az agyad nem kap jutalmat a kirekesztésből, és valódi problémamegoldásra kényszerül."
+      },
+      "practicalCountermeasures": [
+        "A 'Négyszemközti Szabály': soha ne mondj senkiről olyat a háta mögött, amit nem mondtál már el neki személyesen.",
+        "A Szókratész-szűrő beszélgetés előtt: Igaz-e? Jó-e? Szükséges-e?",
+        "Pletyka-megszakítás: ha valaki másról kezd rosszat mondani, kérdezd meg: 'És ezt vele is megbeszélted már?'"
+      ]
+    }
 
   ],
   "triggers": [
