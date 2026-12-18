@@ -476,6 +476,277 @@
         "2 perces szabály: bármilyen nehéz feladatot csak 2 percig kezdj el – az agy utána már folytatni akarja.",
         "Reggeli telefon-tilalom: ébredés után az első 45 percben ne nyúlj a telefonodhoz.",
         "Napi 1 legfontosabb feladat (MIT) kijelölése és elvégzése még dél előtt."
+      ],
+          {
+      "id": "kepmutatas",
+      "name": "Képmutatás / Ál-szentség",
+      "latinName": "Hypocrisis",
+      "category": "Hitelesség és Látvány",
+      "biblicalRoots": [
+        "Máté 23:27 (Meszelt sírokhoz hasonlítotok)",
+        "Máté 6:1–5 (Vigyázzatok, hogy kegyességeteket ne az emberek előtt gyakoroljátok)",
+        "Lukács 12:1 (Őrizkedjetek a farizeusok kovászától, amely a képmutatás)"
+      ],
+      "replacesTrueNeed": "A valódi belső átalakulást, a sebezhetőséget és a feltétel nélküli elfogadást cseréli le egy gondosan felépített, hibátlan külső álarcra.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Kortizol", "Adrenalin"],
+        "explanation": "A külső elismerés (taps, dicséret, lájkok) azonnali dopamin-jutalmat ad, miközben a lelepleződéstől való állandó félelem krónikus kortizol- és adrenalin-terhelésben (készenléti szorongásban) tartja az idegrendszert."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Külső elvárásokhoz igazodás",
+          "description": "Annak felmérése, hogy milyen viselkedésért jár elismerés a közösségben."
+        },
+        {
+          "step": 2,
+          "phase": "A maszk felvétele",
+          "description": "A belső valóság (kételyek, bűnök, gyengeségek) elrejtése és a 'tökéletes' szerep eljátszása."
+        },
+        {
+          "step": 3,
+          "phase": "Kettős mérce",
+          "description": "Mások szigorú elítélése ugyanazért a hibáért, amit titokban te is elkövetsz."
+        },
+        {
+          "step": 4,
+          "phase": "Identitás-hasadás és Kiégés",
+          "description": "A maszk fenntartása felemészti az összes lelki energiát, és megszűnik a valódi intimitás."
+        }
+      ],
+      "modernVersions": [
+        "Közösségi média kirakat-élet (boldog házasság vagy sikeres vállalkozás eljátszása a csőd szélén)",
+        "Morális pózolás (online felháborodás olyan ügyekben, amelyekért a valóságban semmit nem teszünk)",
+        "Vállalati és intézményi 'greenwashing' / ál-empatikus PR-kommunikáció"
+      ],
+      "selfDeceptionShield": "Nem akarok botrányt okozni vagy rossz példát mutatni másoknak, ezért inkább megtartom magamnak a problémáimat, és mosolygok.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Te pedig amikor imádkozol, menj be a belső szobádba, és ajtódat bezárva imádkozzál Atyádhoz titokban!",
+          "reference": "Máté 6:6 (és a 'gerenda és szálka' elve: Máté 7:3–5)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Jakab",
+            "quote": "Valljátok meg azért egymásnak bűneiteket, és imádkozzatok egymásért, hogy meggyógyuljatok!",
+            "reference": "Jakab 5:16"
+          },
+          {
+            "author": "1János",
+            "quote": "Ha a világosságban járunk... közösségünk van egymással.",
+            "reference": "1János 1:7"
+          }
+        ],
+        "realWorldMechanism": "A titkolózás és a szerepjátszás folyamatos kognitív terhelést (prefrontális fáradtságot) és szimpatikus idegrendszeri stresszt okoz. Az őszinte megvallás egy bizalmi közegben (Jakab 5:16) azonnal leállítja az amygdala riasztását, csökkenti a kortizolt, és oxitocint szabadít fel, ami helyreállítja a biztonságérzetet."
+      },
+      "practicalCountermeasures": [
+        "Bizalmi társ (accountability partner): legalább egy ember az életedben, aki előtt nulla álarcot viselsz.",
+        "A 'titkos jó cselekedet' próbája: tégy valami jót úgy, hogy biztosan ne derüljön ki, te voltál.",
+        "Ítélkezés-szűrő: mielőtt kritizálsz valakit, kérdezd meg: 'Miben csinálom én ugyanezt kicsiben?'"
+      ]
+    },
+    {
+      "id": "hazugsag",
+      "name": "Hazugság / Megtévesztés",
+      "latinName": "Mendacium",
+      "category": "Igazság és Bizalom",
+      "biblicalRoots": [
+        "János 8:44 (Az ördög a hazugság atyja)",
+        "2Mózes 20:16 (Ne tégy hamis tanúbizonyságot)",
+        "Apostolok Cselekedetei 5:1–11 (Anániás és Szafira története)"
+      ],
+      "replacesTrueNeed": "A konfliktusok felvállalását, a felelősségvállalást és a valósággal való szembenézést cseréli le egy kényelmes, rövid távú menekülőútra.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Kortizol", "Adrenalin"],
+        "explanation": "A hazugság kitalálása és észben tartása extrém munkamemória-terhelést okoz a prefrontális kéregben, miközben az amygdala félelmi reakciója (kortizol és adrenalin) folyamatosan aktív marad a lebukás veszélye miatt."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Kényelmetlen valóság",
+          "description": "Egy hiba, mulasztás vagy kellemetlen igazság felmerülése, amelynek következménye lenne."
+        },
+        {
+          "step": 2,
+          "phase": "Kegyes ferdítés / Elhallgatás",
+          "description": "Az igazság apró kozmetikázása ('csak nem mondtam el minden részletet')."
+        },
+        {
+          "step": 3,
+          "phase": "Hazugság-spirál",
+          "description": "Az első hazugság védelmében újabb és újabb fedősztorik gyártása."
+        },
+        {
+          "step": 4,
+          "phase": "Bizalomvesztés és Valóságvesztés",
+          "description": "Már magad sem tudod, kinek mit mondtál, és a környezeted bizalma teljesen megrendül."
+        }
+      ],
+      "modernVersions": [
+        "Féligazságok, 'ghosting' és szándékos félrevezetés a kommunikációban",
+        "Önéletrajzok, sikerek és pénzügyi helyzetek kozmetikázása",
+        "Clickbait és manipulált kontextusú információk terjesztése"
+      ],
+      "selfDeceptionShield": "Nem akartam megbántani az igazsággal, és különben is csak egy apró füllentés volt, amivel senkinek nem ártottam.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "A ti beszédetekben az igen legyen igen, a nem pedig nem; ami ezen felül van, az a gonosztól van.",
+          "reference": "Máté 5:37 (és 'Az igazság szabaddá tesz titeket': János 8:32)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Vessétek le a hazugságot, és mondjatok igazat, ki-ki a felebarátjának, mert egymás tagjai vagyunk.",
+            "reference": "Efézus 4:25"
+          },
+          {
+            "author": "Kolossé",
+            "quote": "Ne hazudjatok egymásnak, mert levetkőztétek a régi embert cselekedeteivel együtt.",
+            "reference": "Kolossé 3:9"
+          }
+        ],
+        "realWorldMechanism": "A kutatások (pl. a Notre Dame Egyetem hazugság-vizsgálatai) igazolják, hogy az őszinteség gyakorlása mérhetően csökkenti a szorongást, a fejfájást és a stresszhormonok szintjét. Az igazmondás felszabadítja az agy kognitív kapacitását, mert nem kell több párhuzamos valóságot fenntartani."
+      },
+      "practicalCountermeasures": [
+        "Azonnali korrekció: ha füllentettél, még aznap mondd ki: 'Bocs, az előbb nem voltam teljesen őszinte, a valóság az, hogy...'",
+        "Szünet tartása válasz előtt: ne hazudj reflexből zavarodban, kérj 5 másodperc gondolkodási időt.",
+        "A 'radikális őszinteség szeretettel' elve: ne bántásból, hanem tisztaságból mondj igazat."
+      ]
+    },
+    {
+      "id": "balvanyimadas",
+      "name": "Bálványimádás / Digitális Függőség",
+      "latinName": "Idolatria",
+      "category": "Figyelem és Elköteleződés",
+      "biblicalRoots": [
+        "2Mózes 20:3–4 (Ne legyenek más isteneid)",
+        "2Mózes 32 (Az aranyborjú imádása)",
+        "1János 5:21 (Gyermekeim, őrizkedjetek a bálványoktól!)"
+      ],
+      "replacesTrueNeed": "Az Istenhez való tartozást, az élet végső értelmét és a belső nyugalmat helyettesíti egy irányíthatónak hitt tárggyal, személlyel vagy képernyővel.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Kortizol"],
+        "explanation": "A változó jutalmazású rendszerek (pl. telefonos értesítések, tőzsdei árfolyamok, közösségi média) kiszámíthatatlan dopamin-löketeket adnak (kaszinó-mechanizmus), miközben a tárgy/eszköz hiánya azonnali kortizol-alapú elvonási szorongást (nomofóbiát) vált ki."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Jó dolog abszolutizálása",
+          "description": "Egy önmagában hasznos eszköz, munka vagy kapcsolat válik az első számú prioritássá."
+        },
+        {
+          "step": 2,
+          "phase": "Figyelem-elvonás",
+          "description": "Minden üres percben és feszült helyzetben automatikusan ehhez nyúlsz vigaszért."
+        },
+        {
+          "step": 3,
+          "phase": "Identitás-összefonódás",
+          "description": "Az önértékelésed és hangulatod teljes mértékben ettől a dologtól függ."
+        },
+        {
+          "step": 4,
+          "phase": "Szolgaság és Kiüresedés",
+          "description": "A bálvány soha nem adja meg a várt nyugalmat, de már képtelen vagy elengedni."
+        }
+      ],
+      "modernVersions": [
+        "Okostelefon- és algoritmus-függőség (a képernyő mint első reggeli és utolsó esti 'oltár')",
+        "Munkamánia és karrier-bálványozás (a teljesítmény mint az egyetlen értékforrás)",
+        "Politikai ideológiák, hírességek vagy sportcsapatok fanatikus követése"
+      ],
+      "selfDeceptionShield": "Nekem csak a munkámhoz és a kapcsolattartáshoz kell állandóan a telefonom, bármikor le tudnám tenni, ha akarnám.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Az Urat, a te Istenedet imádd, és csak neki szolgálj!",
+          "reference": "Máté 4:10 (és 'Ahol a ti kincsetek van, ott lesz a ti szívetek is': Máté 6:21)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Ne szabjátok magatokat e világhoz, hanem változzatok meg értelmetek megújulásával...",
+            "reference": "Róma 12:2"
+          },
+          {
+            "author": "Kolossé",
+            "quote": "Az odafennvalókkal törődjetek, ne a földiekkel!",
+            "reference": "Kolossé 3:2"
+          }
+        ],
+        "realWorldMechanism": "A figyelem neurobiológiailag az agy legértékesebb erőforrása: amire rendszeresen figyelsz, ott erősödnek a szinaptikus kapcsolatok (neuroplaszticitás). A tudatos 'sabbath' (digitális böjt és pihenőnap) megszakítja a kényszeres dopamin-hurkot, és visszaadja a prefrontális kéreg döntési szabadságát."
+      },
+      "practicalCountermeasures": [
+        "Digitális Sabbath: heti egy teljes nap (vagy 24 óra) közösségi média és hírek nélkül.",
+        "Szürkeárnyalatos (grayscale) kijelző bekapcsolása a telefonon, hogy csökkentsd a vizuális dopamin-ingert.",
+        "Idő-audit: nézd meg a képernyőidő-statisztikát, és döntsd el tudatosan, mire adod az életed óráit."
+      ]
+    },
+    {
+      "id": "aggodalmaskodas",
+      "name": "Aggodalmaskodás / Kétségbeesett Félelem",
+      "latinName": "Anxietas",
+      "category": "Bizalom és Jövő",
+      "biblicalRoots": [
+        "Máté 6:25–34 (Ne aggódjatok a holnap miatt!)",
+        "Filippi 4:6–7 (Semmi felől ne aggódjatok, hanem imádságban tárjátok kéréseiteket Isten elé)",
+        "1Péter 5:7 (Minden gondotokat őreá vessétek, mert neki gondja van rátok)"
+      ],
+      "replacesTrueNeed": "A gondviselésbe vetett bizalmat és a jelen pillanat megélését cseréli le a jövő illuzórikus mentális kontrollálására.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Kortizol", "Adrenalin"],
+        "explanation": "A jövőbeli katasztrófák elképzelése (rumináció) ugyanúgy aktiválja az amygdalát és a HPA-tengelyt, mintha valódi fizikai veszélyben lennél. Ez krónikus kortizol-túltengéshez, alvászavarhoz és mentális kimerüléshez vezet."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Bizonytalanság megjelenése",
+          "description": "Egy olyan jövőbeli helyzet felmerülése, amelyre nincs azonnali ráhatásod."
+        },
+        {
+          "step": 2,
+          "phase": "Katasztrofizálás ('Mi lesz, ha...')",
+          "description": "A legrosszabb forgatókönyvek végtelenített lejátszása a fejben."
+        },
+        {
+          "step": 3,
+          "phase": "A kontroll illúziója",
+          "description": "Az a tévhit, hogy ha eleget rágódsz rajta, azzal felkészülsz rá és megelőzöd a bajt."
+        },
+        {
+          "step": 4,
+          "phase": "Bénultság és K hitetlenség",
+          "description": "A jelen örömének elvesztése és a cselekvőképesség beszűkülése."
+        }
+      ],
+      "modernVersions": [
+        "Doomscrolling és 24 órás katasztrófahírek kényszeres követése",
+        "Egészségügyi szorongás (tünetek végtelen keresése az interneten)",
+        "Pénzügyi és gazdasági pánik-tartalmak fogyasztása"
+      ],
+      "selfDeceptionShield": "Én nem aggódom, csak előrelátó és felelősségteljes vagyok – valakinek a legrosszabbra is fel kell készülnie.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Ne aggódjatok tehát a holnap miatt, mert a holnap majd aggódik magáért: elég minden napnak a maga baja.",
+          "reference": "Máté 6:34"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Semmi felől ne aggódjatok, hanem imádságban és könyörgésben mindenkor hálaadással tárjátok fel kéréseiteket Isten előtt!",
+            "reference": "Filippi 4:6"
+          },
+          {
+            "author": "Péter",
+            "quote": "Minden gondotokat őreá vessétek, mert neki gondja van rátok!",
+            "reference": "1Péter 5:7"
+          }
+        ],
+        "realWorldMechanism": "A kognitív viselkedésterápia (CBT) és az idegtudomány igazolja, hogy a gondolatok kiírása vagy hangos kimondása (imádság + hálaadás) áttereli az agyi aktivitást az érzelmi amygdalából a racionális prefrontális kéregbe. A hálaadás pedig biológiailag gátolja a kortizol termelődését."
+      },
+      "practicalCountermeasures": [
+        "Gond-kiszervezés papíron: írd le, mi miatt aggódsz, és válaszd ketté: amin tudsz ma változtatni (tedd meg!), és amin nem (engedd el!).",
+        "Fiziológiai sóhaj (2 gyors belégzés orron át, 1 hosszú kilégzés szájon át) a szimpatikus idegrendszer azonnali megnyugtatására.",
+        "Hírfogyasztás korlátozása napi 1×15 percre."
       ]
     }
   ]
