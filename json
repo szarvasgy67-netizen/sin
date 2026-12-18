@@ -410,6 +410,7 @@
         "Képernyőmentes étkezés: ne egyél tévé vagy telefon előtt, hogy az agyad érzékelje a jóllakottságot."
       ]
     },
+
     {
       "id": "restseg",
       "name": "Restség / Lelki Fáradtság",
@@ -476,8 +477,9 @@
         "2 perces szabály: bármilyen nehéz feladatot csak 2 percig kezdj el – az agy utána már folytatni akarja.",
         "Reggeli telefon-tilalom: ébredés után az első 45 percben ne nyúlj a telefonodhoz.",
         "Napi 1 legfontosabb feladat (MIT) kijelölése és elvégzése még dél előtt."
-      ],
-          {
+      ]
+    },
+    {
       "id": "kepmutatas",
       "name": "Képmutatás / Ál-szentség",
       "latinName": "Hypocrisis",
@@ -519,7 +521,7 @@
         "Morális pózolás (online felháborodás olyan ügyekben, amelyekért a valóságban semmit nem teszünk)",
         "Vállalati és intézményi 'greenwashing' / ál-empatikus PR-kommunikáció"
       ],
-      "selfDeceptionShield": "Nem akarok botrányt okozni vagy rossz példát mutatni másoknak, ezért inkább megtartom magamnak a problémáimat, és mosolygok.",
+      "selfDeceptionShield": "Nem akartam botrányt okozni vagy rossz példát mutatni másoknak, ezért inkább megtartom magamnak a problémáimat, és mosolygok.",
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Te pedig amikor imádkozol, menj be a belső szobádba, és ajtódat bezárva imádkozzál Atyádhoz titokban!",
@@ -748,6 +750,68 @@
         "Fiziológiai sóhaj (2 gyors belégzés orron át, 1 hosszú kilégzés szájon át) a szimpatikus idegrendszer azonnali megnyugtatására.",
         "Hírfogyasztás korlátozása napi 1×15 percre."
       ]
+    }
+  ],
+  "triggers": [
+    {
+      "triggerId": "unatkozom_uresseg",
+      "userFeeling": "Unatkozom / Üresnek érzem magam",
+      "relatedTemptations": ["paraznasag", "torkossag", "restseg", "balvanyimadas"],
+      "whatsHappeningInBrain": "Leesett a dopamin-alapszinted, és az agyad most gyors, olcsó jutalmat keres (görgetés, evés, pornó).",
+      "physiologicalReset": "Állj fel azonnal, igyál meg egy nagy pohár hideg vizet, és csinálj 15 guggolást vagy fekvőtámaszt, hogy megemelkedjen a pulzusod.",
+      "biblicalAnchor": {
+        "quote": "Jól használjátok ki az alkalmas időt, mert a napok gonoszak.",
+        "reference": "Efézus 5:16"
+      },
+      "immediateAction": "Tedd le a telefont egy másik szobába, és végezz el egy 2 perces fizikai feladatot (pl. pakolj el az asztalodról)."
+    },
+    {
+      "triggerId": "duhos_megalazott",
+      "userFeeling": "Dühös vagyok / Megalázva érzem magam",
+      "relatedTemptations": ["harag", "kevelyseg", "hazugsag"],
+      "whatsHappeningInBrain": "Adrenalin és noradrenalin árasztotta el a véredet, ami ideiglenesen kikapcsolta az empátiáért és józan döntésért felelős agyterületedet.",
+      "physiologicalReset": "90 másodperces csend-szabály: ne írj és ne szólalj meg! Végezz 3 fiziológiai sóhajt (két gyors belégzés orron át, egy hosszú kilégzés szájon át).",
+      "biblicalAnchor": {
+        "quote": "Legyen minden ember gyors a hallásra, késedelmes a szólásra, késedelmes a haragra.",
+        "reference": "Jakab 1:19"
+      },
+      "immediateAction": "Írd le egy papírra (ne üzenetbe!), amit érzel, majd tépd össze, mielőtt bármit reagálnál."
+    },
+    {
+      "triggerId": "szorongok_felek",
+      "userFeeling": "Szorongok / Félek a jövőtől vagy a pénzügyektől",
+      "relatedTemptations": ["aggodalmaskodas", "kapzsisag", "hazugsag"],
+      "whatsHappeningInBrain": "Az amygdalád vészjelzést küldött, és a kortizol-szinted az egekben van egy olyan jövőbeli esemény miatt, ami még meg sem történt.",
+      "physiologicalReset": "Moss arcot hideg vízzel (aktiválja a búvárreflexet és a bolygóideget, ami azonnal lassítja a szívverést).",
+      "biblicalAnchor": {
+        "quote": "Minden gondotokat őreá vessétek, mert neki gondja van rátok!",
+        "reference": "1Péter 5:7"
+      },
+      "immediateAction": "Sorolj fel hangosan 3 dolgot a szobában, amit látsz, 2-t amit hallasz, és mondj hálát 1 dologért, amid ma megvan."
+    },
+    {
+      "triggerId": "irigy_kisebbrendu",
+      "userFeeling": "Irigy vagyok / Kevesebbnek érzem magam másoknál",
+      "relatedTemptations": ["irigység", "kevelyseg", "kepmutatas"],
+      "whatsHappeningInBrain": "A társas összehasonlítás miatt csökkent a szerotonin-szinted, és az agyad fenyegetésként éli meg mások sikerét.",
+      "physiologicalReset": "Zárd be az alkalmazást vagy lépj ki a helyzetből, húzd ki magad egyenes háttal, és vegyél 5 mély hasi lélegzetet.",
+      "biblicalAnchor": {
+        "quote": "Mi közöd hozzá? Te kövess engem!",
+        "reference": "János 21:22"
+      },
+      "immediateAction": "Mondj el egy rövid, őszinte jókívánságot (áldást) arra az emberre, akire épp irigy lettél – ez azonnal átkapcsolja az agyadat."
+    },
+    {
+      "triggerId": "maganyos_elutasitott",
+      "userFeeling": "Magányos vagyok / Elutasítva érzem magam",
+      "relatedTemptations": ["paraznasag", "torkossag", "balvanyimadas"],
+      "whatsHappeningInBrain": "Oxitocin-hiányban vagy, és az agyad most gyors dopamin-pótlékkal (evés, képernyő, alkalmi inger) próbálja tompítani a kapcsolódási fájdalmat.",
+      "physiologicalReset": "Tegyél egy 5 perces sétát a friss levegőn képernyő nélkül, vagy ölelj meg valakit / simogass meg egy háziállatot.",
+      "biblicalAnchor": {
+        "quote": "Íme, én veletek vagyok minden napon a világ végezetéig.",
+        "reference": "Máté 28:20"
+      },
+      "immediateAction": "Hívj fel telefonon (ne csak írj!) egy barátot vagy családtagot, és kérdezd meg, hogy van."
     }
   ]
 }
