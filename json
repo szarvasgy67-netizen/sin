@@ -1,0 +1,482 @@
+{
+  "appTitle": "Kísértéstől a Bűnig – Neurobiológiai és Bibliai Iránytű",
+  "version": "1.0.0",
+  "temptations": [
+    {
+      "id": "kevelyseg",
+      "name": "Kevélység / Büszkeség",
+      "latinName": "Superbia",
+      "category": "Énkép és Státusz",
+      "biblicalRoots": [
+        "1Mózes 3:5 (Olyanok lesztek, mint az Isten)",
+        "Lukács 18:11 (A farizeus imája)",
+        "Példabeszédek 16:18 (Az összeomlást kevélység előzi meg)"
+      ],
+      "replacesTrueNeed": "Az isteni elfogadottságot, a feltétel nélküli szeretetet és a belső méltóságot helyettesíti azzal, hogy mások fölé helyezi magát.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Szerotonin", "Tesztoszteron", "Dopamin", "Kortizol"],
+        "explanation": "A társas rangsorban való előrelépés és a dominancia-érzet szerotonin- és tesztoszteron-löketet ad, ami átmenetileg csökkenti a szorongást. A folyamatos külső elismerés hajszolása dopamin-függőséget okoz, miközben a státusz elvesztésétől való félelem magasan tartja a kortizolszintet."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Összehasonlítás",
+          "description": "Mások hibáinak felnagyítása, hogy saját magad nagyobbnak és értékesebbnek lásd."
+        },
+        {
+          "step": 2,
+          "phase": "Önelégültség",
+          "description": "Minden eredmény és tehetség kizárólag saját érdemként való elkönyvelése."
+        },
+        {
+          "step": 3,
+          "phase": "Elzárkózás",
+          "description": "A kritika, a tanács és a segítség elutasítása a sebezhetetlenség hamis illúziója miatt."
+        },
+        {
+          "step": 4,
+          "phase": "Elszigetelődés és Bukás",
+          "description": "Valóságvesztés, kapcsolatok megromlása és törvényszerű összeomlás."
+        }
+      ],
+      "modernVersions": [
+        "Közösségi média kurátorkodás (tökéletesre filterezett életút és 'humblebrag' posztok)",
+        "Virtue signaling (erényfitogtatás és morális felsőbbrendűség kommentháborúkban)",
+        "Önmegváltó 'self-made' kultúra ('nincs szükségem senkire' mentalitás)"
+      ],
+      "selfDeceptionShield": "Én nem vagyok beképzelt, csak reálisan látom, hogy mennyivel magasabb szinten állok másoknál – végül is valakinek képviselnie kell a minőséget.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Aki pedig legnagyobb közöttetek, az legyen a szolgátok.",
+          "reference": "Máté 23:11 (és a lábmosás példája: János 13:14)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Jakab / Péter",
+            "quote": "Isten a kevélyeknek ellenáll, az alázatosoknak pedig kegyelmet ad.",
+            "reference": "Jakab 4:6; 1Péter 5:5"
+          },
+          {
+            "author": "Pál",
+            "quote": "Alázattal különbnek tartsátok egymást magatoknál.",
+            "reference": "Filippi 2:3"
+          }
+        ],
+        "realWorldMechanism": "A státusz-játék elhagyása kikapcsolja az agy fenyegetettség-érzékelőjét (amygdala): ha nem akarsz a csúcson lenni, nem kell rettegned a leeséstől (csökken a kortizol). A tudatos szolgálat pedig a versengő tesztoszteron helyett a kapcsolódásért felelős oxitocint aktiválja."
+      },
+      "practicalCountermeasures": [
+        "Napi tudatos hálaadás: írj le 3 dolgot, amit ajándékba kaptál és nem a saját érdemed.",
+        "Titokban végzett jótett gyakorlása (Máté 6:3), amiről senki nem tud.",
+        "Növekedési szemléletmód (Growth Mindset): a hibát adatként kezeld, ne az értéked csökkenéseként."
+      ]
+    },
+    {
+      "id": "paraznasag",
+      "name": "Paráznaság / Bujaság",
+      "latinName": "Luxuria",
+      "category": "Intimitás és Vágyak",
+      "biblicalRoots": [
+        "2Sámuel 11 (Dávid és Betsabé)",
+        "Példabeszédek 7 (A csábítás anatómiája)",
+        "Máté 5:28 (A szívben elkövetett házasságtörés)"
+      ],
+      "replacesTrueNeed": "A mély, bizalmi intimitást, a valódi kötődést és az érzelmi biztonságot cseréli le gyors, kockázatmentes fizikai és vizuális ingerlésre.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Oxitocin", "Vazopresszin"],
+        "explanation": "A vizuális és újdonság-alapú ingerek extrém dopamincsúcsot okoznak, ami eltompítja az agy jutalomközpontját (deszenzitizáció). Eközben a kötődésért felelős oxitocin és vazopresszin valódi partner helyett egy képernyőhöz vagy alkalmi ingerhez kapcsolódik."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Érzelmi hiányállapot",
+          "description": "Unalom, stressz, magány vagy kimerültség (HALT-állapot) jelentkezése."
+        },
+        {
+          "step": 2,
+          "phase": "A második pillantás",
+          "description": "A figyelem tudatos elidőzése az ingeren és a fantázia beindítása."
+        },
+        {
+          "step": 3,
+          "phase": "Kognitív beszűkülés",
+          "description": "A prefrontális kéreg (józan ítélőképesség) vérellátása csökken, az impulzus átveszi az irányítást."
+        },
+        {
+          "step": 4,
+          "phase": "Szégyen-ciklus",
+          "description": "A tett utáni azonnali dopamin-zuhanás miatti üresség, ami újabb menekülésre és újabb ingerre késztet."
+        }
+      ],
+      "modernVersions": [
+        "Végtelenített pornó- és erotikus algoritmusok (szupernormális ingerek)",
+        "Társkereső appok 'húspiac-mechanizmusa' (végtelen opció illúziója elköteleződés helyett)",
+        "Paraszociális fizetős platformok (OnlyFans), ahol az intimitás illúziója megvásárolható"
+      ],
+      "selfDeceptionShield": "Csak levezetem a napi feszültséget, ez teljesen természetes biológiai szükséglet, és nem ártok vele senkinek.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Ha a jobb szemed megbotránkoztat téged, vájd ki, és vesd el magadtól...",
+          "reference": "Máté 5:29"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Kerüljétek (szó szerint: meneküljetek) a paráznaságot!",
+            "reference": "1Korinthus 6:18"
+          },
+          {
+            "author": "Pál",
+            "quote": "A testet ne gondozzátok úgy, hogy bűnös kívánságok ébredjenek benne.",
+            "reference": "Róma 13:14"
+          }
+        ],
+        "realWorldMechanism": "Jézus radikális képe a modern viselkedéstudományban a 'súrlódás növelése' (friction design). Amint a dopamin-hullám elindul, a józan ész kikapcsol, így akaraterővel már nem lehet győzni. Az egyetlen működő megoldás az ingerforrás fizikai eltávolítása még nyugodt állapotban."
+      },
+      "practicalCountermeasures": [
+        "Környezettervezés: telefon kitiltása a hálószobából és a fürdőszobából.",
+        "HALT-ellenőrzés: mielőtt engednél a vágynak, kérdezd meg: Éhes, Dühös, Magányos vagy Fáradt vagyok?",
+        "Fiziológiai megszakítás: hideg vizes arcmosás vagy 20 fekvőtámasz a bolygóideg és a vérkeringés átállítására."
+      ]
+    },
+    {
+      "id": "kapzsisag",
+      "name": "Kapzsiság / Pénzsóvárság",
+      "latinName": "Avaritia",
+      "category": "Anyagiak és Biztonság",
+      "biblicalRoots": [
+        "Lukács 12:15–21 (A gazdag bolond példázata)",
+        "Máté 6:24 (Nem szolgálhattok Istennek és a mammonnak)",
+        "1Timóteus 6:10 (Minden rossznak gyökere a pénz szerelme)"
+      ],
+      "replacesTrueNeed": "A belső biztonságérzetet és a gondviselésbe vetett bizalmat próbálja anyagi felhalmozással bebiztosítani.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Kortizol"],
+        "explanation": "A dopamin nem a birtokláskor, hanem a szerzés és a nyerés várakozásakor szabadul fel. Emiatt a megszerzett vagyon azonnal elveszíti varázsát, miközben a veszteségtől való félelem állandó kortizol-stresszben tartja a szervezetet."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Hiányérzet és Félelem",
+          "description": "Az az érzés, hogy a jelenlegi tartalékok nem jelentenek elég biztonságot."
+        },
+        {
+          "step": 2,
+          "phase": "A 'Csak még egy kicsit' illúzió",
+          "description": "Egy konkrét anyagi cél kitűzése, amelynek elérése után állítólag megnyugszol."
+        },
+        {
+          "step": 3,
+          "phase": "Célvonal-eltolás",
+          "description": "A cél elérésekor az agy megszokja az új szintet, és azonnal magasabbra teszi a mércét."
+        },
+        {
+          "step": 4,
+          "phase": "Birtoklási rabság",
+          "description": "Már nem te birtoklod a vagyont, hanem a vagyon féltése birtokol téged."
+        }
+      ],
+      "modernVersions": [
+        "Kripto-FOMO, tőzsdei szerencsejáték és sportfogadási appok",
+        "Kényszeres akcióvadászat és felesleges tárgyak halmozása",
+        "Mérgező 'hustle culture' (pihenés nélküli pénzhajsza)"
+      ],
+      "selfDeceptionShield": "Én nem vagyok kapzsi, csak a családom jövőjét akarom bebiztosítani – ha meglesz a következő tízmillió, utána tényleg leállok.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Ne gyűjtsetek magatoknak kincseket a földön... Nézzétek az égi madarakat!",
+          "reference": "Máté 6:19–26"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Megtanultam, hogy azzal, amim van, megelégedjem.",
+            "reference": "Filippi 4:11"
+          },
+          {
+            "author": "Zsidókhoz írt levél",
+            "quote": "Ne legyetek pénzsóvárak, elégedjetek meg azzal, amitek van.",
+            "reference": "Zsidók 13:5"
+          }
+        ],
+        "realWorldMechanism": "A hedonikus adaptációt (a megszokás csapdáját) biológiailag az adakozás töri meg leginkább. A nagylelkű adakozás aktiválja az agy jutalomközpontját (mesolimbikus rendszer) anélkül, hogy újabb szerzési függőséget hozna létre, és csökkenti a szorongást."
+      },
+      "practicalCountermeasures": [
+        "Rendszeres, tervezett adakozás: a bevételed egy fix százalékának elajándékozása megtöri a birtoklási görcsöt.",
+        "24 órás várakozási szabály minden nem létszükségletű vásárlás előtt.",
+        "Havi egyszeri 'semmit nem veszek' hétvége tartása."
+      ]
+    },
+    {
+      "id": "harag",
+      "name": "Harag / Indulat",
+      "latinName": "Ira",
+      "category": "Kapcsolatok és Kontroll",
+      "biblicalRoots": [
+        "1Mózes 4:5–8 (Káin haragja)",
+        "Máté 5:22–24 (A harag és a megbékélés törvénye)",
+        "Jakab 1:19–20 (Az ember haragja nem szolgálja Isten igazságát)"
+      ],
+      "replacesTrueNeed": "Az igazságérzetet, a kontroll visszaszerzését és a belső sérülékenység (félelem, szégyen, tehetetlenség) elfedését helyettesíti támadással.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Adrenalin", "Noradrenalin", "Kortizol"],
+        "explanation": "Az 'üss vagy fuss' reakció azonnal adrenalint és noradrenalint pumpál a vérbe. Ez növeli a pulzust és az izomerőt, de drasztikusan lecsökkenti az empátiáért és a racionális tervezésért felelős prefrontális kéreg aktivitását."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Sérelem vagy Kontrollvesztés",
+          "description": "Valaki megsérti az egódat, az igazságérzetedet vagy akadályoz a célodban."
+        },
+        {
+          "step": 2,
+          "phase": "Igazságos felháborodás",
+          "description": "A düh önigazolása ('nekem van igazam, joga van megkapni a magáét')."
+        },
+        {
+          "step": 3,
+          "phase": "Adrenalin-robbanás",
+          "description": "Impulzív támadás szóban, írásban vagy tettben, empátia nélkül."
+        },
+        {
+          "step": 4,
+          "phase": "Keserűség és Kapcsolatrombolás",
+          "description": "A harag dédelgetése nehezteléssé és krónikus stresszé alakul."
+        }
+      ],
+      "modernVersions": [
+        "'Rage-bait' (dühkeltő) algoritmusok és felháborodásra építő hírfogyasztás",
+        "Kommentháborúk és digitális lincselés (cancel culture)",
+        "Közúti agresszió és otthoni feszültséglevezetés"
+      ],
+      "selfDeceptionShield": "Én nem vagyok indulatos, csak kiállok az igazságért – ha nem szólok be neki keményen, azt hiszi, bármit megtehet.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Előbb békülj ki atyádfiával, és csak azután menj el, és mutasd be áldozatodat!",
+          "reference": "Máté 5:24 (és a 70×7-szeri megbocsátás: Máté 18:22)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Jakab",
+            "quote": "Legyen minden ember gyors a hallásra, késedelmes a szólásra, késedelmes a haragra.",
+            "reference": "Jakab 1:19"
+          },
+          {
+            "author": "Pál",
+            "quote": "A nap le ne menjen a ti haragotokon!",
+            "reference": "Efézus 4:26"
+          }
+        ],
+        "realWorldMechanism": "Az adrenalin-hullám lecsengéséhez biológiailag 90 másodperc kell, ha nem tápláljuk újabb dühös gondolatokkal. Jakab 'késedelmes a szólásra' elve ezt a kémiai hűtési időt kényszeríti ki. Pál 'ne menjen le a nap' szabálya pedig megakadályozza, hogy alvás közben (memóriakonszolidáció) a harag tartós traumává és keserűséggé rögzüljön."
+      },
+      "practicalCountermeasures": [
+        "90 másodperces szabály: dühroham esetén 1,5 percig tilos megszólalni vagy üzenetet küldeni.",
+        "Helyszínváltás: lépj ki a szobából vagy tedd le a telefont, amíg a pulzusod visszaáll.",
+        "Az alapérzelem megnevezése: kérdezd meg magadtól, mi van a düh mögött (félelem, fáradtság vagy megbántottság?)."
+      ]
+    },
+    {
+      "id": "irigység",
+      "name": "Irigység",
+      "latinName": "Invidia",
+      "category": "Összehasonlítás és Önmagunk",
+      "biblicalRoots": [
+        "Máté 20:1–15 (A szőlőmunkások példázata)",
+        "János 21:21–22 (Mi közöd hozzá? Te kövess engem!)",
+        "1Sámuel 18:7–9 (Saul irigysége Dávid iránt)"
+      ],
+      "replacesTrueNeed": "A saját egyedi életút, küldetés és értékesség felismerését cseréli le mások eredményeinek mérésére.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Kortizol", "Szerotonin (csökkenés)"],
+        "explanation": "Mások sikereinek figyelése fenyegetésként hat a társas státuszra, ami kortizol-emelkedést (stresszt) és szerotonin-csökkenést (lehangoltságot, kisebbrendűségi érzést) vált ki."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Külső fókusz",
+          "description": "Mások kirakat-sikereinek figyelése saját életed háttérbe szorításával."
+        },
+        {
+          "step": 2,
+          "phase": "Zéró összegű gondolkodás",
+          "description": "Az a tévhit, hogy a másik sikere tőled vesz el lehetőséget."
+        },
+        {
+          "step": 3,
+          "phase": "Káröröm vagy Bénultság",
+          "description": "Titkos öröm a másik kudarcán, vagy saját cselekvőképességed elvesztése."
+        },
+        {
+          "step": 4,
+          "phase": "Krónikus elégedetlenség",
+          "description": "Képtelenség a saját áldásaid élvezetére."
+        }
+      ],
+      "modernVersions": [
+        "Instagram és TikTok életstílus-összehasonlítási spirál",
+        "LinkedIn szakmai szorongás ('mindenki sikeresebb nálam')",
+        "Ismerősök utazásainak, házának és gyerekeinek méricskélése"
+      ],
+      "selfDeceptionShield": "Nem irigylem tőle, csak igazságtalannak tartom, hogy neki ilyen könnyen összejött minden, miközben én sokkal többet dolgozom.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Vagy a te szemed azért gonosz, mert én jó vagyok? ... Mi közöd hozzá? Te kövess engem!",
+          "reference": "Máté 20:15; János 21:22"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Örüljetek az örülőkkel!",
+            "reference": "Róma 12:15"
+          },
+          {
+            "author": "Jakab",
+            "quote": "Ahol irigység és viszálykodás van, ott zűrzavar és mindenféle gonosz tett található.",
+            "reference": "Jakab 3:16"
+          }
+        ],
+        "realWorldMechanism": "Pál tanácsa ('Örüljetek az örülőkkel') egy tudatos agyi átkapcsolás. Az agy nem tud egyszerre fenyegetettség-módban (irigység) és empátia-módban (tükörneuronok aktiválása) működni. Ha tudatosan jót kívánsz a másiknak, kiveszed magad az áldozat-szerepből és visszaadod a saját kontrollodat."
+      },
+      "practicalCountermeasures": [
+        "Azonnali áldáskívánás: ha valakire irigy leszel, mondj el érte egy rövid, őszinte jókívánságot.",
+        "Közösségi média 'némítás' (mute) minden olyan fiókra, amelyik szorongást kelt benned.",
+        "Önmagadhoz való mérés: csak a tegnapi önmagadhoz hasonlítsd a haladásodat."
+      ]
+    },
+    {
+      "id": "torkossag",
+      "name": "Torkosság / Mértéktelenség",
+      "latinName": "Gula",
+      "category": "Test és Önmegtartóztatás",
+      "biblicalRoots": [
+        "Máté 4:4 (Nemcsak kenyérrel él az ember)",
+        "1Korinthus 6:12 (Ne tegyen engem semmi a maga rabjává)",
+        "Filippi 3:19 (Akiknek istenük a hasuk)"
+      ],
+      "replacesTrueNeed": "Az érzelmi megnyugvást, a szeretetet és a lelki táplálékot próbálja fizikai és digitális túlfogyasztással pótolni.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin", "Endorfin", "Inzulin"],
+        "explanation": "A cukor, a zsír és a gyors digitális ingerek azonnali dopamin- és endorfin-löketet adnak, ami elnyomja a lelki feszültséget. Ezt gyors inzuliningadozás és dopamin-visszaesés követi, ami újabb adag utáni sóvárgást indít el."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Lelki üresség vagy Stressz",
+          "description": "Belső feszültség megjelenése, amelyet nem valódi éhség okoz."
+        },
+        {
+          "step": 2,
+          "phase": "Gyors vigasz keresése",
+          "description": "Azonnali jutalom (étel, ital, sorozat) választása a probléma megoldása helyett."
+        },
+        {
+          "step": 3,
+          "phase": "A teltségérzet figyelmen kívül hagyása",
+          "description": "A fogyasztás folytatása a fizikai szükségleten túl, a zsibbadás eléréséig."
+        },
+        {
+          "step": 4,
+          "phase": "Testi és lelki tompaság",
+          "description": "Energiahiány, bűntudat és az önkontroll gyengülése."
+        }
+      ],
+      "modernVersions": [
+        "Érzelmi evés és ultrafeldolgozott élelmiszerek kényszeres fogyasztása",
+        "'Binge-watching' (éjszakába nyúló sorozatdarálás)",
+        "Túlzott koffein-, energiaital- vagy alkoholfogyasztás stresszkezelésre"
+      ],
+      "selfDeceptionShield": "Egész nap keményen dolgoztam, megérdemlem ezt a kis kényeztetést – majd holnaptól odafigyelek.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Nemcsak kenyérrel él az ember, hanem minden igével, amely Isten szájából származik.",
+          "reference": "Máté 4:4 (és a böjt tanítása: Máté 6:16)"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Minden szabad nekem, de nem minden használ... ne tegyen engem semmi a maga rabjává.",
+            "reference": "1Korinthus 6:12"
+          },
+          {
+            "author": "Pál",
+            "quote": "Megsanyargatom a testemet, és szolgává teszem.",
+            "reference": "1Korinthus 9:27"
+          }
+        ],
+        "realWorldMechanism": "A tudatos böjt és önmegtartóztatás (dopamin-böjt) edzi a prefrontális kérget arra, hogy a test jelzéseire ne automatikus reflexszel reagáljon. Ez helyreállítja a dopamin-receptorok érzékenységét, így újra örömet okoznak az egyszerű dolgok."
+      },
+      "practicalCountermeasures": [
+        "Időszakos böjt vagy heti egy hús-/édességmentes nap az önkontroll edzésére.",
+        "A '20 perces szabály': sóvárgás esetén igyál egy pohár vizet és várj 20 percet, mielőtt eszel.",
+        "Képernyőmentes étkezés: ne egyél tévé vagy telefon előtt, hogy az agyad érzékelje a jóllakottságot."
+      ]
+    },
+    {
+      "id": "restseg",
+      "name": "Restség / Lelki Fáradtság",
+      "latinName": "Acedia",
+      "category": "Cél és Cselekvés",
+      "biblicalRoots": [
+        "Máté 25:14–30 (A talentumok példázata – a rest szolga)",
+        "Példabeszédek 6:9–11 (Meddig fekszel még, te rest?)",
+        "Márk 13:35 (Legyetek éberek!)"
+      ],
+      "replacesTrueNeed": "A céltudatosságot, a növekedést és a felelősségvállalás kockázatát kerüli el azzal, hogy alacsony energiájú pótcselekvésekbe menekül.",
+      "hormonalMechanism": {
+        "primaryHormones": ["Dopamin (alacsony alapszint)"],
+        "explanation": "A krónikus passzivitás és az olcsó digitális ingerek lecsökkentik a dopamin alapszintjét. Emiatt minden valódi erőfeszítés fájdalmasnak tűnik, és az agy kizárólag a nulla energiabefektetéssel járó jutalmakat keresi."
+      },
+      "stepsOfTemptation": [
+        {
+          "step": 1,
+          "phase": "Kudarctól való félelem vagy Túlterheltség",
+          "description": "A feladat nagysága vagy a felelősség súlya miatt érzett bénultság."
+        },
+        {
+          "step": 2,
+          "phase": "Halogatás racionalizálása",
+          "description": "Annak elhitetése, hogy 'majd akkor kezdem el, ha megjön hozzá a kedvem'."
+        },
+        {
+          "step": 3,
+          "phase": "Pótcselekvésbe menekülés",
+          "description": "Órák elégetése céltalan görgetéssel, miközben a valódi feladat ott marad."
+        },
+        {
+          "step": 4,
+          "phase": "Lelki kiüresedés és Bűntudat",
+          "description": "A talentumok elásása, önbecsülés csökkenése és tehetetlenség."
+        }
+      ],
+      "modernVersions": [
+        "Doomscrolling (céltalan, végtelenített görgetés a telefonon)",
+        "Krónikus halogatás és döntésképtelenség",
+        "Videójáték- és szórakozásfüggőség a valódi élet feladatai helyett"
+      ],
+      "selfDeceptionShield": "Most csak feltöltődöm és kipihenem magam, mert túl sokat vállaltam – holnap tiszta fejjel biztosan nekikezdek.",
+      "masterAndDisciplesSolution": {
+        "jesusTeaching": {
+          "quote": "Te gonosz és rest szolga... Jól van, jó és hű szolgám, kevésen voltál hű, sokra bízlak ezután!",
+          "reference": "Máté 25:21–26"
+        },
+        "apostlesAdvice": [
+          {
+            "author": "Pál",
+            "quote": "Jól használjátok ki az alkalmas időt, mert a napok gonoszak.",
+            "reference": "Efézus 5:16"
+          },
+          {
+            "author": "Zsidókhoz írt levél",
+            "quote": "Ne legyetek restek, hanem követői azoknak, akik hit és türelem által öröklik az ígéreteket.",
+            "reference": "Zsidók 6:12"
+          }
+        ],
+        "realWorldMechanism": "A restség legnagyobb csapdája az a hit, hogy a motiváció megelőzi a cselekvést. Neurobiológiailag ez fordítva működik: a dopamin cselekvés közben termelődik. Egy apró, 2 perces fizikai vagy szellemi lépés megtétele beindítja a jutalmazási rendszert és megtöri a bénultságot."
+      },
+      "practicalCountermeasures": [
+        "2 perces szabály: bármilyen nehéz feladatot csak 2 percig kezdj el – az agy utána már folytatni akarja.",
+        "Reggeli telefon-tilalom: ébredés után az első 45 percben ne nyúlj a telefonodhoz.",
+        "Napi 1 legfontosabb feladat (MIT) kijelölése és elvégzése még dél előtt."
+      ]
+    }
+  ]
+}
