@@ -33,8 +33,14 @@ st.divider()
 st.sidebar.header("🔍 Navigáció & Szűrés")
 menu = st.sidebar.radio(
     "Válassz modult:",
-    ["📚 Kísértés Katalógus", "🚨 SOS Vészhelyzeti Megszakító", "🎭 Önámítás-Detektor Kvíz"]
+    [
+        "📚 Kísértés Katalógus",
+        "🗺️ Vizuális Folyamatábra",
+        "🚨 SOS Vészhelyzeti Megszakító",
+        "🎭 Önámítás-Detektor Kvíz"
+    ]
 )
+
 
 # --- 1. MODUL: KATALÓGUS ---
 if menu == "📚 Kísértés Katalógus":
@@ -152,3 +158,83 @@ elif menu == "🎭 Önámítás-Detektor Kvíz":
     if next_btn:
         st.session_state.quiz_item = random.choice(temptations)
         st.rerun()
+# --- 4. MODUL: VIZUÁLIS FOLYAMATÁBRA ---
+elif menu == "🗺️ Vizuális Folyamatábra":
+    st.subheader("🗺️ A Kísértés Anatómiája & Vészfékek (Vizuális Térkép)")
+    st.write("Válassz ki egy kísértést, és nézd meg a lefelé tartó hormonális spirált, valamint a bibliai-idegrendszeri kilépési pontokat:")
+
+    item_names = {t["name"]: t for t in temptations}
+    selected_name = st.selectbox("Vizsgált kísértés kiválasztása:", list(item_names.keys()))
+    item = item_names[selected_name]
+
+    steps = item["stepsOfTemptation"]
+    hormones = ", ".join(item["hormonalMechanism"]["primaryHormones"])
+    jesus_ref = item["masterAndDisciplesSolution"]["jesusTeaching"]["reference"]
+    counter_1 = item["practicalCountermeasures"][0]
+    counter_2 = item["practicalCountermeasures"][1] if len(item["practicalCountermeasures"]) > 1 else counter_1
+
+    # Szövegek tördelése a szebb megjelenésért
+    def wrap_text(text, max_len=36):
+        words = text.split()
+        lines, current = [], ""
+        for w in words:
+            if len(current) + len(w) + 1 <= max_len:
+                current += (" " if current else "") + w
+            else:
+                lines.append(current)
+                current = w
+        if current:
+            lines.append(current)
+        return "\\n".join(lines)
+
+    s1 = wrap_text(f"1. {steps[0]['phase']}: {steps[0]['description']}")
+    s2 = wrap_text(f"2. {steps[1]['phase']}: {steps[1]['description']}")
+    s3 = wrap_text(f"3. {steps[2]['phase']}: {steps[2]['description']}")
+    s4 = wrap_text(f"4. {steps[3]['phase']}: {steps[3]['description']}")
+    shield = wrap_text(f"Önámítás: „{item['selfDeceptionShield']}”")
+    true_need = wrap_text(f"VALÓDI MEGOLDÁS:\\n{item['replacesTrueNeed']}")
+    brake1 = wrap_text(f"🛑 VÉSZFÉK 1 (Inger-szint):\\n{counter_1}")
+    brake2 = wrap_text(f"✝️ VÉSZFÉK 2 ({jesus_ref}):\\n{counter_2}")
+
+    dot_code = f"""
+    digraph TemptationFlow {{
+        rankdir=TB;
+        bgcolor="transparent";
+        node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.12"];
+        edge [fontname="Helvetica", fontsize=10];
+
+        // Piros/Narancs spirál csomópontok
+        step1 [label="{s1}", fillcolor="#FFF3CD", color="#D97706", penwidth=1.5];
+        hormone [label="🧬 Hormonális reakció:\\n{hormones}", shape=ellipse, fillcolor="#FDE8E8", color="#DC2626"];
+        step2 [label="{s2}", fillcolor="#FEE2E2", color="#DC2626", penwidth=1.5];
+        step3 [label="{s3}\\n\\n🎭 {shield}", fillcolor="#FECACA", color="#B91C1C", penwidth=1.5];
+        step4 [label="{s4}", fillcolor="#991B1B", fontcolor="white", color="#7F1D1D", penwidth=2];
+
+        // Zöld megoldási csomópontok
+        escape1 [label="{brake1}", fillcolor="#D1FAE5", color="#059669", penwidth=1.5];
+        escape2 [label="{brake2}", fillcolor="#A7F3D0", color="#047857", penwidth=1.5];
+        victory [label="✅ {true_need}", fillcolor="#065F46", fontcolor="white", color="#064E3B", penwidth=2];
+
+        // Lefelé tartó spirál élek
+        step1 -> hormone [color="#DC2626", style=dashed];
+        hormone -> step2 [color="#DC2626", label=" Dopamin-várakozás"];
+        step2 -> step3 [color="#B91C1C", label=" Józan ész kikapcsol"];
+        step3 -> step4 [color="#7F1D1D", label=" Impulzus győz"];
+        step4 -> step1 [color="#991B1B", style=dotted, label=" Szégyen-ciklus (újraindul)", constraint=false];
+
+        // Zöld kilépési élek (Vészfékek)
+        step2 -> escape1 [color="#059669", penwidth=1.8, label=" Kilépés / Súrlódás"];
+        step3 -> escape2 [color="#047857", penwidth=1.8, label=" Gondolat leleplezése"];
+        escape1 -> victory [color="#059669", penwidth=1.8];
+        escape2 -> victory [color="#047857", penwidth=1.8];
+    }}
+    """
+
+    st.graphviz_chart(dot_code, use_container_width=True)
+
+    # Jelmagyarázat és mélyebb elemzés az ábra alatt
+    col_leg1, col_leg2 = st.columns(2)
+    with col_leg1:
+        st.error("**🔴 Bal oldali útvonal (A Csapda):** A Jakab 1:14–15 szerinti lefelé tartó spirál. Figyeld meg a szaggatott visszacsatoló nyilat alulról felfelé: a tett utáni dopamin-zuhanás és szégyenérzet visszadob az 1. lépésbe.")
+    with col_leg2:
+        st.success("**🟢 Jobb oldali útvonal (A Szabadulás):** Minél korábban (már a 2. lépésnél) húzod be a vészféket, annál kevesebb akaraterőre van szükség, mert a prefrontális kéreg még aktív.")
