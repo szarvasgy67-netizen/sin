@@ -1020,27 +1020,34 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                 "Írd le a cselekvést vagy a helyzetet:",
                 placeholder="Írd ide a konkrét cselekvést, helyzetet vagy belső vívódást..."
             )
+            action_context = st.text_input(
+                "Opcionális helyszín / légkör / időzítés (segít a Vakfolt-Szűrőnek):",
+                placeholder="pl. gyülekezeti alkalom előtt egy kávé mellett, nyugodt és baráti hangnemben..."
+            )
 
             if st.button("3 hang szétválasztása & Csúszka-kiértékelés 🕊️🎚️", type="primary") and user_action:
                 with st.spinner("A válaszforrások, a Harmónia Pontja és az egyensúlyi pozíció elemzése..."):
                     available_pairs = list(VIRTUE_SLIDERS.keys())
+                    context_str = f"\nHelyszín / Légkör / Időzítés: {action_context}" if action_context else "\nHelyszín / Légkör: Nem külön részletezett (ne feltételezz rossz időzítést, ha a szöveg kedves, nyugodt hangnemre utal!)."
+
                     prompt = f"""
                     Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
                     A felhasználó megadott egy konkrét cselekvést, élethelyzetet vagy egy hallott tanítással kapcsolatos reflexiót.
 
                     KÖTELEZŐ TEOLÓGIAI ÉS MÓDSZERTANI ALAPELVEK:
                     1. **Kettős látószög (Ne ragadd ki a kontextusból!):** Soha ne csak a felhasználó belső reakcióját vizsgáld! Mindig vizsgáld meg **egyszerre mindkét oldalt**:
-                       - **A) A külső hatás / tanító / másik fél cselekedete:** Megáll-e a Szentírás (különösen az Újszövetség és a kegyelem evangéliuma) mérlegén? Ha téves tanítás vagy manipuláció történt (pl. újszövetségi hívők fenyegetése a Malakiás-átokkal – Galata 3:13; 2Kor 9:7), mondd ki világosan és tárgyilagosan, hogy a tanítás az adott ponton bibliailag téves volt!
-                       - **B) A felhasználó belső reakciója:** A fenti tények fényében értékeld a felhasználó válaszát! Ha jogos vészjelzést (Red alert) érzett egy téves tanításnál, **ne fogd a múltbeli traumájára vagy túlérzékenységére** – ismerd el, hogy ez egészséges béreai éberség, miközben segítesz elválasztani a téves tanítást a jó szándékú személytől.
+                       - **A) A külső hatás / tanító / másik fél cselekedete:** Megáll-e a Szentírás (különösen az Újszövetség és a kegyelem evangéliuma) mérlegén? Ha téves tanítás vagy manipuláció történt, mondd ki világosan és tárgyilagosan!
+                       - **B) A felhasználó belső reakciója és a helyszín kontextusa:** Figyeld a megadott helyszínt és hangnemet! Ha a felhasználó nyugodt, baráti keretben (pl. kávé mellett) és kedvesen mondta el a kijózanító igazságot, **ne feltételezz rossz időzítést vagy ünneprontást** – ismerd el, hogy a keret és a hangnem is bibliai volt!
                     2. **A Jézusi határvonal:** A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16) bibliai kötelesség, NEM ítélkezés. Az **ítélkezés** (Máté 7:1; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
 
                     Cselekvés / Helyzet / Gondolat: {user_action}
+                    {context_str}
                     {slider_context}
 
                     Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
 
                     ### 0. 🔍 A Helyzet Objektív Mérlege (A külső hatás ÉS a belső válasz együtt)
-                    (Röviden, tárgyilagosan elemezd mindkét oldalt: mi volt a másik fél/tanító szavainak vagy tettének bibliai valóságtartalma, és ehhez képest mennyire volt jogos a te reakciód?)
+                    (Röviden, tárgyilagosan elemezd mindkét oldalt a megadott helyszín és légkör figyelembevételével!)
 
                     ### 1. 🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság)
                     (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a szabadságot, miközben békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
@@ -1050,7 +1057,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
                     ### 3. 🐍 A Démoni befolyás 4 arca (Ellentmondásos támadások)
                     Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
-                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket – akár a téves tanítás igazolásával, akár a józan éberség 'lázadásként' való beállításával?)
+                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket?)
                     - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál hamis bűntudattal szégyenbe zárni és elszigetelni?)
                     - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat vagy a szolgálat örömét kioltani?)
                     - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel vagy átok-félelemmel próbál manipulálni és megbénítani?)
@@ -1058,9 +1065,16 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     ### 4. ⚖️ A Harmónia Pontja (Békesség-szintézis – Kolossé 3:15)
                     (Fogalmazz meg egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést!)
 
-                    VÉGÜL a válasz legeslegvégére illessz be egyetlen JSON blokkot ebben a pontos formátumban, amely megmutatja, melyik erénypár érintett leginkább az alábbiak közül, és hol áll jelenleg a felhasználó a -50 és +50 közötti skálán (FONTOS: ha a felhasználó józanul megkülönbözteti a téves tanítást és a szeretetteljes személyt, miközben szabadon szolgál, az 0 közeli Krisztusi szintézis, NEM negatív szélsőség!):
                     ### 5. 🪞 Vakfolt-Szűrő & Önreflexiós Kontrollkérdés (Zsoltárok 139:23–24)
-                    (Az önigazolási torzítás elkerülése érdekében nézz rá röviden arra is, hogyan láthatta ugyanezt a helyzetet jóindulattal a másik fél vagy egy pártatlan kívülálló, és tegyél fel **egyetlen szelíd, őszinte önvizsgálati kérdést** a felhasználónak a saját belső motívumai vagy stílusa tisztázásához!)
+                    (Vedd figyelembe a megadott helyszínt és hangnemet! Ha nyugodt, baráti keretben hangzott el a mondat, magyarázd meg, miért természetes a másik fél első zavara vagy meglepettsége, majd tegyél fel **egyetlen szelíd, őszinte önvizsgálati kérdést** a felhasználónak a saját belső motívumai tisztázásához!)
+
+                    VÉGÜL a válasz legeslegvégére illessz be egyetlen JSON blokkot ebben a pontos formátumban, amely megmutatja, melyik erénypár érintett leginkább az alábbiak közül, és hol áll jelenleg a felhasználó a -50 és +50 közötti skálán (FONTOS: ha a felhasználó nyugodt keretben, kedvesen és józanul mondta ki az igazságot, az 0 közeli Krisztusi szintézis, NEM szélsőség!):
+                    Választható erénypárok pontos nevei: {available_pairs}
+                    ```json
+                    {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely a helyszínt és mindkét felet figyelembe veszi"}}
+                    ```
+                    """
+
 
                     Választható erénypárok pontos nevei: {available_pairs}
                     ```json
