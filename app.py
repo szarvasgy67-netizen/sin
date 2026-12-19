@@ -517,8 +517,12 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             "outcome": "🛑 **10-es szint – Tragikus végkifejlet:** A bűnbánat (metanoia – visszafordulás Istenhez) helyett a reménytelenségbe menekül."
         }
     ]
+    tab1, tab2, tab3 = st.tabs([
+        "🌡️ Interaktív 1–10-es Skála & Karakterek",
+        "🎯 Játékos Karakter-Diagnózis Kvíz",
+        "🤖 AI Modern Párhuzam & Karakter-Lekérdező"
+    ])
 
-    tab1, tab2 = st.tabs(["🌡️ Interaktív 1–10-es Skála & Karakterek", "🎯 Játékos Karakter-Diagnózis Kvíz"])
 
     # --- TAB 1: INTERAKTÍV SKÁLA ---
     with tab1:
@@ -584,3 +588,75 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             if next_char_btn:
                 st.session_state.char_quiz = random.choice(BIBLICAL_CHARACTERS)
                 st.rerun()
+    # --- TAB 3: AI MODERN PÁRHUZAM & EXTRA BIBLIAI KARAKTER LEKÉRDEZŐ ---
+    with tab3:
+        st.write("Vess össze egy meglévő bibliai karaktert a modern kor archetípusaival, vagy kérdezz le **bármilyen más bibliai szereplőt** ugyanezen az 1–10-es skálán!")
+
+        if "GEMINI_API_KEY" not in st.secrets:
+            st.warning("⚠️ Az élő AI elemzéshez add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets beállításoknál!")
+        else:
+            from google import genai
+            client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+
+            mode_ai = st.radio(
+                "Válassz funkciót:",
+                [
+                    "🔄 Bibliai karakter összevetése modern archetípussal",
+                    "🔎 Extra bibliai karakter elemzése (1–10-es skála)"
+                ],
+                horizontal=True
+            )
+
+            if mode_ai == "🔄 Bibliai karakter összevetése modern archetípussal":
+                char_options = {f"{c['name']} ({c['level']}/10)": c for c in BIBLICAL_CHARACTERS}
+                selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
+                chosen_char = char_options[selected_char_label]
+
+                if st.button("Modern párhuzam generálása 🚀", type="primary"):
+                    with st.spinner("Neurobiológiai és teológiai összevetés készül..."):
+                        prompt = f"""
+                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
+                        Vedd alapul ezt a bibliai karaktert és diagnózist:
+                        - Karakter: {chosen_char['name']} ({chosen_char['ref']})
+                        - Súlyossági szint (1-10): {chosen_char['level']}/10
+                        - Gyökér-kísértés: {chosen_char['root_sin']}
+                        - Bibliai helyzet: {chosen_char['situation']}
+                        - Elemzés: {chosen_char['analysis']}
+
+                        Feladatod:
+                        1. Mutass be egy pontos **21. századi modern karaktert / élethelyzetet**, aki ugyanezen a {chosen_char['level']}/10-es szinten, ugyanezzel a belső mechanizmussal működik (pl. munkahelyi, digitális, családi vagy gyülekezeti közegben).
+                        2. Hasonlítsd össze 3 pontban a bibliai és a modern szereplő **önámító belső monológját** és **hormonális csapdáját**.
+                        3. Írd le, mi a modern ember számára a konkrét **kilépési pont / vészfék** ezen a szinten.
+                        Legyél lényegre törő, mély és gyakorlatias.
+                        """
+                        response = client.models.generate_content(
+                            model="gemini-2.5-flash",
+                            contents=prompt
+                        )
+                        st.markdown(response.text)
+
+            else:
+                custom_char = st.text_input(
+                    "Írj be bármilyen bibliai karaktert (pl. Salamon, Bálám, Eszsau, Tamás, Mária Magdolna, Zákeus, Gedeon):",
+                    placeholder="pl. Salamon király vagy Bálám próféta..."
+                )
+                if st.button("Karakter elemzése az 1–10-es skálán 🔍", type="primary") and custom_char:
+                    with st.spinner(f"{custom_char} életútjának elemzése..."):
+                        prompt = f"""
+                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
+                        Elemezd a következő bibliai karaktert a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján (1 = első szikra/azonnali határhúzás, 3-4 = félelem/pillanatnyi botlás, 5-6 = tudatos határátlépés/önigazolás, 7-8 = lavina-effektus/ideológiai vakság, 9-10 = teljes megkeményedés/pusztítás):
+
+                        Vizsgált karakter: {custom_char}
+
+                        Add meg az eredményt ebben a pontos struktúrában:
+                        - **Bibliai igehelyek:** (pontos hivatkozások)
+                        - **Bűnszint besorolás:** X / 10 (indoklással, miért ezen a szinten állt meg vagy bukott el)
+                        - **Gyökér-kísértés és Hormonális csapda:** (milyen valódi szükségletet helyettesített, és milyen idegrendszeri/hormonális folyamat zajlott benne)
+                        - **Az Önámítás Pajzsa:** (mi lehetett a belső monológja / kifogása)
+                        - **Kimenetel és Fordulópont:** (hogyan tért meg vagy miért keményedett meg, és mi a tanulság a mai hívők számára)
+                        """
+                        response = client.models.generate_content(
+                            model="gemini-2.5-flash",
+                            contents=prompt
+                        )
+                        st.markdown(response.text)
