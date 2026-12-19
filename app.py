@@ -909,12 +909,21 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
                     Cselekvés / Helyzet / Gondolat: {user_action}
 
-                    Add meg a választ pontosan ebben a 3 blokkban, gyakorlatias, bibliailag hű és léleképítő stílusban:
-                    1. **🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság):** (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a gyümölcsök felismerését, miközben szabaddá tesz a félelemtől és békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
-                    2. **🧭 A Lelkiismeret válasza (A belső jelzőrendszer):** (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy a béreai vizsgálódás ne forduljon át végtelen rágódásba vagy hamis bűntudatba.)
-                    3. **🐍 A Démoni befolyás válasza (Hamis vádolás vagy keserűség):** (Hogyan próbálja a sötétség kihasználni ezt a helyzetet – akár azzal, hogy a béreai vizsgálódásra rásüti az „ítélkezés” bélyegét és hamis bűntudatot kelt, akár azzal, hogy keserűségbe és megszállott rágódásba húzza vissza a szívet –, és hogyan kell ezt azonnal visszautasítani?)
-                    """
+                                       Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
 
+                    ### 1. 🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság)
+                    (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a helyreállítást, miközben békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
+
+                    ### 2. 🧭 A Lelkiismeret válasza (A belső jelzőrendszer)
+                    (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy ne csússzon át törvénykező bűntudatba vagy rágódásba.)
+
+                    ### 3. 🐍 A Démoni befolyás 4 arca (Hogyan támad az ellenség ebben a helyzetben?)
+                    Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
+                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket – akár hamis önigazolással, akár a józan éberség 'lázadásként' való beállításával?)
+                    - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál szégyenbe zárni, megbélyegezni és elszigetelni Istentől vagy másoktól?)
+                    - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat, méltóságot vagy életkedvet kioltani – pl. gyűlölettel, keserűséggel vagy önpusztítással?)
+                    - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel vagy katasztrófa-gondolattal próbál megbénítani vagy kapkodó reakcióra kényszeríteni?)
+                    """
                     try:
                         models_to_try = [
                             "gemini-3.1-flash-lite",
