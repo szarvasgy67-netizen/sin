@@ -590,16 +590,20 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 st.rerun()
     # --- TAB 3: AI MODERN PÁRHUZAM & EXTRA BIBLIAI KARAKTER LEKÉRDEZŐ ---
     with tab3:
-        st.write("Vess össze egy meglévő bibliai karaktert a modern kor archetípusaival, vagy kérdezz le **bármilyen más bibliai szereplőt** ugyanezen az 1–10-es skálán!")
+        st.write("Vess össze bibliai és modern karaktereket, vagy kérdezz le **bármilyen szereplőt** ugyanezen az 1–10-es skálán!")
 
-        if "GEMINI_API_KEY" not in st.secrets:
-            st.warning("⚠️ Az élő AI elemzéshez add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets beállításoknál!")
+        # API kulcs lekérése Secrets-ből VAGY oldalsávról
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+        if not api_key:
+            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...")
+
+        if not api_key:
+            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon megjelent mezőbe!")
         else:
             from google import genai
-            client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+            client = genai.Client(api_key=api_key)
 
             def generate_with_fallback(prompt_text):
-                # Későbbi és stabil modellek prioritási listája
                 candidate_models = [
                     "gemini-3-flash-preview",
                     "gemini-3.1-flash-lite-preview",
@@ -608,8 +612,6 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                     "gemini-2.5-flash",
                     "gemini-2.5-pro"
                 ]
-
-                # Élőben elérhető modellek hozzáfűzése tartalékként a fiókból
                 try:
                     for m in client.models.list():
                         m_name = m.name.replace("models/", "")
@@ -634,15 +636,17 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 raise RuntimeError(f"Egyik Gemini modell sem volt elérhető. Utolsó hiba: {last_error}")
 
             mode_ai = st.radio(
-                "Válassz funkciót:",
+                "Válassz elemzési irányt:",
                 [
-                    "🔄 Bibliai karakter összevetése modern archetípussal",
-                    "🔎 Extra bibliai karakter elemzése (1–10-es skála)"
+                    "🔄 Bibliai karakter → Modern archetípus",
+                    "🔎 Extra bibliai karakter elemzése",
+                    "🎭 Ismert személy → Bibliai tükörkép"
                 ],
                 horizontal=True
             )
 
-            if mode_ai == "🔄 Bibliai karakter összevetése modern archetípussal":
+            # 1. MÓD: BIBLIAI -> MODERN
+            if mode_ai == "🔄 Bibliai karakter → Modern archetípus":
                 char_options = {f"{c['name']} ({c['level']}/10)": c for c in BIBLICAL_CHARACTERS}
                 selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
                 chosen_char = char_options[selected_char_label]
@@ -671,7 +675,8 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         except Exception as err:
                             st.error(f"❌ Hiba történt a generálás során: {err}")
 
-            else:
+            # 2. MÓD: EXTRA BIBLIAI KARAKTER
+            elif mode_ai == "🔎 Extra bibliai karakter elemzése":
                 custom_char = st.text_input(
                     "Írj be bármilyen bibliai karaktert (pl. Salamon, Bálám, Eszsau, Tamás, Mária Magdolna, Zákeus, Gedeon):",
                     placeholder="pl. Salamon király vagy Bálám próféta..."
@@ -697,4 +702,43 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                             st.markdown(result_text)
                         except Exception as err:
                             st.error(f"❌ Hiba történt a generálás során: {err}")
+
+            # 3. MÓD: ISMERT SZEMÉLY -> BIBLIAI TÜKÖRKÉP
+            else:
+                col_p1, col_p2 = st.columns([2, 2])
+                with col_p1:
+                    famous_person = st.text_input(
+                        "Írj be egy ismert személyt (történelmi, közéleti, kulturális vagy fiktív karaktert):",
+                        placeholder="pl. Steve Jobs, Napóleon, Elon Musk, II. Erzsébet..."
+                    )
+                with col_p2:
+                    person_context = st.text_input(
+                        "Opcionális fókusz / életszakasz:",
+                        placeholder="pl. a hatalma csúcsán, vagy egy konkrét döntése kapcsán..."
+                    )
+
+                if st.button("Bibliai tükörkép keresése & elemzése 🧭", type="primary") and famous_person:
+                    with st.spinner(f"Bibliai párhuzam keresése ehhez: {famous_person}..."):
+                        context_line = f"Kiemelt kontextus / életszakasz: {person_context}" if person_context else "Általános életút és fő karaktervonások alapján."
+                        prompt = f"""
+                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
+                        A feladatod, hogy a megadott ismert személyhez (objektív, tárgyilagos, nem ítélkező, hanem pszichológiai és lelki dinamikákat elemző módon) hozzárendeld a legpontosabb **bibliai tükörképet (karaktert)** a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján (1 = első szikra/határhúzás, 3-4 = pillanatnyi botlás/félelem, 5-6 = tudatos határátlépés/önigazolás, 7-8 = lavina-effektus/ideológiai vakság, 9-10 = teljes megkeményedés/rendszerszintű pusztítás).
+
+                        Vizsgált ismert személy: {famous_person}
+                        {context_line}
+
+                        Add meg az elemzést ebben a pontos struktúrában:
+                        - **Legpontosabb bibliai tükörkép:** [Bibliai karakter neve + pontos bibliai igehelyek]
+                        - **Bűnszint besorolás:** X / 10 (részletes indoklással, miért pont ezen a szinten találkozik a két életút dinamikája)
+                        - **Közös gyökér-kísértés és Hormonális csapda:** (milyen valódi belső szükségletet próbáltak helyettesíteni, és milyen idegrendszeri/hormonális jutalmazási vagy stressz-kör hajtotta mindkettőjüket)
+                        - **Az Önámítás Pajzsa:** (mi volt a jellemző belső monológ, amivel mindketten igazolták a tetteiket)
+                        - **Kimenetel, Fordulópont és Tanulság:** (hogyan alakult a bibliai karakter sorsa, hol volt a vészfék, és mi ebből a legfontosabb tanulság a mai hívők számára)
+                        """
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
+
 
