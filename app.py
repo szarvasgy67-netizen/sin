@@ -1009,47 +1009,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
             import re
             client = genai.Client(api_key=api_key)
 
-            # Az 1. fülön beállított csúszka kontextusának kiolvasása (ha már használta)
-            prev_pair = st.session_state.get("selected_slider_pair_key", None)
-            prev_val = st.session_state.get("virtue_balance_slider", None)
-            slider_context = ""
-            if prev_pair and prev_val is not None:
-                st.caption(f"🔗 Összekötve az 1. fül csúszkájával: **{prev_pair}** (aktuális pozíció: `{prev_val}`)")
-                slider_context = f"\nA felhasználó az 1. fülön ezt az erénypárt és pozíciót állította be: {prev_pair} -> {prev_val} (-50 = bal szélsőség, 0 = Krisztusi szintézis, +50 = jobb szélsőség)."
-
-            user_action = st.text_area(
-                "Írd le a cselekvést vagy a helyzetet:",
-                placeholder="Írd ide a konkrét cselekvést, helyzetet vagy belső vívódást..."
-            )
-
-            if st.button("3 hang szétválasztása & Csúszka-kiértékelés 🕊️🎚️", type="primary") and user_action:
-                with st.spinner("A válaszforrások, a Harmónia Pontja és az egyensúlyi pozíció elemzése..."):
-                    available_pairs = list(VIRTUE_SLIDERS.keys())
-                    prompt = f"""
-                    Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
-                    A felhasználó megadott egy konkrét cselekvést, élethelyzetet vagy egy hallott tanítással kapcsolatos reflexiót.
-
-                    KÖTELEZŐ TEOLÓGIAI ÉS MÓDSZERTANI ALAPELVEK:
-                    1. **Kettős látószög (Ne ragadd ki a kontextusból!):** Soha ne csak a felhasználó belső reakcióját vizsgáld! Mindig vizsgáld meg **egyszerre mindkét oldalt**:
-                       - **A) A külső hatás / tanító / másik fél cselekedete:** Megáll-e a Szentírás (különösen az Újszövetség és a kegyelem evangéliuma) mérlegén? Ha téves tanítás vagy manipuláció történt (pl. újszövetségi hívők fenyegetése a Malakiás-átokkal – Galata 3:13; 2Kor 9:7), mondd ki világosan és tárgyilagosan, hogy a tanítás az adott ponton bibliailag téves volt!
-                       - **B) A felhasználó belső reakciója:** A fenti tények fényében értékeld a felhasználó válaszát! Ha jogos vészjelzést (Red alert) érzett egy téves tanításnál, **ne fogd a múltbeli traumájára vagy túlérzékenységére** – ismerd el, hogy ez egészséges béreai éberség, miközben segítesz elválasztani a téves tanítást a jó szándékú személytől.
-                    2. **A Jézusi határvonal:** A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16) bibliai kötelesség, NEM ítélkezés. Az **ítélkezés** (Máté 7:1; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
-
-    # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
-    with tab_v2:
-        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát, a **Harmónia Pontját**, és elhelyezi a helyzetedet az **Erény-Egyensúly Csúszkán**!")
-
-        api_key = st.secrets.get("GEMINI_API_KEY", "")
-        if not api_key:
-            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...", key="voice_api_key")
-
-        if not api_key:
-            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon!")
-        else:
-            from google import genai
-            import re
-            client = genai.Client(api_key=api_key)
-
             prev_pair = st.session_state.get("selected_slider_pair_key", None)
             prev_val = st.session_state.get("virtue_balance_slider", None)
             slider_context = ""
@@ -1196,9 +1155,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                         st.warning(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_warn']}")
                     else:
                         st.error(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_extreme']}")
-
-
-
 
 # --- 7. MODUL: RÁGÓDÁS & KESERŰSÉG KALKULÁTOR ---
 elif menu == "🧮 Rágódás & Keserűség Kalkulátor":
