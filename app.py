@@ -73,9 +73,11 @@ menu = st.sidebar.radio(
         "📚 Kísértés Katalógus",
         "🗺️ Vizuális Folyamatábra",
         "🚨 SOS Vészhelyzeti Megszakító",
-        "🎭 Önámítás-Detektor Kvíz"
+        "🎭 Önámítás-Detektor Kvíz",
+        "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek"
     ]
 )
+
 
 # --- 1. MODUL: KATALÓGUS ---
 if menu == "📚 Kísértés Katalógus":
@@ -340,3 +342,245 @@ elif menu == "🗺️ Vizuális Folyamatábra":
         st.error("**🔴 Bal oldali útvonal (A Csapda):** A Jakab 1:14–15 szerinti lefelé tartó spirál. Figyeld meg a szaggatott visszacsatoló nyilat alulról felfelé: a tett utáni dopamin-zuhanás és szégyenérzet visszadob az 1. lépésbe.")
     with col_leg2:
         st.success("**🟢 Jobb oldali útvonal (A Szabadulás):** Minél korábban (már a 2. lépésnél) húzod be a vészféket, annál kevesebb akaraterőre van szükség, mert a prefrontális kéreg még aktív.")
+# --- 5. MODUL: 10-ES BŰNSZINT-MÉRŐ & BIBLIAI KARAKTEREK ---
+elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
+    st.subheader("⚖️ A Bűn Fejlődési Stádiumai (1–10-es Skála) & Bibliai Esettanulmányok")
+    st.markdown("*A Biblia szerint a bűn gyökere minden emberben ott van, de Jakab 1:14–15 alapján a szikrától a teljes megkeményedésig (áttétes pusztításig) különböző szinteken fejlődik.*")
+
+    STAGE_INFO = {
+        (1, 2): {
+            "title": "1–2. szint: A Szikra és az Azonnali Határhúzás (Kísértés fázis)",
+            "color": "success",
+            "brain_and_soul": "Az inger, a hiányérzet vagy a külső nyomás megjelenik, de a prefrontális kéreg (józan döntés) és a lelkiismeret azonnal megálljt parancsol. Még nincs beleegyezés.",
+            "intervention": "🛡️ **Szükséges lépés:** Azonnali kilépés a helyzetből ('menekülés'), környezettervezés és ima."
+        },
+        (3, 4): {
+            "title": "3–4. szint: Elidőzés, Félelem és Pillanatnyi Botlás",
+            "color": "info",
+            "brain_and_soul": "A figyelem megállapodik az ingeren, vagy akut félelem/stressz (adrenalin-pánik) hatására megtörténik a botlás. A lelkiismeret még teljesen él, azonnali a bűnbánat.",
+            "intervention": "⚡ **Szükséges lépés:** Fiziológiai reset, őszinte bűnvallás és a kiváltó érzelmi hiány (HALT) rendezése."
+        },
+        (5, 6): {
+            "title": "5–6. szint: Tudatos Határátlépés és Önigazolás (Bűn fogantatása)",
+            "color": "warning",
+            "brain_and_soul": "A személy már tudatosan alkudozik, saját kiskapukat keres, és működésbe lép az 'Önámítás Pajzsa'. A tett már valós kárt okoz önmagának és másoknak.",
+            "intervention": "🔍 **Szükséges lépés:** Az önámítás leleplezése, elszámoltathatóság (bizalmi társ) és jóvátétel."
+        },
+        (7, 8): {
+            "title": "7–8. szint: 'Lavina-effektus' (Bűn bűnt szül) és Ideológiai Vakság",
+            "color": "error",
+            "brain_and_soul": "Az egyik bűn elfedése újabb, súlyosabb bűnöket szül, vagy a személy már 'szent' ideológiával igazolja a pusztítást. A dopamin- és hatalmi körök beszűkítik az empátiát.",
+            "intervention": "🚨 **Szükséges lépés:** Külső, radikális prófétai szembesítés ('Nátán-pillanat') és mély lelkigondozás."
+        },
+        (9, 10): {
+            "title": "9–10. szint: Teljes Megkeményedés és Áttétes Pusztítás",
+            "color": "error",
+            "brain_and_soul": "A bűn az identitás részévé vált, a lelkiismeret elnémult ('megbélyegzett lelkiismeret' – 1Tim 4:2). Hidegvérű számítás, mások életeinek tönkretétele és az igazság gyűlölete jellemzi.",
+            "intervention": "🛑 **Szükséges lépés:** A környezet azonnali védelme (határhúzás), és imádság a radikális isteni beavatkozásért."
+        }
+    }
+
+    BIBLICAL_CHARACTERS = [
+        {
+            "name": "József (Potifár felesége előtt)",
+            "ref": "1Mózes 39:7–12",
+            "level": 1,
+            "root_sin": "Paráznaság / Bujaság",
+            "situation": "Napi szintű, kitartó csábítás és hatalmi nyomás éri egy olyan helyzetben, ahol senki nem látná, ha engedne.",
+            "analysis": "József nem kezd el alkudozni az elméjében: felismeri a kísértést, kimondja az igazságot ('hogyan követhetném el ezt a nagy gonoszságot?'), és fizikailag kimenekül a szobából.",
+            "outcome": "✅ **Megállt az 1-es szinten:** A bűn nem fogant meg, mert a fizikai távolságtartás megelőzte a hormonális beszűkülést."
+        },
+        {
+            "name": "Jób (A csapások és a fájdalom közepette)",
+            "ref": "Jób 1:20–22; 3:1–26",
+            "level": 2,
+            "root_sin": "Aggodalmaskodás / Kétségbeesett Félelem",
+            "situation": "Minden vagyonát, gyermekeit és egészségét elveszíti; keserűen panaszkodik és megkérdőjelezi saját születését is.",
+            "analysis": "Jób a fájdalom legmélyén is a határnál marad: őszintén kiönti a haragját és értetlenségét Isten előtt, de nem tagadja meg és nem átkozza meg Istent.",
+            "outcome": "✅ **Megállt a 2-es szinten:** A nyers, őszinte panasz Isten felé nem bűn, hanem a hit és a kapcsolat megőrzésének útja."
+        },
+        {
+            "name": "Márta (A vendéglátás és szolgálat közben)",
+            "ref": "Lukács 10:38–42",
+            "level": 3,
+            "root_sin": "Aggodalmaskodás / Irigység",
+            "situation": "Miközben Jézust szolgálja ki, felgyülemlik benne a feszültség, és számonkéri Jézust, amiért Mária nem segít neki.",
+            "analysis": "Jó szándékú szolgálatból indul, de a szorongás és az összehasonlítás miatt neheztelésbe csúszik át. Jézus szelíd szavára azonnal lehullik róla a feszültség.",
+            "outcome": "🔄 **3-as szint – Gyors korrekció:** A lelkiismeret és a Jézussal való közvetlen kapcsolat azonnal helyreállította."
+        },
+        {
+            "name": "Péter apostol (A főpap udvarán)",
+            "ref": "Lukács 22:54–62",
+            "level": 4,
+            "root_sin": "Hazugság / Megtévesztés",
+            "situation": "Jézus elfogása után, életveszélyben és pánikban háromszor is megesküszik rá, hogy nem ismeri a Mestert.",
+            "analysis": "Ez nem előre kitervelt árulás, hanem akut adrenalin- és félelemvezérelt pánikreakció (a 'megfagyás' reflexe). Amint Jézus ránéz, a lelkiismerete azonnal áttöri a félelmet.",
+            "outcome": "🔄 **4-es szint – Mély bűnbánat és helyreállás:** Keserves sírásra fakad, és később Jézus háromszoros kérdése ('Szeretsz-e engem?') teljesen helyreállítja."
+        },
+        {
+            "name": "Jónás próféta (Menekülés és harag Ninive miatt)",
+            "ref": "Jónás 1:1–3; 4:1–9",
+            "level": 4,
+            "root_sin": "Harag / Kevélység",
+            "situation": "Isten parancsával ellentétes irányba hajózik, majd amikor Ninive megtér, haragra gerjed Isten irgalma miatt és halált kíván magának.",
+            "analysis": "Makacs önfejűség és nemzeti büszkeség vezérli, de végig őszinte párbeszédben marad Istennel, aki türelmes kérdésekkel szembesíti az önzésével.",
+            "outcome": "🔄 **4-es szint – Isteni türelem:** A duzzogás és menekülés ellenére nem keményedik meg véglegesen, mert hallgat Isten szavára."
+        },
+        {
+            "name": "Ábrahám és Sára (Hágár története)",
+            "ref": "1Mózes 16:1–6",
+            "level": 5,
+            "root_sin": "Aggodalmaskodás / Manipuláció",
+            "situation": "Évekig várnak az ígéretre, majd türelmetlenségükben saját emberi megoldást ('kiskaput') eszelnek ki Hágáron keresztül.",
+            "analysis": "Az 'Önámítás Pajzsa' klasszikus esete: 'Isten biztosan így akarja segíteni a saját ígéretét.' A tudatos határátlépés azonnal családi viszályhoz és Hágár elűzéséhez vezet.",
+            "outcome": "⚠️ **5-ös szint – Következményekkel járó botlás:** Bár Isten kegyelme megmarad rajtuk, a türelmetlenségből született döntés generációs konfliktust indít el."
+        },
+        {
+            "name": "Mózes (A szikla megütése Meríbánál)",
+            "ref": "4Mózes 20:7–12",
+            "level": 5,
+            "root_sin": "Harag / Kevélység",
+            "situation": "A nép állandó zúgolódása miatt felgyülemlett indulatában ahelyett, hogy szólna a sziklához (ahogy Isten kérte), kétszer ráüt a botjával és magának tulajdonítja a csodát.",
+            "analysis": "Hosszú évek elfojtott frusztrációja robban ki egy pillanat alatt. Nem gonoszságból teszi, de vezetőként nyilvánosan eltorzítja Isten jellemét a nép előtt.",
+            "outcome": "⚠️ **5-ös szint – Súlyos vezetői felelősség:** Megbocsátást nyer, de az engedetlenség miatt nem léphet be az Ígéret Földjére."
+        },
+        {
+            "name": "Sámson (Delila és a határok feszegetése)",
+            "ref": "Bírák 16:4–21",
+            "level": 6,
+            "root_sin": "Paráznaság / Kevélység",
+            "situation": "Újra és újra eljátszik a titkával Delila ölében, elhitelve magával, hogy bármikor lerázza magáról a következményeket.",
+            "analysis": "A bűn fokozatos eltompító hatása: a sorozatos határátlépések miatt észre sem veszi, hogy az Úr ereje már eltávozott tőle.",
+            "outcome": "⚠️ **6-os szint – Fogság és ébredés:** A vakság és a rabság töri meg a kevélységét, és az utolsó imájában tér vissza Istenhez."
+        },
+        {
+            "name": "Anániás és Szafira (A gyülekezeti adomány)",
+            "ref": "Apostolok Cselekedetei 5:1–11",
+            "level": 7,
+            "root_sin": "Képmutatás / Kapzsiság",
+            "situation": "Eladják a birtokukat, a pénz egy részét félreteszik, de a gyülekezet előtt úgy tesznek, mintha a teljes összeget adták volna oda.",
+            "analysis": "Előre megbeszélt, közösségi elismerésre hajtó képmutatás. Nem kötelező mindent odaadniuk, de a 'szent' látszatért hazudnak a Szentléleknek.",
+            "outcome": "🚨 **7-es szint – Azonnali ítélet:** A kezdeti gyülekezet tisztaságának védelmében a megtévesztés azonnal lelepleződik."
+        },
+        {
+            "name": "Dávid király (Betsabé és Uriás)",
+            "ref": "2Sámuel 11:1–27; 12:1–13",
+            "level": 8,
+            "root_sin": "Paráznaság / Korrupció / Erőszak",
+            "situation": "A palota tetejéről meglátja Betsabét, magához viteti, majd amikor teherbe esik, a hűséges férjet, Uriást csellel a frontvonalban megöleti.",
+            "analysis": "A 'lavina-effektus' tankönyvi példája: a szem kívánságából (3) házasságtörés (6), a lebukástól való félelemből pedig előre kitervelt gyilkosság (8) lesz. Nátán próféta példázata azonban áttöri a vakságát.",
+            "outcome": "🔄 **8-as szint – Nátán-pillanat és megtérés:** A Zsoltárok 51 mély bűnbánatában megtörik a szíve, bár a bűn következményei végigkísérik a családját."
+        },
+        {
+            "name": "Saul (Pál apostol megtérése előtt)",
+            "ref": "Apostolok Cselekedetei 8:1–3; 9:1–9",
+            "level": 8,
+            "root_sin": "Erőszak / Kevélység",
+            "situation": "Szent meggyőződéssel, hivatalos felhatalmazással tör be keresztény otthonokba, börtönbe veti a hívőket és helyesli István megkövezését.",
+            "analysis": "Ideológiai megkeményedés: a harag és erőszak vallási buzgalom mögé bújik. Mivel őszintén hiszi, hogy Istennek szolgál, emberi érvek már nem hatnak rá.",
+            "outcome": "⚡ **8-as szint – Damaszkuszi vészfék:** Csak egy közvetlen, radikális isteni beavatkozás (vakság és szembesítés) képes ledönteni az önámítás falát."
+        },
+        {
+            "name": "Káin (Testvérgyilkosság az irigység miatt)",
+            "ref": "1Mózes 4:3–16",
+            "level": 9,
+            "root_sin": "Irigység / Harag / Erőszak",
+            "situation": "Isten nem fogadja el az áldozatát, de előre figyelmezteti: 'az ajtó előtt leselkedik a bűn, de te uralkodj rajta!' Káin mégis megöli Ábelt.",
+            "analysis": "Tudatos elutasítása az önreflexiónak. A tett után sem bűnbánat, hanem cinikus elhárítás ('Őrzője vagyok én az én testvéremnek?') és önsajnálat következik.",
+            "outcome": "🛑 **9-es szint – Megkeményedés és elidegenedés:** Elmegy az Úr színe elől, és a bűn láncreakciója a leszármazottaiban (Lámek) tovább fokozódik."
+        },
+        {
+            "name": "Saul király (Féltékenység Dávidra)",
+            "ref": "1Sámuel 18:6–11; 22:17–19; 28:7",
+            "level": 9,
+            "root_sin": "Irigység / Kevélység / Bálványimádás",
+            "situation": "A kezdeti szerénységből eljut oda, hogy dárdát dob Dávidra, 85 papot lemészároltat, végül pedig halottidézőhöz fordul.",
+            "analysis": "A hatalom és a státusz féltése fokozatosan felemészti a józan eszét. Minden figyelmeztetés után csak ideiglenesen sajnálkozik, de nem változtat.",
+            "outcome": "🛑 **9-es szint – Teljes lelki összeomlás:** A krónikus irigység és paranoia elszigeteli Istentől és az emberektől is."
+        },
+        {
+            "name": "Ahab király és Jezabel (Nábót szőlője)",
+            "ref": "1Királyok 21:1–16",
+            "level": 10,
+            "root_sin": "Kapzsiság / Korrupció / Erőszak",
+            "situation": "Ahab duzzog, mert Nábót nem adja el az ősi örökségét; Jezabel hamis tanúkat bérel fel, megkövezteti Nábótot, és birtokba veszik a szőlőt.",
+            "analysis": "Rendszerszintű, hidegvérű hatalmi visszaélés, korrupció és gyilkosság egyetlen önző vágy kielégítésére. A lelkiismeret teljesen elnémult.",
+            "outcome": "🛑 **10-es szint – Áttétes pusztítás:** A bűn már az egész ország igazságszolgáltását és erkölcsi rendjét megmérgezte."
+        },
+        {
+            "name": "Júdás Iskariótes (Sikkasztás és árulás)",
+            "ref": "János 12:4–6; Máté 26:14–16; 27:3–5",
+            "level": 10,
+            "root_sin": "Csalás / Kapzsiság / Képmutatás",
+            "situation": "Miközben Jézussal jár, rendszeresen lop a közös kasszából, majd 30 ezüstpénzért hidegvérrel elárulja a Mesterét egy csókkal.",
+            "analysis": "Hosszú időn át fenntartott kettős élet (képmutatás + kapzsiság), amely teljesen érzéketlenné tette Jézus szeretetére. Utólag csak kétségbeesett önvádra jut, kegyelemre nem.",
+            "outcome": "🛑 **10-es szint – Tragikus végkifejlet:** A bűnbánat (metanoia – visszafordulás Istenhez) helyett a reménytelenségbe menekül."
+        }
+    ]
+
+    tab1, tab2 = st.tabs(["🌡️ Interaktív 1–10-es Skála & Karakterek", "🎯 Játékos Karakter-Diagnózis Kvíz"])
+
+    # --- TAB 1: INTERAKTÍV SKÁLA ---
+    with tab1:
+        st.write("Húzd a csúszkát **1-től 10-ig**, és nézd meg, hogyan mélyül el a bűn a szívben és az idegrendszerben, valamint kik álltak meg vagy buktak el ezen a szinten a Bibliában:")
+        selected_level = st.slider("Válassz súlyossági / stádium-szintet (1 = első szikra, 10 = teljes megkeményedés):", 1, 10, 4)
+
+        current_stage = None
+        for (low, high), info in STAGE_INFO.items():
+            if low <= selected_level <= high:
+                current_stage = info
+                break
+
+        if current_stage:
+            box_fn = getattr(st, current_stage["color"])
+            box_fn(f"### {current_stage['title']}\n\n**🧠 Mi történik a szívben és az agyban?**\n{current_stage['brain_and_soul']}\n\n{current_stage['intervention']}")
+
+        exact_chars = [c for c in BIBLICAL_CHARACTERS if c["level"] == selected_level]
+        st.markdown(f"#### 📜 Bibliai karakterek pontosan a(z) **{selected_level}. szinten** ({len(exact_chars)} fő):")
+
+        if not exact_chars:
+            st.info("Ezen a pontos számon nincs kiemelt karakter, húzd a csúszkát 1 lépéssel feljebb vagy lejjebb!")
+        else:
+            for char in exact_chars:
+                with st.container(border=True):
+                    st.markdown(f"### 👤 {char['name']} — `{char['ref']}`")
+                    st.caption(f"Gyökér-kísértés: **{char['root_sin']}** | Stádium: **{char['level']} / 10**")
+                    st.write(f"**A helyzet:** {char['situation']}")
+                    st.write(f"**Diagnózis:** {char['analysis']}")
+                    st.markdown(char["outcome"])
+
+    # --- TAB 2: JÁTÉKOS KARAKTER-DIAGNÓZIS KVÍZ ---
+    with tab2:
+        st.write("Olvasd el a bibliai karakter élethelyzetét, és tippeld meg az **1–10-es skálán**, hol tartott a bűn fejlődésének folyamatában!")
+
+        if "char_quiz" not in st.session_state:
+            st.session_state.char_quiz = random.choice(BIBLICAL_CHARACTERS)
+
+        cq = st.session_state.char_quiz
+
+        with st.container(border=True):
+            st.markdown(f"### 👤 {cq['name']} (`{cq['ref']}`)")
+            st.write(f"**Élethelyzet:** {cq['situation']}")
+
+            guess_level = st.slider("Szerinted hányas szinten tartott ezen az 1–10-es skálán?", 1, 10, 5, key="char_guess_slider")
+
+            col_c1, col_c2 = st.columns([1, 4])
+            with col_c1:
+                check_char_btn = st.button("Kiértékelés", type="primary", key="check_char")
+            with col_c2:
+                next_char_btn = st.button("Következő karakter ➡️", key="next_char")
+
+            if check_char_btn:
+                diff = abs(guess_level - cq["level"])
+                if diff == 0:
+                    st.success(f"🎯 **Telitalálat! Pontosan {cq['level']}/10-es szint.**")
+                elif diff == 1:
+                    st.success(f"👍 **Nagyon közel!** A pontos besorolás **{cq['level']}/10** (te {guess_level}-est tippeltél).")
+                else:
+                    st.warning(f"📊 **Eltérés:** A pontos besorolás **{cq['level']}/10** (te {guess_level}-est tippeltél).")
+
+                st.info(f"**Gyökér-kísértés:** {cq['root_sin']}\n\n**Mélyelemzés:** {cq['analysis']}\n\n{cq['outcome']}")
+
+            if next_char_btn:
+                st.session_state.char_quiz = random.choice(BIBLICAL_CHARACTERS)
+                st.rerun()
