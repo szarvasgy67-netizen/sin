@@ -1059,6 +1059,9 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     (Fogalmazz meg egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést!)
 
                     VÉGÜL a válasz legeslegvégére illessz be egyetlen JSON blokkot ebben a pontos formátumban, amely megmutatja, melyik erénypár érintett leginkább az alábbiak közül, és hol áll jelenleg a felhasználó a -50 és +50 közötti skálán (FONTOS: ha a felhasználó józanul megkülönbözteti a téves tanítást és a szeretetteljes személyt, miközben szabadon szolgál, az 0 közeli Krisztusi szintézis, NEM negatív szélsőség!):
+                    ### 5. 🪞 Vakfolt-Szűrő & Önreflexiós Kontrollkérdés (Zsoltárok 139:23–24)
+                    (Az önigazolási torzítás elkerülése érdekében nézz rá röviden arra is, hogyan láthatta ugyanezt a helyzetet jóindulattal a másik fél vagy egy pártatlan kívülálló, és tegyél fel **egyetlen szelíd, őszinte önvizsgálati kérdést** a felhasználónak a saját belső motívumai vagy stílusa tisztázásához!)
+
                     Választható erénypárok pontos nevei: {available_pairs}
                     ```json
                     {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely mindkét felet figyelembe veszi"}}
