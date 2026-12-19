@@ -661,7 +661,7 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 st.rerun()
     
             # 1. MÓD: BIBLIAI -> MODERN
-                       mode_ai = st.radio(
+                mode_ai = st.radio(
                 "Válassz elemzési irányt:",
                 [
                     "🔄 Bibliai karakter → Modern archetípus",
