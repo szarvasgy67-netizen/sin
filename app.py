@@ -661,6 +661,16 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 st.rerun()
     
             # 1. MÓD: BIBLIAI -> MODERN
+                       mode_ai = st.radio(
+                "Válassz elemzési irányt:",
+                [
+                    "🔄 Bibliai karakter → Modern archetípus",
+                    "🔎 Extra bibliai karakter elemzése",
+                    "🎭 Ismert személy → Bibliai tükörkép"
+                ],
+                horizontal=True
+            )
+
             if mode_ai == "🔄 Bibliai karakter → Modern archetípus":
                 char_options = {f"{c['name']} ({c['level']}/10)": c for c in BIBLICAL_CHARACTERS}
                 selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
