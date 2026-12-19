@@ -146,9 +146,6 @@ menu = st.sidebar.radio(
     ]
 )
 
-)
-
-
 # --- 1. MODUL: KATALÓGUS ---
 if menu == "📚 Kísértés Katalógus":
     categories = ["Összes kategória"] + sorted(list(set(t["category"] for t in temptations)))
