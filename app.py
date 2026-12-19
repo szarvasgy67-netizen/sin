@@ -1108,6 +1108,10 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                             st.session_state.ai_voice_result = clean_text
                             st.session_state.ai_voice_model = used_m
                             st.session_state.ai_slider_eval = slider_eval
+                                                        if slider_eval and "score" in slider_eval:
+                                new_score = int(max(-50, min(50, slider_eval.get("score", 0))))
+                                st.session_state.ai_linked_slider = round(new_score / 5) * 5
+
                         else:
                             st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
