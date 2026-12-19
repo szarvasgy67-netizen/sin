@@ -211,6 +211,10 @@ if menu == "📚 Kísértés Katalógus":
                         st.warning("⚠️ **Vegyes állapot:** A helyzet valós lehet, de az indulat vagy a módszer már csúszik át önigazolásba. Érdemes előbb megnyugodni.")
                     else:
                         st.info("Jelöld be a fenti állításokat, ha igazak a jelenlegi helyzetedre!")
+            sw = SPIRITUAL_WARFARE_MAP.get(item["id"])
+            if sw:
+                st.markdown("#### ⚔️ Szellemi dimenzió és Hadviselés (Efézus 6:12)")
+                st.error(f"**🕳️ Az ellenség stratégiája (Nyitott ajtó):** {sw['tactic']}\n\n**🛡️ Szellemi fegyverzet és ellenállás:** {sw['weapon']}")
 
             st.divider()
             st.markdown("### ✝️ A Mester és a Tanítványok Stratégiája")
