@@ -675,14 +675,16 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             client = genai.Client(api_key=api_key)
 
             def generate_with_fallback(prompt_text):
-                candidate_models = [
-                    "gemini-3-flash-preview",
-                    "gemini-3.1-flash-lite-preview",
-                    "gemini-3-pro-preview",
-                    "gemini-3.1-pro-preview",
-                    "gemini-2.5-flash",
-                    "gemini-2.5-pro"
-                ]
+                        models_to_try = [
+                            "gemini-3.1-flash-lite",
+                            "gemini-3.1-flash-lite-preview",
+                            "gemini-3-flash",
+                            "gemini-3-flash-preview",
+                            "gemini-3.1-pro",
+                            "gemini-3.1-pro-preview",
+                            "gemini-3-pro-preview"
+                        ]
+
                 try:
                     for m in client.models.list():
                         m_name = m.name.replace("models/", "")
