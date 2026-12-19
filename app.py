@@ -910,11 +910,89 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
         st.success(scene["harmony"])
 
         st.divider()
-        st.markdown("### 🧭 Miért ellentmondásosak a démoni hangok, és hol a tartós harmónia?")
-        st.markdown("""
-        - **A sötétség kettős kötése:** Az ellenségnek nincs egységes igazsága – egyszerre vádol „engedetlenséggel” (ha kérdezel) és „vaksággal” (ha bízol), hogy bármerre lépsz, elveszítsd a békességedet *(1Korinthus 14:33)*.
-        - **A Harmónia Pontja (Kolossé 3:15):** A Szent Szellem vezetése mindig egységes, józan és békességet ad. Egyszerre tart meg a **nyitott, megbocsátó szívben** és a **bölcs, béreai határokban**.
-        """)
+        st.markdown("### 🎚️ Interaktív Erény-Egyensúly Csúszka (Diabolosz vs. Krisztusi Szintézis)")
+        st.write("A *diabolosz* („szétdobáló”) két végletre szakítja szét Isten összetartozó erényeit. **Mozgasd a csúszkát** a két szélsőség között, és keresd meg a középső egyensúlyi zónát (a Krisztusi szintézist)!")
+
+        VIRTUE_SLIDERS = {
+            "⚖️ Igazság vs. Szeretet (Efézus 4:15)": {
+                "left_name": "Kíméletlen keménység (Szeretet nélküli igazság)",
+                "right_name": "Elvtelen megalkuvás (Igazság nélküli 'szeretet')",
+                "left_extreme": "**🔴 Bal oldali árok – Kíméletlen keménység:** Kimondod a nyers tényeket, de irgalom és empátia nélkül. Ez megaláz, rombol és elidegenít.",
+                "left_warn": "**🟠 Közelítesz a keménységhez:** Bár a tények igazak, a hangnem már kezd túl élessé válni – vigyázz, nehogy a büszkeség vegye át az irányítást!",
+                "right_extreme": "**🔴 Jobb oldali árok – Elvtelen megalkuvás:** A hamis békesség kedvéért elhallgatod a nyilvánvaló hazugságot vagy visszaélést.",
+                "right_warn": "**🟠 Közelítesz a megalkuváshoz:** A konfliktuskerülés miatt már kezded feladni a tisztánlátást – ne hagyd, hogy a félelem elhallgattasson!",
+                "synthesis": "🟢 **KRISZTUSI SZINTÉZIS (Efézus 4:15 – „Az igazságot követve szeretetben”):** A tényeket tisztán és bátran kimondod, de nem bántásból, hanem a másik és a közösség épüléséért, alázattal és szelídséggel."
+            },
+            "🔍 Béreai éberség vs. Testvéri bizalom (Máté 10:16)": {
+                "left_name": "Cinikus gyanakvás (Bizalom nélküli éberség)",
+                "right_name": "Naiv vakság (Éberség nélküli bizalom)",
+                "left_extreme": "**🔴 Bal oldali árok – Cinikus gyanakvás:** Mindenkiben rejtett hátsó szándékot látsz, bezárod a szívedet, és képtelen vagy a közösségre.",
+                "left_warn": "**🟠 Közelítesz a gyanakváshoz:** A múltbeli sebek miatt kezd túlpörögni a védelmi reflexed – figyelj, hogy ne vetítsd rá a régi mintát ártatlan emberekre!",
+                "right_extreme": "**🔴 Jobb oldali árok – Naiv vakság:** 'A szeretet mindent elhisz' alapon kikapcsolod a józan eszedet, és nem nézed a gyümölcsöket.",
+                "right_warn": "**🟠 Közelítesz a vaksághoz:** Túlságosan előlegezed a bizalmat anélkül, hogy megvizsgálnád a tanításokat és a gyümölcsöket *(ApCsel 17:11)*!",
+                "synthesis": "🟢 **KRISZTUSI SZINTÉZIS (Máté 10:16 – „Okosak mint a kígyók, szelídek mint a galambok”):** Nyitott, jóindulatú szívvel fordulsz az emberek felé, de a tanításokat és a gyümölcsöket mindig az Írásokhoz méred."
+            },
+            "🕊️ Kegyelem vs. Szentség (János 1:14; 8:11)": {
+                "left_name": "Törvénykező önvád (Kegyelem nélküli szentség)",
+                "right_name": "Olcsó kegyelem (Szentség nélküli kegyelem)",
+                "left_extreme": "**🔴 Bal oldali árok – Törvénykező önvád:** Úgy érzed, minden botlásod után újra ki kell érdemelned Isten szeretetét, és állandó félelemben élsz.",
+                "left_warn": "**🟠 Közelítesz a törvénykezéshez:** Kezdesz a saját teljesítményedre támaszkodni Krisztus befejezett munkája helyett.",
+                "right_extreme": "**🔴 Jobb oldali árok – Olcsó kegyelem:** 'Isten úgyis megbocsát' alapon közömbössé válsz a bűn súlya és pusztító következményei iránt.",
+                "right_warn": "**🟠 Közelítesz a könnyelműséghez:** Kezded elbagatellizálni a határokat azzal, hogy a kegyelem majd úgyis elfedi.",
+                "synthesis": "🟢 **KRISZTUSI SZINTÉZIS (János 8:11 – „Én sem ítéllek el téged: menj el, és többé ne vétkezz!”):** A kegyelem nem a bűnre ad engedélyt, hanem erőt és méltóságot ad a felálláshoz és a tisztasághoz."
+            },
+            "👑 Alázat vs. Krisztusi méltóság (János 13:3–5)": {
+                "left_name": "Önutálat / Mártíromság (Méltóság nélküli 'alázat')",
+                "right_name": "Felsőbbrendűségi gőg (Alázat nélküli méltóság)",
+                "left_extreme": "**🔴 Bal oldali árok – Önutálat és mártíromság:** Elhiteted magaddal, hogy az alázat egyenlő azzal, hogy lábtörlőként mindenki átgázolhat rajtad.",
+                "left_warn": "**🟠 Közelítesz az önfeladáshoz:** Kezded összekeverni az önkéntes szolgálatot az egészségtelen önértékelési hiánnyal.",
+                "right_extreme": "**🔴 Jobb oldali árok – Felsőbbrendűségi gőg:** Az ajándékaidat vagy szellemi látásodat arra használod, hogy mások fölé emeld magad.",
+                "right_warn": "**🟠 Közelítesz a kevélységhez:** Kezded saját érdemnek tekinteni azt, amit kegyelemből kaptál *(1Korinthus 4:7)*.",
+                "synthesis": "🟢 **KRISZTUSI SZINTÉZIS (János 13:3–5):** Jézus pontosan tudta, hogy *'minden az ő kezébe adatott'* (teljes méltóság), és éppen ebből a belső erőből hajolt le megmosni a tanítványok lábát (valódi alázat)."
+            },
+            "🛡️ Megbocsátás vs. Egészséges határhúzás (Róma 12:18–19)": {
+                "left_name": "Keserűség és bosszúvágy (Megbocsátás nélküli határ)",
+                "right_name": "Határtalan eltűrés (Határhúzás nélküli 'megbocsátás')",
+                "left_extreme": "**🔴 Bal oldali árok – Keserűség és bosszúvágy:** Évekig dédelgeted a sérelmet, és igazságtételt követelsz a saját szíved megmérgezése árán.",
+                "left_warn": "**🟠 Közelítesz a keserűséghez:** A jogos önvédelem kezd átcsúszni haragba és állandó rágódásba *(Zsidók 12:15)*.",
+                "right_extreme": "**🔴 Jobb oldali árok – Határtalan eltűrés:** A 'megbocsátás' nevében újra és újra visszamész egy bántalmazó, romboló helyzetbe.",
+                "right_warn": "**🟠 Közelítesz a határtalansághoz:** Összekevered a szívbeli elengedést azzal, hogy feltétel nélkül újra bizalmat szavazol egy bűnbánat nélküli embernek.",
+                "synthesis": "🟢 **KRISZTUSI SZINTÉZIS (Róma 12:18–19):** A megbocsátás **feltétel nélküli** (elengedem a bosszút és átadom Istennek), a bizalom és a közelség viszont **feltételhez kötött** (valódi változáshoz és gyümölcsökhöz)."
+            }
+        }
+
+        selected_slider_pair = st.selectbox("Válassz erénypárt a vizsgálathoz:", list(VIRTUE_SLIDERS.keys()))
+        s_data = VIRTUE_SLIDERS[selected_slider_pair]
+
+        col_lbl1, col_lbl2, col_lbl3 = st.columns([2, 1, 2])
+        with col_lbl1:
+            st.caption(f"⬅️ **-50:** {s_data['left_name']}")
+        with col_lbl2:
+            st.caption("🎯 **0:** Krisztusi Szintézis")
+        with col_lbl3:
+            st.caption(f"**+50:** {s_data['right_name']} ➡️")
+
+        balance_val = st.slider(
+            "Hol tartasz most ezen a skálán? (Húzd a csúszkát!)",
+            min_value=-50,
+            max_value=50,
+            value=0,
+            step=5,
+            key="virtue_balance_slider"
+        )
+
+        # Dinamikus visszajelzés a csúszka állása alapján
+        if balance_val <= -25:
+            st.error(f"📊 **Pozíció: {balance_val} (Erős bal oldali szélsőség)**\n\n{s_data['left_extreme']}")
+        elif -25 < balance_val < -10:
+            st.warning(f"📊 **Pozíció: {balance_val} (Eltolódás balra)**\n\n{s_data['left_warn']}")
+        elif -10 <= balance_val <= 10:
+            st.success(f"📊 **Pozíció: {balance_val} (Egyensúlyi zóna)**\n\n{s_data['synthesis']}")
+        elif 10 < balance_val < 25:
+            st.warning(f"📊 **Pozíció: +{balance_val} (Eltolódás jobbra)**\n\n{s_data['right_warn']}")
+        else:
+            st.error(f"📊 **Pozíció: +{balance_val} (Erős jobb oldali szélsőség)**\n\n{s_data['right_extreme']}")
+
 
     # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
     with tab_v2:
