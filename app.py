@@ -1035,6 +1035,46 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                        - **B) A felhasználó belső reakciója:** A fenti tények fényében értékeld a felhasználó válaszát! Ha jogos vészjelzést (Red alert) érzett egy téves tanításnál, **ne fogd a múltbeli traumájára vagy túlérzékenységére** – ismerd el, hogy ez egészséges béreai éberség, miközben segítesz elválasztani a téves tanítást a jó szándékú személytől.
                     2. **A Jézusi határvonal:** A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16) bibliai kötelesség, NEM ítélkezés. Az **ítélkezés** (Máté 7:1; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
 
+    # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
+    with tab_v2:
+        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát, a **Harmónia Pontját**, és elhelyezi a helyzetedet az **Erény-Egyensúly Csúszkán**!")
+
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+        if not api_key:
+            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...", key="voice_api_key")
+
+        if not api_key:
+            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon!")
+        else:
+            from google import genai
+            import re
+            client = genai.Client(api_key=api_key)
+
+            prev_pair = st.session_state.get("selected_slider_pair_key", None)
+            prev_val = st.session_state.get("virtue_balance_slider", None)
+            slider_context = ""
+            if prev_pair and prev_val is not None:
+                st.caption(f"🔗 Összekötve az 1. fül csúszkájával: **{prev_pair}** (aktuális pozíció: `{prev_val}`)")
+                slider_context = f"\nA felhasználó az 1. fülön ezt az erénypárt és pozíciót állította be: {prev_pair} -> {prev_val} (-50 = bal szélsőség, 0 = Krisztusi szintézis, +50 = jobb szélsőség)."
+
+            user_action = st.text_area(
+                "Írd le a cselekvést vagy a helyzetet:",
+                placeholder="Írd ide a konkrét cselekvést, helyzetet vagy belső vívódást..."
+            )
+
+            if st.button("3 hang szétválasztása & Csúszka-kiértékelés 🕊️🎚️", type="primary") and user_action:
+                with st.spinner("A válaszforrások, a Harmónia Pontja és az egyensúlyi pozíció elemzése..."):
+                    available_pairs = list(VIRTUE_SLIDERS.keys())
+                    prompt = f"""
+                    Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
+                    A felhasználó megadott egy konkrét cselekvést, élethelyzetet vagy egy hallott tanítással kapcsolatos reflexiót.
+
+                    KÖTELEZŐ TEOLÓGIAI ÉS MÓDSZERTANI ALAPELVEK:
+                    1. **Kettős látószög (Ne ragadd ki a kontextusból!):** Soha ne csak a felhasználó belső reakcióját vizsgáld! Mindig vizsgáld meg **egyszerre mindkét oldalt**:
+                       - **A) A külső hatás / tanító / másik fél cselekedete:** Megáll-e a Szentírás (különösen az Újszövetség és a kegyelem evangéliuma) mérlegén? Ha téves tanítás vagy manipuláció történt (pl. újszövetségi hívők fenyegetése a Malakiás-átokkal – Galata 3:13; 2Kor 9:7), mondd ki világosan és tárgyilagosan, hogy a tanítás az adott ponton bibliailag téves volt!
+                       - **B) A felhasználó belső reakciója:** A fenti tények fényében értékeld a felhasználó válaszát! Ha jogos vészjelzést (Red alert) érzett egy téves tanításnál, **ne fogd a múltbeli traumájára vagy túlérzékenységére** – ismerd el, hogy ez egészséges béreai éberség, miközben segítesz elválasztani a téves tanítást a jó szándékú személytől.
+                    2. **A Jézusi határvonal:** A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16) bibliai kötelesség, NEM ítélkezés. Az **ítélkezés** (Máté 7:1; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
+
                     Cselekvés / Helyzet / Gondolat: {user_action}
                     {slider_context}
 
@@ -1063,36 +1103,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     Választható erénypárok pontos nevei: {available_pairs}
                     ```json
                     {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely mindkét felet figyelembe veszi"}}
-                    ```
-                    """
-                    try:
-
-
-                    Cselekvés / Helyzet / Gondolat: {user_action}
-                    {slider_context}
-
-                    Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
-
-                    ### 1. 🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság)
-                    (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a helyreállítást, miközben békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
-
-                    ### 2. 🧭 A Lelkiismeret válasza (A belső jelzőrendszer)
-                    (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy ne csússzon át törvénykező bűntudatba vagy rágódásba.)
-
-                    ### 3. 🐍 A Démoni befolyás 4 arca (Ellentmondásos támadások)
-                    Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
-                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket?)
-                    - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál szégyenbe zárni és elszigetelni?)
-                    - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat vagy életkedvet kioltani?)
-                    - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel próbál megbénítani vagy kapkodásra kényszeríteni?)
-
-                    ### 4. ⚖️ A Harmónia Pontja (Békesség-szintézis – Kolossé 3:15)
-                    (Fogalmazz meg egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést!)
-
-                    VÉGÜL a válasz legeslegvégére illessz be egyetlen JSON blokkot ebben a pontos formátumban, amely megmutatja, melyik erénypár érintett leginkább az alábbiak közül, és hol áll jelenleg a felhasználó a -50 és +50 közötti skálán (0 = tökéletes Krisztusi szintézis, -50 = bal szélsőség, +50 = jobb szélsőség):
-                    Választható erénypárok pontos nevei: {available_pairs}
-                    ```json
-                    {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, miért ezen a ponton áll a mutató"}}
                     ```
                     """
                     try:
@@ -1125,7 +1135,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                                 continue
 
                         if res_text:
-                            # JSON kinyerése a válasz végéről a csúszka beállításához
                             slider_eval = None
                             json_match = re.search(r"```json\s*(\{.*?\})\s*```", res_text, re.DOTALL)
                             if json_match:
@@ -1145,7 +1154,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     except Exception as err:
                         st.error(f"❌ Váratlan hiba történt: {err}")
 
-            # Eredmény és az összekötött interaktív csúszka megjelenítése
             if "ai_voice_result" in st.session_state and st.session_state.ai_voice_result:
                 st.caption(f"🤖 Felhasznált modell: `{st.session_state.get('ai_voice_model', '')}`")
                 st.markdown(st.session_state.ai_voice_result)
@@ -1156,7 +1164,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     st.markdown("### 🎚️ Helyzeted az Erény-Egyensúly Csúszkán (Élő Kiértékelés)")
                     matched_pair = s_eval["pair"]
                     ai_score = int(max(-50, min(50, s_eval.get("score", 0))))
-                    ai_score = round(ai_score / 5) * 5  # 5-ös lépésközre kerekítés
+                    ai_score = round(ai_score / 5) * 5
 
                     st.info(f"**Érintett erénypár:** {matched_pair}\n\n**AI diagnózis a pozíciódról (`{ai_score}`):** {s_eval.get('reason', '')}")
 
@@ -1188,6 +1196,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                         st.warning(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_warn']}")
                     else:
                         st.error(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_extreme']}")
+
 
 
 
