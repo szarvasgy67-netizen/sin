@@ -660,3 +660,102 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 st.session_state.char_quiz = random.choice(BIBLICAL_CHARACTERS)
                 st.rerun()
     
+            # 1. MÓD: BIBLIAI -> MODERN
+            if mode_ai == "🔄 Bibliai karakter → Modern archetípus":
+                char_options = {f"{c['name']} ({c['level']}/10)": c for c in BIBLICAL_CHARACTERS}
+                selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
+                chosen_char = char_options[selected_char_label]
+
+                if st.button("Modern párhuzam & Szellemi elemzés 🚀", type="primary"):
+                    with st.spinner("Neurobiológiai, teológiai és szellemi összevetés készül..."):
+                        prompt = f"""
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy, aki komolyan veszi mind az idegtudományt, mind a bibliai szellemvilágot (Efézus 6:12).
+                        Vedd alapul ezt a bibliai karaktert és diagnózist:
+                        - Karakter: {chosen_char['name']} ({chosen_char['ref']})
+                        - Súlyossági szint (1-10): {chosen_char['level']}/10
+                        - Gyökér-kísértés: {chosen_char['root_sin']}
+                        - Bibliai helyzet: {chosen_char['situation']}
+                        - Elemzés: {chosen_char['analysis']}
+
+                        Feladatod:
+                        1. **21. századi modern tükörkép:** Mutass be egy pontos mai karaktert / élethelyzetet, aki ugyanezen a {chosen_char['level']}/10-es szinten működik.
+                        2. **🛤️ Életelcsúszások és Milestone lépcsőfokok:** Írd le azt a 3–4 konkrét döntési mérföldkövet, ahogyan a kezdeti szikrából teljessé vált a bűn (Jakab 1:15), és hol lett volna a kiszállási pont.
+                        3. **⚔️ Szellemi dimenzió és Hadviselés (Efézus 6:12):** Mutasd be, hogyan képeződött le a démoni megtévesztés, vádolás vagy megkötözés a pszichológiai és hormonális folyamatokban (hol nyílt ajtó az ellenségnek – Efézus 4:27).
+                        4. **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** Elemezd, milyen esetleges személyiségzavar-jellegű sérülékenység tette csúszóssá a talajt, de mutass rá, hogyan egyenlítette ki Isten a pályát (figyelmeztetések, lelkiismeret, kegyelem), ami miatt a hajlam nem ad morális felmentést.
+                        5. **🛡️ Önámítás és Konkrét Vészfék (Testi + Szellemi):** Hasonlítsd össze a belső monológjukat és a mai kilépési pontot.
+                        Legyél mély, tárgyilagos és bibliailag hű.
+                        """
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
+
+            # 2. MÓD: EXTRA BIBLIAI KARAKTER
+            elif mode_ai == "🔎 Extra bibliai karakter elemzése":
+                custom_char = st.text_input(
+                    "Írj be bármilyen bibliai karaktert (pl. Salamon, Bálám, Eszsau, Tamás, Mária Magdolna, Zákeus, Gedeon):",
+                    placeholder="pl. Salamon király vagy Bálám próféta..."
+                )
+                if st.button("Karakter elemzése az 1–10-es skálán 🔍", type="primary") and custom_char:
+                    with st.spinner(f"{custom_char} életútjának és szellemi-pszichés dinamikájának elemzése..."):
+                        prompt = f"""
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy, aki komolyan veszi mind az idegtudományt, mind a bibliai szellemvilágot (Efézus 6:12).
+                        Elemezd a következő bibliai karaktert a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján:
+
+                        Vizsgált karakter: {custom_char}
+
+                        Add meg az eredményt ebben a pontos struktúrában:
+                        - **Bibliai igehelyek:** (pontos hivatkozások)
+                        - **Bűnszint besorolás:** X / 10 (indoklással, miért ezen a szinten állt meg vagy bukott el)
+                        - **🛤️ Életelcsúszások és Milestone lépcsőfokok:** (a 3–4 konkrét döntési lépcsőfok, ahogyan a bűn kifejlődött vagy megállt)
+                        - **⚔️ Szellemi dimenzió és Démoni befolyás:** (hogyan használták ki a sötétség erői a belső kívánságot/sebezhetőséget, milyen 'nyitott ajtó' jött létre, és hogyan képeződött ez le pszichológiailag/hormonálisan)
+                        - **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** (milyen temperamentum, sebzettség vagy személyiségzavar-jellegű dinamika hajtotta, és hogyan biztosított Isten mégis egyenlő esélyt és figyelmeztetést a helyes döntéshez – miért nincs felmentés)
+                        - **Az Önámítás Pajzsa & Tanulság:** (mi volt a belső monológja, és mi ebből a szellemi-gyakorlati tanulság ma)
+                        """
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
+
+            # 3. MÓD: ISMERT SZEMÉLY -> BIBLIAI TÜKÖRKÉP
+            else:
+                col_p1, col_p2 = st.columns([2, 2])
+                with col_p1:
+                    famous_person = st.text_input(
+                        "Írj be egy ismert személyt (történelmi, közéleti, kulturális vagy fiktív karaktert):",
+                        placeholder="pl. Steve Jobs, Napóleon, Elon Musk, II. Erzsébet..."
+                    )
+                with col_p2:
+                    person_context = st.text_input(
+                        "Opcionális fókusz / életszakasz:",
+                        placeholder="pl. a hatalma csúcsán, vagy egy konkrét döntése kapcsán..."
+                    )
+
+                if st.button("Bibliai tükörkép & Szellemi elemzés 🧭", type="primary") and famous_person:
+                    with st.spinner(f"Bibliai párhuzam és szellemi-pszichés dinamikák elemzése: {famous_person}..."):
+                        context_line = f"Kiemelt kontextus / életszakasz: {person_context}" if person_context else "Általános életút és fő karaktervonások alapján."
+                        prompt = f"""
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy, aki komolyan veszi mind az idegtudományt, mind a bibliai szellemvilágot (Efézus 6:12).
+                        A feladatod, hogy a megadott ismert személyhez (tárgyilagos, nem ítélkező, hanem a szellemi, pszichológiai és lelki dinamikákat elemző módon) hozzárendeld a legpontosabb **bibliai tükörképet (karaktert)** a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján.
+
+                        Vizsgált ismert személy: {famous_person}
+                        {context_line}
+
+                        Add meg az elemzést ebben a pontos struktúrában:
+                        - **Legpontosabb bibliai tükörkép:** [Bibliai karakter neve + pontos bibliai igehelyek]
+                        - **Bűnszint besorolás:** X / 10 (részletes indoklással, miért ezen a szinten találkozik a két életút dinamikája)
+                        - **🛤️ Életelcsúszások és Milestone lépcsőfokok:** (hasonlítsd össze a 3–4 kulcsfontosságú döntési lépcsőfokot, ahogyan mindkét életútban a kezdeti kompromisszumokból kialakult a végső állapot)
+                        - **⚔️ Szellemi dimenzió és Démoni befolyás (Efézus 6:12):** (mutasd be, hogyan képeződött le a szellemi megtévesztés vagy hatalmi/irigységi/félelem-szellem befolyása a pszichológiai működésükben és hormonális jutalmazási körükben)
+                        - **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** (milyen esetleges személyiségzavar-jellegű vonások vagy gyerekkori hiányok könnyítették meg a csúszást, de hol voltak azok a józan, lelkiismereti és külső figyelmeztető pontok, amelyekkel Isten/a valóság kiegyenlítette a pályát – miért maradt meg a személyes felelősség)
+                        - **Közös gyökér-kísértés, Önámítás és Vészfék:** (mi volt a közös belső igazoló monológjuk, és mi a legfontosabb testi-szellemi tanulság a mai hívők számára)
+                        """
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
