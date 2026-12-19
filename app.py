@@ -821,36 +821,56 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
 # --- 6. MODUL: HANG-MEGKÜLÖNBÖZTETŐ IRÁNYTŰ ---
 elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
     st.subheader("🕊️ Kinek a hangját hallod? – Szent Szellem, Lelkiismeret vagy Démoni befolyás")
-    st.markdown("*Egyetlen cselekvésre vagy élethelyzetre három teljesen eltérő belső reakció érkezhet. Tanuld meg felismerni a forrást (1János 4:1; Róma 8:1).*")
+    st.markdown("*Egyetlen cselekvésre vagy élethelyzetre három teljesen eltérő belső reakció érkezhet. Tanuld meg felismerni a forrást, és találd meg a békesség egyensúlypontját (1János 4:1; Kolossé 3:15).*")
 
     VOICE_SCENARIOS = {
         "😔 Elbuktál egy visszatérő kísértésben": {
             "action": "Megint ugyanabba a bűnbe estél bele, amiből már sokszor meg akartál szabadulni.",
             "holy_spirit": "🕊️ **Szent Szellem (Meggyőzés és Helyreállítás):** „Ez a tett nem méltó ahhoz, akivé Krisztusban tettelek. Valld meg őszintén, zárd be a kiskaput, és állj fel – az én kegyelmem elég neked.” *(1János 1:9; 2Korinthus 12:9)*",
             "conscience": "🧭 **Lelkiismeret (Jelzőrendszer):** „Átléptél egy határt, amit helytelennek tartasz. Belső feszültséget érzel, amíg nem rendezed a dolgot.” *(Róma 2:15)*",
-            "demonic": "🐍 **Démoni befolyás (Vádolás és Kárhoztatás):** „Te egy reménytelen, képmutató keresztény vagy! Ne is merj most imádkozni vagy közösségbe menni, Istennek már elege van belőled.” *(Jelenések 12:10)*"
+            "demonic": """🐍 **Démoni befolyás 4 arca (Ellentmondásos támadások):**
+- **🎭 Hazugság atyja:** „Nem is volt ez igazi bűn, mindenki ezt csinálja, felesleges ezen rágódni.”
+- **⚖️ Vádló:** „Te egy reménytelen, képmutató keresztény vagy, Istennek már elege van belőled.”
+- **🗡️ Embergyilkos:** „Úgysem tudsz megváltozni, add fel a hitet és a közösséget is!”
+- **😨 Félelemkeltő:** „Most biztosan elveszítetted az üdvösségedet és büntetés fog érni!”""",
+            "harmony": "⚖️ **A Harmónia Pontja (Békesség-szintézis):** Nem bagatellizálom el a botlást (nem hallgatok a Hazugság atyjára), de nem is menekülök el Isten elől szégyenemben (nem hallgatok a Vádlóra). Megvallom a konkrét tettet Istennek, teszek egy gyakorlati lépést a kiskapu bezárásáért, és elfogadom a teljes bűnbocsánatot *(Róma 8:1)*."
+        },
+        "🔍 Béreai éberség / Red flag egy gyülekezeti tanításnál": {
+            "action": "Egyébként kedves pásztor olyan témát érint (pl. adakozás, tekintély), ami a múltbeli rossz tapasztalataid miatt azonnal vészcsengőt indít el benned.",
+            "holy_spirit": "🕊️ **Szent Szellem (Béreai tisztánlátás):** „Vizsgálj meg mindent az Írások és a gyümölcsök fényében! Nem kényszerből, hanem szabad szívvel, józanul dönts.” *(ApCsel 17:11; 2Korinthus 9:7)*",
+            "conscience": "🧭 **Lelkiismeret (Spirituális immunrendszer):** A korábbi sérülések miatt érzékenyebben jelez – megóv attól, hogy újra vakon alárendeld magad, de figyelni kell, hogy ne vetítsd rá a múltat a jelenre.",
+            "demonic": """🐍 **Démoni befolyás 4 arca (Ellentmondásos támadások):**
+- **🎭 Hazugság atyja:** „Ha kérdezel és vizsgálódsz, lázadó és engedetlen vagy a tekintélynek!”
+- **⚖️ Vádló:** „Bűnös vagy, amiért gyanakszol – te már képtelen vagy az igazi bizalomra!”
+- **🗡️ Embergyilkos:** „Minden pásztor egyforma, csak a pénzedre hajtanak – zárd be a szívedet és menekülj minden közösségből!”
+- **😨 Félelemkeltő:** „Ha nem engedelmeskedsz kritikátlanul, átok ér és kimaradsz Isten áldásaiból!”""",
+            "harmony": "⚖️ **A Harmónia Pontja (Nyitott szív + Bölcs határok):** Megőrzöm a nyitott, megbocsátó szívemet a jelenlegi közösség felé (nem ítélem el őket a múltam alapján), de megtartom a felnőtt, béreai szabadságomat: a sáfárságomról Isten előtt, átlátható alapokon döntök *(Kolossé 3:15)*."
         },
         "🗣️ Türelmetlen és bántó voltál valakivel": {
             "action": "Feszült voltál, és kemény, bántó szavakat vágtál egy családtagod vagy testvéred fejéhez.",
             "holy_spirit": "🕊️ **Szent Szellem:** „A szavaiddal fájdalmat okoztál. Menj oda hozzá még ma, kérj tőle bocsánatot alázattal, és építsd fel, amit leromboltál.” *(Máté 5:23–24; Efézus 4:29)*",
             "conscience": "🧭 **Lelkiismeret:** „Ez a hangnem nem volt igazságos és nem tükrözte az értékrendedet. Nyugtalan vagy, amíg elnézést nem kérsz.”",
-            "demonic": "🐍 **Démoni befolyás (Kettős csapda):** Először önigazolással támad: *„Megérdemelte, különben nem ért belőle!”* Ha ez nem működik, szégyennel bénít: *„Te alkalmatlan vagy bármilyen kapcsolatra.”*"
+            "demonic": """🐍 **Démoni befolyás 4 arca (Ellentmondásos támadások):**
+- **🎭 Hazugság atyja:** „Ő provokált ki, teljesen jogos volt, hogy helyretetted!”
+- **⚖️ Vádló:** „Látod, semmit nem fejlődtél, ugyanolyan indulatos és alkalmatlan ember maradtál!”
+- **🗡️ Embergyilkos:** „Ne kérj bocsánatot, csak megalázod magad – jobb, ha megszakítod vele a kapcsolatot!”
+- **😨 Félelemkeltő:** „Ezzel örökre tönkretetted a kapcsolatot, már úgysem fog megbocsátani!”""",
+            "harmony": "⚖️ **A Harmónia Pontja (Alázat és Helyreállítás):** Nem védem az indulatomat, de nem is süllyedek önsajnálatba. Odamegyek hozzá, bocsánatot kérek a bántó stílusért (a tényeket pedig higgadtan tisztázom, ha szükséges), és visszaállítom a békességet *(Efézus 4:26)*."
         },
         "🛌 Fáradt vagy, és nemet mondasz egy szolgálatra": {
             "action": "Kimerült vagy testileg és lelkileg, ezért nemet mondasz egy újabb feladatra, hogy pihenj.",
             "holy_spirit": "🕊️ **Szent Szellem:** „A test a Szentlélek temploma. A pihenés és a csendesség nem önzés, hanem a bölcs sáfárság része – nálam megnyugvást találsz.” *(Márk 6:31; Zsoltárok 23:2)*",
-            "conscience": "🧭 **Lelkiismeret (Ha törvénykező közegből jössz):** Ha gyerekkorodban azt tanultad, hogy csak akkor vagy értékes, ha mindig teljesítesz, a lelkiismereted tévesen bűntudatot jelezhet *(1Korinthus 8:7)*.",
-            "demonic": "🐍 **Démoni befolyás (Hamis bűntudat):** „Nézd, mások mennyit áldoznak, te meg csak lustálkodsz! Ha nemet mondasz, miattad fog szétesni a szolgálat.”"
-        },
-        "⚖️ Igazságtalanság ért a munkahelyeden vagy közösségben": {
-            "action": "Valaki méltatlanul bánt veled, vagy elvette az érdemedet mások előtt.",
-            "holy_spirit": "🕊️ **Szent Szellem:** „Látom, ami történt. Ne engedd, hogy a keserűség gyökeret verjen benned! Áldd meg őt, tisztázd a tényeket higgadtan, és az igazságszolgáltatást bízd rám.” *(Róma 12:19–21)*",
-            "conscience": "🧭 **Lelkiismeret:** „Ez a helyzet sérti az igazságérzetedet és a méltóságodat. Jelzi, hogy határt kell húznod.”",
-            "demonic": "🐍 **Démoni befolyás (Keserűség és Bosszú):** „Most azonnal vágj vissza, vagy meséld el mindenkinek, milyen aljas ember! Soha ne bocsáss meg neki, különben gyenge vagy.”"
+            "conscience": "🧭 **Lelkiismeret:** Ha törvénykező közegből jössz, a lelkiismereted tévesen bűntudatot jelezhet, mert azt tanultad, hogy csak a teljesítményed tesz értékessé *(1Korinthus 8:7)*.",
+            "demonic": """🐍 **Démoni befolyás 4 arca (Ellentmondásos támadások):**
+- **🎭 Hazugság atyja:** „Istennek csak az számít, mennyit robotolsz – ha pihensz, hűtlen vagy!”
+- **⚖️ Vádló:** „Önző és lusta vagy, mások sokkal többet áldoznak nálad!”
+- **🗡️ Embergyilkos:** „Szakadj meg a munkában, vagy ha nemet mondasz, hagyd ott az egész gyülekezetet!”
+- **😨 Félelemkeltő:** „Ha most nem vállalod el, minden összeomlik és Isten félretesz téged!”""",
+            "harmony": "⚖️ **A Harmónia Pontja (Bölcs sáfárság):** Elfogadom, hogy teremtmény vagyok, nem pedig Megváltó – nem nekem kell egyedül megtartanom a világot. Békességgel nemet mondok, feltöltődöm Isten jelenlétében, és csak annyit vállalok, amire valóban erőt adott *(Máté 11:28–30)*."
         }
     }
 
-    tab_v1, tab_v2 = st.tabs(["📊 Szituációs Példák & Összehasonlítás", "🔍 Saját Cselekvés / Gondolat Szétszálazó (AI)"])
+    tab_v1, tab_v2 = st.tabs(["📊 Szituációs Példák & Harmónia Pontja", "🔍 Saját Cselekvés / Gondolat Szétszálazó (AI)"])
 
     # --- TAB 1: SZITUÁCIÓS PÉLDÁK ---
     with tab_v1:
@@ -859,26 +879,25 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
         st.info(f"**📌 A cselekvés / helyzet:** {scene['action']}")
 
-        col_v1, col_v2, col_v3 = st.columns(3)
+        col_v1, col_v2 = st.columns(2)
         with col_v1:
             st.success(scene["holy_spirit"])
-        with col_v2:
             st.warning(scene["conscience"])
-        with col_v3:
+        with col_v2:
             st.error(scene["demonic"])
 
+        st.success(scene["harmony"])
+
         st.divider()
-        st.markdown("### 🧭 A 4 gyors megkülönböztető próba")
+        st.markdown("### 🧭 Miért ellentmondásosak a démoni hangok, és hol a tartós harmónia?")
         st.markdown("""
-        1. **Tett vagy Identitás?** A Szent Szellem konkrét tettet nevez meg és kiutat ad; a démoni vádolás a személyedet ítéli el és reménytelenséget kelt.
-        2. **Vonz vagy Elrejt?** A Szent Szellem Istenhez vonz (bűnvallásra indít); az ellenség elrejtőzésre kényszerít (mint Ádámot a fák közé).
-        3. **Békesség vagy Pánik?** A Szent Szellem józanságot ad; a démoni nyomás (és az adrenalin) kapkodásra, azonnali reakcióra sürget.
-        4. **A lelkiismeret kalibrálása:** A lelkiismeret tanult normák alapján működik, ezért tévedhet (túlzott bűntudat vagy tompaság) – mindig a Szentíráshoz kell igazítani.
+        - **A sötétség kettős kötése:** Az ellenségnek nincs egységes igazsága – egyszerre vádol „engedetlenséggel” (ha kérdezel) és „vaksággal” (ha bízol), hogy bármerre lépsz, elveszítsd a békességedet *(1Korinthus 14:33)*.
+        - **A Harmónia Pontja (Kolossé 3:15):** A Szent Szellem vezetése mindig egységes, józan és békességet ad. Egyszerre tart meg a **nyitott, megbocsátó szívben** és a **bölcs, béreai határokban**.
         """)
 
     # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
     with tab_v2:
-        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja, hogyan válaszol rá a három különböző forrás!")
+        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát és a **Harmónia Pontját**!")
 
         api_key = st.secrets.get("GEMINI_API_KEY", "")
         if not api_key:
@@ -891,25 +910,23 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
             client = genai.Client(api_key=api_key)
 
             user_action = st.text_area(
-                "Írd le a cselekvést vagy a helyzetet (pl. 'Tegnap hazudtam a főnökömnek egy határidőről' vagy 'Úgy döntöttem, kilépek egy mérgező barátságból'):",
-                placeholder="Írd ide a konkrét cselekvést vagy belső vívódást..."
+                "Írd le a cselekvést vagy a helyzetet:",
+                placeholder="Írd ide a konkrét cselekvést, helyzetet vagy belső vívódást..."
             )
 
-            if st.button("3 hang szétválasztása 🕊️🧭🐍", type="primary") and user_action:
-                with st.spinner("A három válaszforrás szétválasztása folyamatban..."):
-
+            if st.button("3 hang szétválasztása & Harmónia Pontja 🕊️⚖️", type="primary") and user_action:
+                with st.spinner("A válaszforrások és a Harmónia Pontjának elemzése folyamatban..."):
                     prompt = f"""
                     Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
                     A felhasználó megadott egy konkrét cselekvést, belső gondolatot vagy egy helyzet megértésére irányuló reflexiót.
 
                     KÖTELEZŐ TEOLÓGIAI ALAPELV (A Jézusi határvonal):
                     - A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16; János 7:24) – azaz a tanítások, gyümölcsök, hatalmi vagy pszichés mechanizmusok megvizsgálása az Írások és a valóság fényében – NEM ítélkezés, hanem bibliai kötelesség és éberség!
-                    - Az **ítélkezés** (Máté 7:1; 1Kor 4:5; Jakab 4:12) az emberi szív végső kárhoztatása és az üdvösség/kárhozat feletti döntés, ami kizárólag Isten privilégiuma.
-                    - Soha ne nevezd a béreai vizsgálódást vagy a káros mintázatok megértését ítélkezésnek! Támogasd a felhasználó józan tisztánlátását, miközben segítesz megőrizni a belső békéjét.
+                    - Az **ítélkezés** (Máté 7:1; 1Kor 4:5; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
 
                     Cselekvés / Helyzet / Gondolat: {user_action}
 
-                                       Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
+                    Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
 
                     ### 1. 🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság)
                     (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a helyreállítást, miközben békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
@@ -917,12 +934,15 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     ### 2. 🧭 A Lelkiismeret válasza (A belső jelzőrendszer)
                     (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy ne csússzon át törvénykező bűntudatba vagy rágódásba.)
 
-                    ### 3. 🐍 A Démoni befolyás 4 arca (Hogyan támad az ellenség ebben a helyzetben?)
+                    ### 3. 🐍 A Démoni befolyás 4 arca (Ellentmondásos támadások)
                     Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
                     - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket – akár hamis önigazolással, akár a józan éberség 'lázadásként' való beállításával?)
                     - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál szégyenbe zárni, megbélyegezni és elszigetelni Istentől vagy másoktól?)
                     - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat, méltóságot vagy életkedvet kioltani – pl. gyűlölettel, keserűséggel vagy önpusztítással?)
                     - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel vagy katasztrófa-gondolattal próbál megbénítani vagy kapkodó reakcióra kényszeríteni?)
+
+                    ### 4. ⚖️ A Harmónia Pontja (Békesség-szintézis – Kolossé 3:15)
+                    (Mutasd meg röviden, hogyan mondanak ellent egymásnak a fenti démoni támadások, és fogalmazz meg **egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést**, amely egyszerre őrzi meg a nyitott, szerető szívet és a bölcs határokat!)
                     """
                     try:
                         models_to_try = [
@@ -960,6 +980,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                             st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
                         st.error(f"❌ Váratlan hiba történt: {err}")
+
 
 # --- 7. MODUL: RÁGÓDÁS & KESERŰSÉG KALKULÁTOR ---
 elif menu == "🧮 Rágódás & Keserűség Kalkulátor":
