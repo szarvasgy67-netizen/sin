@@ -9,6 +9,27 @@ st.set_page_config(
     layout="wide"
 )
 
+# --- JELSZÓVÉDELEM ---
+def check_password():
+    if st.session_state.get("authenticated", False):
+        return True
+
+    st.title("🔒 Védett hozzáférés")
+    st.write("Az alkalmazás megnyitásához add meg a jelszót:")
+    pwd = st.text_input("Jelszó:", type="password", key="login_pwd")
+
+    if st.button("Belépés", type="primary"):
+        if pwd and pwd == st.secrets.get("APP_PASSWORD", ""):
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("❌ Hibás jelszó!")
+    return False
+
+if not check_password():
+    st.stop()
+
+
 # Adatok betöltése a data.json fájlból
 @st.cache_data
 def load_data():
