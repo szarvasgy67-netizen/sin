@@ -910,19 +910,40 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     """
                     try:
                         # Tartalékoló modellválasztás
-                        models_to_try = ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"]
-                        res_text, used_m = None, None
+                        
+                                           try:
+                        models_to_try = [
+                            "gemini-3.1-flash-lite",
+                            "gemini-3.1-flash-lite-preview",
+                            "gemini-3-flash",
+                            "gemini-3-flash-preview",
+                            "gemini-3.1-pro",
+                            "gemini-3.1-pro-preview",
+                            "gemini-3-pro-preview"
+                        ]
+                        try:
+                            for m in client.models.list():
+                                m_name = m.name.replace("models/", "")
+                                if "gemini" in m_name and "2.5" not in m_name and m_name not in models_to_try:
+                                    if any(tag in m_name for tag in ["flash", "pro"]) and "embedding" not in m_name:
+                                        models_to_try.append(m_name)
+                        except Exception:
+                            pass
+
+                        res_text, used_m, last_err = None, None, None
                         for m_name in models_to_try:
                             try:
                                 resp = client.models.generate_content(model=m_name, contents=prompt)
                                 res_text, used_m = resp.text, m_name
                                 break
-                            except Exception:
+                            except Exception as e:
+                                last_err = e
                                 continue
+
                         if res_text:
                             st.caption(f"🤖 Felhasznált modell: `{used_m}`")
                             st.markdown(res_text)
                         else:
-                            st.error("❌ Jelenleg egyik modell sem válaszolt.")
+                            st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
-                        st.error(f"❌ Hiba történt: {err}")
+                        st.error(f"❌ Váratlan hiba történt: {err}")
