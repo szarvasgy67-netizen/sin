@@ -24,6 +24,42 @@ except FileNotFoundError:
 temptations = data.get("temptations", [])
 sos_triggers = data.get("triggers", [])
 
+# Jogos igazságérzet / egészséges határhúzás példák a kvízhez
+HEALTHY_REALITY_CASES = [
+    {
+        "monologue": "Őszintén és higgadtan elmondtam neki négyszemközt, hogy a viselkedése megbántott és átlépett egy határt, mert szeretném, ha tisztán látnánk egymást.",
+        "explanation": "Ez nem harag vagy ítélkezés, hanem a Máté 18:15 szerinti egészséges, négyszemközti határhúzás és az igazság szeretetben való kimondása (Efézus 4:15)."
+    },
+    {
+        "monologue": "Látom a tényeket: ez a döntés szakmailag és erkölcsileg is káros a közösségre, ezért nemet mondok rá, még akkor is, ha ebből konfliktus lesz.",
+        "explanation": "A valóság józan, tényszerű megfogalmazása nem kevélység vagy lázadás, hanem bibliai józanság és felelősségvállalás."
+    },
+    {
+        "monologue": "Most nagyon elfáradtam lelkileg és testileg is, ezért ma este nemet mondok az újabb szolgálatra, pihenek és imádkozom, hogy holnap újra erőm legyen.",
+        "explanation": "A határaid ismerete és a pihenés (Sabbath-elv) nem restség (acedia), hanem bölcs sáfárság a saját testeddel és lelkeddel."
+    },
+    {
+        "monologue": "Ez a kapcsolat vagy munkahelyi környezet folyamatosan rombolja a méltóságomat és a hitemet, ezért távolságot tartok és segítséget kérek.",
+        "explanation": "Az önvédelem és a mérgező helyzetekből való kilépés nem szeretetlenség vagy megbocsátás hiánya, hanem egészséges önazonosság."
+    },
+    {
+        "monologue": "A kérdésre válaszolva tárgyilagosan elmondtam a vezetőnek, hogy mi történt, szépítés és rosszindulat nélkül, mert az átláthatóság mindenkinek érdeke.",
+        "explanation": "A tények tárgyilagos közlése az illetékes személynek nem rágalmazás vagy pletyka, hanem az igazság szolgálata."
+    },
+    {
+        "monologue": "Átgondoltam a családi költségvetést, és félretettem egy biztonsági tartalékot a várható kiadásokra, majd hálát adtam Istennek azért, amink van.",
+        "explanation": "A józan tervezés és tartalékolás (Példabeszédek 21:20) nem aggodalmaskodás vagy kapzsiság, ha békesség és hála kíséri."
+    }
+]
+
+# Segédfüggvény a pajzsok egységes lekéréséhez (visszafelé is kompatibilis)
+def get_shields(item):
+    if "selfDeceptionShields" in item and item["selfDeceptionShields"]:
+        return item["selfDeceptionShields"]
+    elif "selfDeceptionShield" in item:
+        return [{"attitude": "🎭 Alapértelmezett belső kifogás", "monologue": item["selfDeceptionShield"]}]
+    return []
+
 # Fejléc
 st.title("🧭 Kísértéstől a Bűnig")
 st.markdown("*A kísértések anatómiája: hormonális csapdák, modern digitális verziók és a bibliai megoldások mögötti valós idegrendszeri mechanizmusok.*")
@@ -41,17 +77,14 @@ menu = st.sidebar.radio(
     ]
 )
 
-
 # --- 1. MODUL: KATALÓGUS ---
 if menu == "📚 Kísértés Katalógus":
-    # Kategória és Hormon szűrők
     categories = ["Összes kategória"] + sorted(list(set(t["category"] for t in temptations)))
     selected_cat = st.sidebar.selectbox("Szűrés kategória szerint:", categories)
 
     all_hormones = sorted(list(set(h for t in temptations for h in t["hormonalMechanism"]["primaryHormones"])))
     selected_hormone = st.sidebar.selectbox("Szűrés érintett hormon szerint:", ["Összes hormon"] + all_hormones)
 
-    # Szűrés alkalmazása
     filtered = temptations
     if selected_cat != "Összes kategória":
         filtered = [t for t in filtered if t["category"] == selected_cat]
@@ -82,8 +115,32 @@ if menu == "📚 Kísértés Katalógus":
                 for step in item["stepsOfTemptation"]:
                     st.markdown(f"**{step['step']}. {step['phase']}:** {step['description']}")
 
-                st.markdown("#### 🎭 Az Önámítás Pajzsa (Belső kifogás)")
-                st.warning(f"„{item['selfDeceptionShield']}”")
+                st.markdown("#### 🎭 Az Önámítás Pajzsa (Belső monológok)")
+                shields = get_shields(item)
+                if shields:
+                    attitude_map = {s["attitude"]: s["monologue"] for s in shields}
+                    selected_att = st.selectbox(
+                        "Milyen gondolatmenettel szoktad ezt megindokolni?",
+                        ["— Válassz hozzáállást a tükörhöz —"] + list(attitude_map.keys()),
+                        key=f"shield_sel_{item['id']}"
+                    )
+                    if selected_att != "— Válassz hozzáállást a tükörhöz —":
+                        st.warning(f"„{attitude_map[selected_att]}”")
+
+                # ÚJ: Bűn vagy Jogos Igazságérzet? (Valóság-teszt)
+                with st.popover("⚖️ Bűn vagy Jogos Igazságérzet? (Valóság-teszt)", use_container_width=True):
+                    st.markdown("**Sokszor a valóság kimondására is rásütjük, hogy bűn. Ellenőrizd 3 kérdéssel:**")
+                    q1 = st.checkbox("1. A valóság tisztázása / határhúzás a célom (nem a másik megalázása)?", key=f"v1_{item['id']}")
+                    q2 = st.checkbox("2. Higgadt állapotban, nem pedig dühből vagy bosszúból reagálok?", key=f"v2_{item['id']}")
+                    q3 = st.checkbox("3. Tényszerűen azt mondom ki, ami történt (túlzás és hátbatámadás nélkül)?", key=f"v3_{item['id']}")
+
+                    score = sum([q1, q2, q3])
+                    if score == 3:
+                        st.success("✅ **Jogos igazságérzet / Egészséges határhúzás:** Ez nem bűn! A tények kimondása szeretettel és józansággal bibliai kötelesség (Efézus 4:15; Máté 18:15).")
+                    elif score in:
+                        st.warning("⚠️ **Vegyes állapot:** A helyzet valós lehet, de az indulat vagy a módszer már csúszik át önigazolásba. Érdemes előbb megnyugodni.")
+                    else:
+                        st.info("Jelöld be a fenti állításokat, ha igazak a jelenlegi helyzetedre!")
 
             st.divider()
             st.markdown("### ✝️ A Mester és a Tanítványok Stratégiája")
@@ -99,6 +156,7 @@ if menu == "📚 Kísértés Katalógus":
             st.markdown("#### 🛡️ Gyakorlati ellenlépések")
             for cm in item["practicalCountermeasures"]:
                 st.markdown(f"✅ {cm}")
+
 # --- 2. MODUL: SOS VÉSZHELYZETI MEGSZAKÍTÓ ---
 elif menu == "🚨 SOS Vészhelyzeti Megszakító":
     st.subheader("🚨 Azonnali 60 másodperces protokoll")
@@ -118,7 +176,6 @@ elif menu == "🚨 SOS Vészhelyzeti Megszakító":
         st.success(f"**✝️ 2. lépés – Bibliai Horgony ({trigger['biblicalAnchor']['reference']}):**\n\n„{trigger['biblicalAnchor']['quote']}”")
         st.info(f"**🎯 3. lépés – Azonnali cselekvés:**\n\n{trigger['immediateAction']}")
 
-        # Kapcsolódó kísértések megjelenítése
         related_ids = trigger.get("relatedTemptations", [])
         related_items = [t for t in temptations if t["id"] in related_ids]
         if related_items:
@@ -128,36 +185,68 @@ elif menu == "🚨 SOS Vészhelyzeti Megszakító":
 
 # --- 3. MODUL: ÖNÁMÍTÁS-DETEKTOR KVÍZ ---
 elif menu == "🎭 Önámítás-Detektor Kvíz":
-    st.subheader("🎭 Kinek a hangja ez? – Önámítás-Detektor")
-    st.write("Ismerd fel, melyik kísértés bújik meg egy-egy ártatlannak tűnő belső kifogás mögött!")
+    st.subheader("🎭 Bűn vagy Jogos Igazságérzet? – Önámítás-Detektor")
+    st.write("Döntsd el, hogy az alábbi belső monológ mögött egy kísértés önigazolása bújik meg, vagy egyszerűen a valóság józan megfogalmazása!")
 
-    if "quiz_item" not in st.session_state:
-        st.session_state.quiz_item = random.choice(temptations)
+    # Kérdés-bank összeállítása (összes bűn-monológ + egészséges határhúzás esetek)
+    def generate_quiz_question():
+        pool = []
+        for t in temptations:
+            for s in get_shields(t):
+                pool.append({
+                    "is_healthy": False,
+                    "name": t["name"],
+                    "attitude": s["attitude"],
+                    "monologue": s["monologue"],
+                    "explanation": t["replacesTrueNeed"]
+                })
+        for h in HEALTHY_REALITY_CASES:
+            pool.append({
+                "is_healthy": True,
+                "name": "✅ Jogos igazságérzet / Egészséges határhúzás (Nem bűn)",
+                "attitude": "⚖️ Valóság és józanság",
+                "monologue": h["monologue"],
+                "explanation": h["explanation"]
+            })
+        return random.choice(pool)
 
-    q_item = st.session_state.quiz_item
+    if "quiz_data" not in st.session_state:
+        st.session_state.quiz_data = generate_quiz_question()
 
-    st.info(f"**Belső monológ / Kifogás:**\n\n### „{q_item['selfDeceptionShield']}”")
+    q_data = st.session_state.quiz_data
 
-    options = [t["name"] for t in temptations]
-    user_guess = st.radio("Melyik kísértés próbálja ezzel igazolni magát?", options, key="quiz_radio")
+    st.info(f"**Belső monológ / Gondolat:**\n\n### „{q_data['monologue']}”")
+
+    healthy_label = "✅ Jogos igazságérzet / Egészséges határhúzás (Nem bűn)"
+    options = [healthy_label] + [t["name"] for t in temptations]
+    user_guess = st.radio("Hogyan értékeled ezt a gondolatot?", options, key="quiz_radio")
 
     col_btn1, col_btn2 = st.columns([1, 4])
     with col_btn1:
-        check_btn = st.button("Ellenőrzés")
+        check_btn = st.button("Ellenőrzés", type="primary")
     with col_btn2:
-        next_btn = st.button("Következő kifogás ➡️")
+        next_btn = st.button("Következő helyzet ➡️")
 
     if check_btn:
-        if user_guess == q_item["name"]:
-            st.success(f"🎯 **Telitalálat!** Ez valóban a **{q_item['name']}** önigazolása.")
-            st.write(f"**Valódi szükséglet, amit helyettesít:** {q_item['replacesTrueNeed']}")
+        if user_guess == q_data["name"]:
+            if q_data["is_healthy"]:
+                st.success("🎯 **Telitalálat! Ez nem bűn.**")
+                st.write(q_data["explanation"])
+            else:
+                st.success(f"🎯 **Telitalálat!** Ez valóban a **{q_data['name']}** önigazolása ({q_data['attitude']}).")
+                st.write(f"**Valódi szükséglet, amit helyettesít:** {q_data['explanation']}")
         else:
-            st.error(f"❌ **Nem egészen!** Ez a kifogás a **{q_item['name']}** csapdájához tartozik.")
-            st.write(f"**Miért veszélyes?** {q_item['replacesTrueNeed']}")
+            if q_data["is_healthy"]:
+                st.error("❌ **Vigyázat, itt túlzott a bűntudat!** Ez valójában egy egészséges határhúzás vagy ténymegállapítás, nem bűn.")
+                st.write(q_data["explanation"])
+            else:
+                st.error(f"❌ **Nem egészen!** Ez a kifogás a **{q_data['name']}** csapdájához tartozik ({q_data['attitude']}).")
+                st.write(f"**Miért veszélyes?** {q_data['explanation']}")
 
     if next_btn:
-        st.session_state.quiz_item = random.choice(temptations)
+        st.session_state.quiz_data = generate_quiz_question()
         st.rerun()
+
 # --- 4. MODUL: VIZUÁLIS FOLYAMATÁBRA ---
 elif menu == "🗺️ Vizuális Folyamatábra":
     st.subheader("🗺️ A Kísértés Anatómiája & Vészfékek (Vizuális Térkép)")
@@ -173,7 +262,9 @@ elif menu == "🗺️ Vizuális Folyamatábra":
     counter_1 = item["practicalCountermeasures"][0]
     counter_2 = item["practicalCountermeasures"][1] if len(item["practicalCountermeasures"]) > 1 else counter_1
 
-    # Szövegek tördelése a szebb megjelenésért
+    shields = get_shields(item)
+    primary_shield = shields[0]["monologue"] if shields else ""
+
     def wrap_text(text, max_len=36):
         words = text.split()
         lines, current = [], ""
@@ -191,7 +282,7 @@ elif menu == "🗺️ Vizuális Folyamatábra":
     s2 = wrap_text(f"2. {steps[1]['phase']}: {steps[1]['description']}")
     s3 = wrap_text(f"3. {steps[2]['phase']}: {steps[2]['description']}")
     s4 = wrap_text(f"4. {steps[3]['phase']}: {steps[3]['description']}")
-    shield = wrap_text(f"Önámítás: „{item['selfDeceptionShield']}”")
+    shield = wrap_text(f"Önámítás: „{primary_shield}”")
     true_need = wrap_text(f"VALÓDI MEGOLDÁS:\\n{item['replacesTrueNeed']}")
     brake1 = wrap_text(f"🛑 VÉSZFÉK 1 (Inger-szint):\\n{counter_1}")
     brake2 = wrap_text(f"✝️ VÉSZFÉK 2 ({jesus_ref}):\\n{counter_2}")
@@ -203,26 +294,22 @@ elif menu == "🗺️ Vizuális Folyamatábra":
         node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.12"];
         edge [fontname="Helvetica", fontsize=10];
 
-        // Piros/Narancs spirál csomópontok
         step1 [label="{s1}", fillcolor="#FFF3CD", color="#D97706", penwidth=1.5];
         hormone [label="🧬 Hormonális reakció:\\n{hormones}", shape=ellipse, fillcolor="#FDE8E8", color="#DC2626"];
         step2 [label="{s2}", fillcolor="#FEE2E2", color="#DC2626", penwidth=1.5];
         step3 [label="{s3}\\n\\n🎭 {shield}", fillcolor="#FECACA", color="#B91C1C", penwidth=1.5];
         step4 [label="{s4}", fillcolor="#991B1B", fontcolor="white", color="#7F1D1D", penwidth=2];
 
-        // Zöld megoldási csomópontok
         escape1 [label="{brake1}", fillcolor="#D1FAE5", color="#059669", penwidth=1.5];
         escape2 [label="{brake2}", fillcolor="#A7F3D0", color="#047857", penwidth=1.5];
         victory [label="✅ {true_need}", fillcolor="#065F46", fontcolor="white", color="#064E3B", penwidth=2];
 
-        // Lefelé tartó spirál élek
         step1 -> hormone [color="#DC2626", style=dashed];
         hormone -> step2 [color="#DC2626", label=" Dopamin-várakozás"];
         step2 -> step3 [color="#B91C1C", label=" Józan ész kikapcsol"];
         step3 -> step4 [color="#7F1D1D", label=" Impulzus győz"];
         step4 -> step1 [color="#991B1B", style=dotted, label=" Szégyen-ciklus (újraindul)", constraint=false];
 
-        // Zöld kilépési élek (Vészfékek)
         step2 -> escape1 [color="#059669", penwidth=1.8, label=" Kilépés / Súrlódás"];
         step3 -> escape2 [color="#047857", penwidth=1.8, label=" Gondolat leleplezése"];
         escape1 -> victory [color="#059669", penwidth=1.8];
@@ -232,7 +319,6 @@ elif menu == "🗺️ Vizuális Folyamatábra":
 
     st.graphviz_chart(dot_code, use_container_width=True)
 
-    # Jelmagyarázat és mélyebb elemzés az ábra alatt
     col_leg1, col_leg2 = st.columns(2)
     with col_leg1:
         st.error("**🔴 Bal oldali útvonal (A Csapda):** A Jakab 1:14–15 szerinti lefelé tartó spirál. Figyeld meg a szaggatott visszacsatoló nyilat alulról felfelé: a tett utáni dopamin-zuhanás és szégyenérzet visszadob az 1. lépésbe.")
