@@ -590,7 +590,7 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 st.rerun()
     # --- TAB 3: AI MODERN PÁRHUZAM & EXTRA BIBLIAI KARAKTER LEKÉRDEZŐ ---
     with tab3:
-        st.write("Vess össze bibliai és modern karaktereket, vagy kérdezz le **bármilyen szereplőt** ugyanezen az 1–10-es skálán!")
+        st.write("Vess össze bibliai és modern karaktereket, és tárd fel a **milestone lépcsőfokokat**, valamint a **hajlam és a szabad akarat** dinamikáját!")
 
         # API kulcs lekérése Secrets-ből VAGY oldalsávról
         api_key = st.secrets.get("GEMINI_API_KEY", "")
@@ -651,10 +651,10 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
                 chosen_char = char_options[selected_char_label]
 
-                if st.button("Modern párhuzam generálása 🚀", type="primary"):
+                if st.button("Modern párhuzam & Milestone elemzés 🚀", type="primary"):
                     with st.spinner("Neurobiológiai és teológiai összevetés készül..."):
                         prompt = f"""
-                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy.
                         Vedd alapul ezt a bibliai karaktert és diagnózist:
                         - Karakter: {chosen_char['name']} ({chosen_char['ref']})
                         - Súlyossági szint (1-10): {chosen_char['level']}/10
@@ -663,10 +663,11 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         - Elemzés: {chosen_char['analysis']}
 
                         Feladatod:
-                        1. Mutass be egy pontos **21. századi modern karaktert / élethelyzetet**, aki ugyanezen a {chosen_char['level']}/10-es szinten, ugyanezzel a belső mechanizmussal működik (pl. munkahelyi, digitális, családi vagy gyülekezeti közegben).
-                        2. Hasonlítsd össze 3 pontban a bibliai és a modern szereplő **önámító belső monológját** és **hormonális csapdáját**.
-                        3. Írd le, mi a modern ember számára a konkrét **kilépési pont / vészfék** ezen a szinten.
-                        Legyél lényegre törő, mély és gyakorlatias.
+                        1. **21. századi modern tükörkép:** Mutass be egy pontos mai karaktert / élethelyzetet, aki ugyanezen a {chosen_char['level']}/10-es szinten működik.
+                        2. **🛤️ Életelcsúszások és Milestone lépcsőfokok:** Írd le azt a 3–4 konkrét döntési mérföldkövet (mikrodöntést), ahogyan mindkettőjüknél a kezdeti szikrából teljessé vált a bűn (Jakab 1:15), és hol lett volna a kiszállási pont.
+                        3. **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** Elemezd, milyen esetleges személyiségzavar-jellegű sérülékenység vagy trauma tette csúszóssá a talajt, de mutass rá, hogyan egyenlítette ki Isten a pályát (lelkiismeret, figyelmeztetések, kegyelem), ami miatt a hajlam nem ad morális felmentést.
+                        4. **🛡️ Önámítás és Konkrét Vészfék:** Hasonlítsd össze a belső monológjukat és a mai kilépési pontot.
+                        Legyél mély, tárgyilagos és gyakorlatias.
                         """
                         try:
                             result_text, used_model = generate_with_fallback(prompt)
@@ -682,9 +683,9 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                     placeholder="pl. Salamon király vagy Bálám próféta..."
                 )
                 if st.button("Karakter elemzése az 1–10-es skálán 🔍", type="primary") and custom_char:
-                    with st.spinner(f"{custom_char} életútjának elemzése..."):
+                    with st.spinner(f"{custom_char} életútjának és döntési mérföldköveinek elemzése..."):
                         prompt = f"""
-                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy.
                         Elemezd a következő bibliai karaktert a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján (1 = első szikra/azonnali határhúzás, 3-4 = félelem/pillanatnyi botlás, 5-6 = tudatos határátlépés/önigazolás, 7-8 = lavina-effektus/ideológiai vakság, 9-10 = teljes megkeményedés/pusztítás):
 
                         Vizsgált karakter: {custom_char}
@@ -692,9 +693,10 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         Add meg az eredményt ebben a pontos struktúrában:
                         - **Bibliai igehelyek:** (pontos hivatkozások)
                         - **Bűnszint besorolás:** X / 10 (indoklással, miért ezen a szinten állt meg vagy bukott el)
-                        - **Gyökér-kísértés és Hormonális csapda:** (milyen valódi szükségletet helyettesített, és milyen idegrendszeri/hormonális folyamat zajlott benne)
-                        - **Az Önámítás Pajzsa:** (mi lehetett a belső monológja / kifogása)
-                        - **Kimenetel és Fordulópont:** (hogyan tért meg vagy miért keményedett meg, és mi a tanulság a mai hívők számára)
+                        - **🛤️ Életelcsúszások és Milestone lépcsőfokok:** (a 3–4 konkrét döntési lépcsőfok, ahogyan a bűn kifejlődött vagy megállt, megjelölve az elszalasztott vagy megragadott fordulópontokat)
+                        - **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** (milyen temperamentum, sebzettség vagy személyiségzavar-jellegű dinamika hajtotta, és hogyan biztosított Isten mégis egyenlő esélyt és figyelmeztetést a helyes döntéshez – miért nincs felmentés)
+                        - **Gyökér-kísértés és Hormonális csapda:** (milyen valódi szükségletet helyettesített, és milyen idegrendszeri folyamat zajlott benne)
+                        - **Az Önámítás Pajzsa & Tanulság:** (mi volt a belső monológja, és mi ebből a tanulság ma)
                         """
                         try:
                             result_text, used_model = generate_with_fallback(prompt)
@@ -717,22 +719,23 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         placeholder="pl. a hatalma csúcsán, vagy egy konkrét döntése kapcsán..."
                     )
 
-                if st.button("Bibliai tükörkép keresése & elemzése 🧭", type="primary") and famous_person:
-                    with st.spinner(f"Bibliai párhuzam keresése ehhez: {famous_person}..."):
+                if st.button("Bibliai tükörkép & Milestone elemzés 🧭", type="primary") and famous_person:
+                    with st.spinner(f"Bibliai párhuzam és életút-mérföldkövek elemzése: {famous_person}..."):
                         context_line = f"Kiemelt kontextus / életszakasz: {person_context}" if person_context else "Általános életút és fő karaktervonások alapján."
                         prompt = f"""
-                        Te egy keresztény teológus és neurobiológiai szakértő vagy.
-                        A feladatod, hogy a megadott ismert személyhez (objektív, tárgyilagos, nem ítélkező, hanem pszichológiai és lelki dinamikákat elemző módon) hozzárendeld a legpontosabb **bibliai tükörképet (karaktert)** a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján (1 = első szikra/határhúzás, 3-4 = pillanatnyi botlás/félelem, 5-6 = tudatos határátlépés/önigazolás, 7-8 = lavina-effektus/ideológiai vakság, 9-10 = teljes megkeményedés/rendszerszintű pusztítás).
+                        Te egy keresztény teológus és klinikai szemléletű neurobiológiai szakértő vagy.
+                        A feladatod, hogy a megadott ismert személyhez (objektív, tárgyilagos, nem ítélkező, hanem pszichológiai és lelki dinamikákat elemző módon) hozzárendeld a legpontosabb **bibliai tükörképet (karaktert)** a 'Kísértéstől a Bűnig' 1–10-es súlyossági skálája alapján.
 
                         Vizsgált ismert személy: {famous_person}
                         {context_line}
 
                         Add meg az elemzést ebben a pontos struktúrában:
                         - **Legpontosabb bibliai tükörkép:** [Bibliai karakter neve + pontos bibliai igehelyek]
-                        - **Bűnszint besorolás:** X / 10 (részletes indoklással, miért pont ezen a szinten találkozik a két életút dinamikája)
-                        - **Közös gyökér-kísértés és Hormonális csapda:** (milyen valódi belső szükségletet próbáltak helyettesíteni, és milyen idegrendszeri/hormonális jutalmazási vagy stressz-kör hajtotta mindkettőjüket)
-                        - **Az Önámítás Pajzsa:** (mi volt a jellemző belső monológ, amivel mindketten igazolták a tetteiket)
-                        - **Kimenetel, Fordulópont és Tanulság:** (hogyan alakult a bibliai karakter sorsa, hol volt a vészfék, és mi ebből a legfontosabb tanulság a mai hívők számára)
+                        - **Bűnszint besorolás:** X / 10 (részletes indoklással, miért ezen a szinten találkozik a két életút dinamikája)
+                        - **🛤️ Életelcsúszások és Milestone lépcsőfokok:** (hasonlítsd össze a 3–4 kulcsfontosságú döntési lépcsőfokot, ahogyan mindkét életútban a kezdeti kompromisszumokból kialakult a végső állapot)
+                        - **⚖️ Pszichés hajlam vs. Kiegyenlített pálya:** (milyen esetleges személyiségzavar-jellegű vonások, gyerekkori hiányok vagy neurobiológiai hajlamok könnyítették meg a csúszást, de hol voltak azok a józan, lelkiismereti és külső figyelmeztető pontok, amelyekkel Isten/a valóság kiegyenlítette a pályát – miért maradt meg a személyes felelősség)
+                        - **Közös gyökér-kísértés és Az Önámítás Pajzsa:** (milyen valódi szükségletet helyettesítettek, és mi volt a közös belső igazoló monológjuk)
+                        - **Kimenetel és Vészfék:** (hogyan alakult a bibliai karakter sorsa, és mi a legfontosabb tanulság a mai hívők számára)
                         """
                         try:
                             result_text, used_model = generate_with_fallback(prompt)
@@ -740,5 +743,6 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                             st.markdown(result_text)
                         except Exception as err:
                             st.error(f"❌ Hiba történt a generálás során: {err}")
+
 
 
