@@ -909,9 +909,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     3. **🐍 A Démoni befolyás válasza (Vádolás, önigazolás vagy megtévesztés):** (Hogyan próbálja a sötétség kihasználni ezt a helyzetet – akár hamis önigazolással, akár bénító vádolással és elszigeteléssel –, és hogyan kell ezt azonnal visszautasítani?)
                     """
                     try:
-                        # Tartalékoló modellválasztás
-                        
-                                           try:
                         models_to_try = [
                             "gemini-3.1-flash-lite",
                             "gemini-3.1-flash-lite-preview",
@@ -947,3 +944,4 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                             st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
                         st.error(f"❌ Váratlan hiba történt: {err}")
+
