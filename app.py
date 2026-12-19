@@ -184,12 +184,13 @@ elif menu == "🚨 SOS Vészhelyzeti Megszakító":
             for r in related_items:
                 st.markdown(f"- **{r['name']}** ({r['replacesTrueNeed']})")
 
+
+
 # --- 3. MODUL: ÖNÁMÍTÁS-DETEKTOR KVÍZ ---
 elif menu == "🎭 Önámítás-Detektor Kvíz":
     st.subheader("🎭 Bűn vagy Jogos Igazságérzet? – Önámítás-Detektor")
-    st.write("Döntsd el, hogy az alábbi belső monológ mögött egy kísértés önigazolása bújik meg, vagy egyszerűen a valóság józan megfogalmazása!")
+    st.write("Döntsd el első lépésben, hogy ez a gondolat a valóság józan megfogalmazása, vagy egy kísértés önigazolása!")
 
-    # Kérdés-bank összeállítása (összes bűn-monológ + egészséges határhúzás esetek)
     def generate_quiz_question():
         pool = []
         for t in temptations:
@@ -213,40 +214,54 @@ elif menu == "🎭 Önámítás-Detektor Kvíz":
 
     if "quiz_data" not in st.session_state:
         st.session_state.quiz_data = generate_quiz_question()
+    if "quiz_step1" not in st.session_state:
+        st.session_state.quiz_step1 = None  # "healthy" vagy "sin"
 
     q_data = st.session_state.quiz_data
 
     st.info(f"**Belső monológ / Gondolat:**\n\n### „{q_data['monologue']}”")
 
-    healthy_label = "✅ Jogos igazságérzet / Egészséges határhúzás (Nem bűn)"
-    options = [healthy_label] + [t["name"] for t in temptations]
-    user_guess = st.radio("Hogyan értékeled ezt a gondolatot?", options, key="quiz_radio")
+    # 1. LÉPÉS: Két nagy döntési gomb egymás mellett
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        if st.button("✅ Valóság / Jogos igazságérzet (Nem bűn)", use_container_width=True):
+            st.session_state.quiz_step1 = "healthy"
+    with col_g2:
+        if st.button("🐍 Önámítás / Kísértés (Bűn)", use_container_width=True):
+            st.session_state.quiz_step1 = "sin"
 
-    col_btn1, col_btn2 = st.columns([1, 4])
-    with col_btn1:
-        check_btn = st.button("Ellenőrzés", type="primary")
-    with col_btn2:
-        next_btn = st.button("Következő helyzet ➡️")
-
-    if check_btn:
-        if user_guess == q_data["name"]:
-            if q_data["is_healthy"]:
-                st.success("🎯 **Telitalálat! Ez nem bűn.**")
-                st.write(q_data["explanation"])
-            else:
-                st.success(f"🎯 **Telitalálat!** Ez valóban a **{q_data['name']}** önigazolása ({q_data['attitude']}).")
-                st.write(f"**Valódi szükséglet, amit helyettesít:** {q_data['explanation']}")
+    # 2. LÉPÉS: Értékelés a választás alapján
+    if st.session_state.quiz_step1 == "healthy":
+        if q_data["is_healthy"]:
+            st.success("🎯 **Telitalálat! Ez nem bűn.**")
+            st.write(q_data["explanation"])
         else:
-            if q_data["is_healthy"]:
-                st.error("❌ **Vigyázat, itt túlzott a bűntudat!** Ez valójában egy egészséges határhúzás vagy ténymegállapítás, nem bűn.")
-                st.write(q_data["explanation"])
-            else:
-                st.error(f"❌ **Nem egészen!** Ez a kifogás a **{q_data['name']}** csapdájához tartozik ({q_data['attitude']}).")
-                st.write(f"**Miért veszélyes?** {q_data['explanation']}")
+            st.error(f"❌ **Ez sajnos önámítás!** Itt a **{q_data['name']}** próbálja igazolni magát ({q_data['attitude']}).")
+            st.write(f"**Valódi szükséglet, amit helyettesít:** {q_data['explanation']}")
 
-    if next_btn:
+    elif st.session_state.quiz_step1 == "sin":
+        if q_data["is_healthy"]:
+            st.warning("⚠️ **Vigyázat, itt túlzott a bűntudat!** Ez valójában egy egészséges határhúzás vagy ténymegállapítás, nem bűn.")
+            st.write(q_data["explanation"])
+        else:
+            st.success("👍 **Jól érezted, ez valóban önámítás!** Melyik kísértés hangja ez pontosan?")
+            sin_options = ["— Válassz a listából —"] + [t["name"] for t in temptations]
+            selected_sin = st.selectbox("Melyik kísértés próbálja ezzel igazolni magát?", sin_options, key="sin_select")
+
+            if selected_sin != "— Válassz a listából —":
+                if selected_sin == q_data["name"]:
+                    st.success(f"🎯 **Tökéletes diagnózis!** Ez a **{q_data['name']}** ({q_data['attitude']}).")
+                    st.write(f"**Valódi szükséglet, amit helyettesít:** {q_data['explanation']}")
+                else:
+                    st.error(f"❌ **Majdnem!** Ez konkrétan a **{q_data['name']}** csapdájához tartozik ({q_data['attitude']}).")
+                    st.write(f"**Valódi szükséglet, amit helyettesít:** {q_data['explanation']}")
+
+    st.divider()
+    if st.button("Következő helyzet ➡️"):
         st.session_state.quiz_data = generate_quiz_question()
+        st.session_state.quiz_step1 = None
         st.rerun()
+
 
 # --- 4. MODUL: VIZUÁLIS FOLYAMATÁBRA ---
 elif menu == "🗺️ Vizuális Folyamatábra":
