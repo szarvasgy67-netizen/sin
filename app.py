@@ -349,34 +349,34 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
 
     STAGE_INFO = {
         (1, 2): {
-            "title": "1–2. szint: A Szikra és az Azonnali Határhúzás (Kísértés fázis)",
+            "title": "1–2. szint: A Szikra és az Azonnali Határhúzás (Kívülről érkező 'tüzes nyíl')",
             "color": "success",
-            "brain_and_soul": "Az inger, a hiányérzet vagy a külső nyomás megjelenik, de a prefrontális kéreg (józan döntés) és a lelkiismeret azonnal megálljt parancsol. Még nincs beleegyezés.",
-            "intervention": "🛡️ **Szükséges lépés:** Azonnali kilépés a helyzetből ('menekülés'), környezettervezés és ima."
+            "brain_and_soul": "Az inger vagy kísértő gondolat megjelenik (a szellemvilág kívülről kopogtat), de a józan döntés és a Szentlélek iránti engedelmesség azonnal eloltja a tüzes nyilat (Efézus 6:16). Még nincs nyitott ajtó.",
+            "intervention": "🛡️ **Szükséges lépés:** Azonnali ellenállás az Igével (Máté 4:4), fizikai kilépés a helyzetből és imádság."
         },
         (3, 4): {
-            "title": "3–4. szint: Elidőzés, Félelem és Pillanatnyi Botlás",
+            "title": "3–4. szint: Elidőzés, Félelem és Pillanatnyi Botlás (A megnyíló rés)",
             "color": "info",
-            "brain_and_soul": "A figyelem megállapodik az ingeren, vagy akut félelem/stressz (adrenalin-pánik) hatására megtörténik a botlás. A lelkiismeret még teljesen él, azonnali a bűnbánat.",
-            "intervention": "⚡ **Szükséges lépés:** Fiziológiai reset, őszinte bűnvallás és a kiváltó érzelmi hiány (HALT) rendezése."
+            "brain_and_soul": "A figyelem megállapodik az ingeren, vagy félelem/adrenalin-pánik hatására megtörténik a botlás. A sötétség erői a pszichés sebezhetőségen keresztül próbálnak vádolni (Jelenések 12:10), de a lelkiismeret még él.",
+            "intervention": "⚡ **Szükséges lépés:** Fiziológiai reset, azonnali őszinte bűnvallás (1János 1:9 – ajtó bezárása) és a vádoló gondolatok elutasítása."
         },
         (5, 6): {
-            "title": "5–6. szint: Tudatos Határátlépés és Önigazolás (Bűn fogantatása)",
+            "title": "5–6. szint: Tudatos Határátlépés és Önigazolás ('Helyet adni az ördögnek')",
             "color": "warning",
-            "brain_and_soul": "A személy már tudatosan alkudozik, saját kiskapukat keres, és működésbe lép az 'Önámítás Pajzsa'. A tett már valós kárt okoz önmagának és másoknak.",
-            "intervention": "🔍 **Szükséges lépés:** Az önámítás leleplezése, elszámoltathatóság (bizalmi társ) és jóvátétel."
+            "brain_and_soul": "A meg nem bánt, megideologizált bűn már belső fogódzót ('helyet' – Efézus 4:27) ad a démoni befolyásnak. A pszichológiai önámítás és a szellemi megtévesztés egymást erősíti.",
+            "intervention": "🔍 **Szükséges lépés:** Az önámítás leleplezése, bűnbánat, közösségi elszámoltathatóság (Jakab 5:16) és jóvátétel."
         },
         (7, 8): {
-            "title": "7–8. szint: 'Lavina-effektus' (Bűn bűnt szül) és Ideológiai Vakság",
+            "title": "7–8. szint: 'Lavina-effektus' és Szellemi Megkötözöttség",
             "color": "error",
-            "brain_and_soul": "Az egyik bűn elfedése újabb, súlyosabb bűnöket szül, vagy a személy már 'szent' ideológiával igazolja a pusztítást. A dopamin- és hatalmi körök beszűkítik az empátiát.",
-            "intervention": "🚨 **Szükséges lépés:** Külső, radikális prófétai szembesítés ('Nátán-pillanat') és mély lelkigondozás."
+            "brain_and_soul": "A dopamin- és hatalmi körök beszűkítik a tudatot, miközben szellemi szinten a megtévesztés szelleme vakságot okoz (2Korinthus 4:4). A személy már 'szent' ideológiával védi a bűnt.",
+            "intervention": "🚨 **Szükséges lépés:** Külső prófétai szembesítés ('Nátán-pillanat'), közbenjáró imádság, böjt és mély lelkigondozás."
         },
         (9, 10): {
-            "title": "9–10. szint: Teljes Megkeményedés és Áttétes Pusztítás",
+            "title": "9–10. szint: Teljes Megkeményedés és Démoni Uralom / Pusztítás",
             "color": "error",
-            "brain_and_soul": "A bűn az identitás részévé vált, a lelkiismeret elnémult ('megbélyegzett lelkiismeret' – 1Tim 4:2). Hidegvérű számítás, mások életeinek tönkretétele és az igazság gyűlölete jellemzi.",
-            "intervention": "🛑 **Szükséges lépés:** A környezet azonnali védelme (határhúzás), és imádság a radikális isteni beavatkozásért."
+            "brain_and_soul": "A lelkiismeret elnémult (1Timóteus 4:2), a személyiségzavar és a szellemi sötétség teljesen összefonódott (mint Saul királynál vagy Júdásnál). A bűn már aktívan rombolja a környezetet.",
+            "intervention": "🛑 **Szükséges lépés:** A környezet azonnali védelme, szabadító imádság és Krisztus hatalma alá való teljes alárendelés."
         }
     }
 
