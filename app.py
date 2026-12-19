@@ -141,8 +141,11 @@ menu = st.sidebar.radio(
         "🚨 SOS Vészhelyzeti Megszakító",
         "🎭 Önámítás-Detektor Kvíz",
         "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek",
-        "🕊️ Hang-Megkülönböztető Iránytű"
+        "🕊️ Hang-Megkülönböztető Iránytű",
+        "🧮 Rágódás & Keserűség Kalkulátor"
     ]
+)
+
 )
 
 
@@ -952,3 +955,112 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     except Exception as err:
                         st.error(f"❌ Váratlan hiba történt: {err}")
 
+# --- 7. MODUL: RÁGÓDÁS & KESERŰSÉG KALKULÁTOR ---
+elif menu == "🧮 Rágódás & Keserűség Kalkulátor":
+    st.subheader("🧮 Rágódás & Keserűség Kalkulátor (Zsidók 12:15)")
+    st.markdown("*Mérd fel, hogy az adott helyzeten való gondolkodásod még az építő **béreai tisztánlátás** (feldolgozás), vagy már a **kortizol-alapú rágódás és keserűség** zónájában jár!*")
+
+    st.divider()
+
+    col_k1, col_k2 = st.columns([1, 1])
+
+    with col_k1:
+        st.markdown("#### 1. Mentális terhelés és fókusz")
+        time_spent = st.slider(
+            "Mennyi időt vesz el a gondolataidból naponta ez az ügy / személy? (0 = szinte semmit, 10 = szinte állandóan ezen jár az agyam)",
+            0, 10, 3
+        )
+
+        duration_days = st.selectbox(
+            "Mióta tart ez az intenzív foglalkozás a témával?",
+            [
+                "Friss helyzet (1–3 napja történt)",
+                "Néhány hete tartó feldolgozás (1–4 hét)",
+                "Hónapok óta visszatérő téma (1–6 hónap)",
+                "Évek óta tartó, lezáratlan sérelem / ügy (6+ hónap)"
+            ]
+        )
+
+        thought_direction = st.radio(
+            "Mi a gondolataid fő iránya, amikor eszedbe jut?",
+            [
+                "🔍 Tisztánlátás és tanulság levonása (hogy legközelebb bölcsebb legyek)",
+                "🔄 Folyamatos visszajátszás ('Mit kellett volna mondanom, miért tette ezt?')",
+                "⚔️ Igazságszolgáltatás / Leleplezés vágya ('Bárcsak mindenki látná, milyen valójában')"
+            ]
+        )
+
+    with col_k2:
+        st.markdown("#### 2. Testi, kapcsolati és szellemi tünetek")
+        sym_sleep = st.checkbox("Elalvás előtt vagy ébredéskor azonnal beindulnak ezek a gondolatok")
+        sym_body = st.checkbox("Testi feszültséget érzek (gyomorgörcs, szapora pulzus, állkapocs-szorítás), ha rá gondolok")
+        sym_talk = st.checkbox("A baráti/családi beszélgetéseim újra és újra erre a témára terelődnek")
+        sym_prayer = st.checkbox("Az imádságomban vagy bibliaolvasásomban is megjelenik a feszültség / igazságérzeti vita")
+        sym_joy = st.checkbox("Észrevettem, hogy cinikusabb, bizalmatlanabb vagy ingerlékenyebb lettem másokkal is")
+
+    st.divider()
+
+    if st.button("Rágódás-index kiszámítása 📊", type="primary", use_container_width=True):
+        # Pontszámítás (max 100 pont)
+        score = time_spent * 4  # max 40 pont
+
+        duration_scores = {
+            "Friss helyzet (1–3 napja történt)": 5,
+            "Néhány hete tartó feldolgozás (1–4 hét)": 10,
+            "Hónapok óta visszatérő téma (1–6 hónap)": 18,
+            "Évek óta tartó, lezáratlan sérelem / ügy (6+ hónap)": 25
+        }
+        score += duration_scores[duration_days]  # max 25 pont
+
+        direction_scores = {
+            "🔍 Tisztánlátás és tanulság levonása (hogy legközelebb bölcsebb legyek)": 0,
+            "🔄 Folyamatos visszajátszás ('Mit kellett volna mondanom, miért tette ezt?')": 12,
+            "⚔️ Igazságszolgáltatás / Leleplezés vágya ('Bárcsak mindenki látná, milyen valójában')": 20
+        }
+        score += direction_scores[thought_direction]  # max 20 pont
+
+        symptoms_count = sum([sym_sleep, sym_body, sym_talk, sym_prayer, sym_joy])
+        score += symptoms_count * 3  # max 15 pont
+
+        score = min(score, 100)
+
+        # Eredmény megjelenítése
+        st.metric("Aktuális Rágódás & Keserűség Index", f"{score} / 100%")
+        st.progress(score / 100)
+
+        if score <= 25:
+            st.success("### 🟢 1. Zóna: Béreai tisztánlátás és egészséges feldolgozás (0–25%)")
+            st.write("""
+            **Diagnózis:** A gondolkodásod jelenleg a tények megértését és a határaid védelmét szolgálja. Nem a sérelem irányít téged, hanem te kezeled a tapasztalatot.
+            - **🧬 Neurobiológia:** A prefrontális kéreg (racionális elemzés) aktív, nincs krónikus kortizol-terhelés.
+            - **✝️ Bibliai iránytű:** *„Mindent vizsgáljatok meg, a jót tartsátok meg!”* (1Thesszalonika 5:21). Zárd le a tanulságot, adj hálát a szabadságodért, és lépj tovább!
+            """)
+
+        elif score <= 55:
+            st.info("### 🟡 2. Zóna: Kezdődő mentális körforgás (26–55%)")
+            st.write("""
+            **Diagnózis:** A jogos vizsgálódás kezd átcsúszni ismétlődő visszajátszásba. Az agyad még megoldást keres, de már ugyanazokat a köröket futja új információ nélkül.
+            - **🧬 Neurobiológia:** Enyhe, visszatérő amygdala-aktiváció; minden felidézés újra kivált egy kisebb stresszhormon-löketet.
+            - **🛡️ Kilépési lépés:** Jelölj ki egy tudatos „gondolkodási keretet” (pl. írd le papírra egyszer és mindenkorra a tanulságokat), és amikor újra felbukkan a téma, tudatosan válts fókuszt.
+            """)
+
+        elif score <= 80:
+            st.warning("### 🟠 3. Zóna: Aktív rágódás és Kortizol-csapda (56–80%)")
+            st.write("""
+            **Diagnózis:** A helyzet vagy személy már „bérel helyet a gondolataidban”. A jogos igazságérzetedet az idegrendszered folyamatos vészhelyzetként éli meg.
+            - **🧬 Neurobiológia:** Krónikus kortizol- és adrenalin-hurok. Az agyad összekeveri az emlék felidézését a jelenlegi fizikai veszéllyel, ami alvászavarhoz és kimerüléshez vezet.
+            - **⚔️ Szellemi & Gyakorlati reset:**
+              1. **Beszélgetés-böjt:** Tarts 14 nap szünetet – ne beszélj erről a témáról senkivel.
+              2. **Ítélet átadása:** Mondd ki imában: *„Uram, én megértettem a tanulságot, a végső igazságszolgáltatást most leteszem a Te kezedbe.”* (Róma 12:19).
+            """)
+
+        else:
+            st.error("### 🔴 4. Zóna: A keserűség gyökere – Veszélyzóna (81–100%)")
+            st.write("""
+            **Diagnózis:** A Zsidókhoz írt levél 12:15 figyelmeztetése vált aktuálissá: *„...nehogy a keserűségnek bármely gyökere felnövekedve kárt okozzon, és sokakat megfertőzzön.”* Bár a sérelem vagy az igazságtalanság valós volt, a folyamatos rágódás most már téged és a kapcsolataidat mérgezi.
+            - **🧬 Neurobiológia:** Tartós szimpatikus idegrendszeri túlpörgés, beszűkült figyelem és érzelmi kimerülés (kiégés).
+            - **🛑 Azonnali szabadulási protokoll:**
+              1. **Radikális elengedés (Megbocsátás mint döntés):** Nem a másik tettét mented fel, hanem saját magadat szabadítod ki a börtönből.
+              2. **Külső bizalmi segítség:** Beszélj egy érett lelkigondozóval vagy keresztény szakemberrel, aki segít lezárni ezt a fejezetet.
+              3. **Fókuszcsere (Filippi 4:8):** Tudatosan építs be új, alkotó célokat a napjaidba, hogy az agyad új idegpályákat építsen.
+            """)
