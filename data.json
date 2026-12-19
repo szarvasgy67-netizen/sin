@@ -44,7 +44,20 @@
         "Virtue signaling (erényfitogtatás és morális felsőbbrendűség kommentháborúkban)",
         "Önmegváltó 'self-made' kultúra ('nincs szükségem senkire' mentalitás)"
       ],
-      "selfDeceptionShield": "Én nem vagyok beképzelt, csak reálisan látom, hogy mennyivel magasabb szinten állok másoknál – végül is valakinek képviselnie kell a minőséget.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Hamis alázat / Farizeusi hála",
+          "monologue": "Én tényleg egy semmi vagyok, csak egy porszem, de azért hálát adok Istennek, hogy engem már megszabadított azoktól a hibáktól, amikben a többiek még vergődnek."
+        },
+        {
+          "attitude": "🧠 Szellemi / Szakmai fölény",
+          "monologue": "Én nem vagyok beképzelt, csak reálisan látom, hogy mennyivel magasabb szinten és tisztább látással állok másoknál – végül is valakinek képviselnie kell a minőséget."
+        },
+        {
+          "attitude": "💔 Mártíromság / Nélkülözhetetlenség",
+          "monologue": "Úgyis csak én csinálom meg rendesen ebben a közösségben; ha én nem lennék, az egész szolgálat szétesne, mert mások megbízhatatlanok."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Aki pedig legnagyobb közöttetek, az legyen a szolgátok.",
@@ -112,7 +125,20 @@
         "Társkereső appok 'húspiac-mechanizmusa' (végtelen opció illúziója elköteleződés helyett)",
         "Paraszociális fizetős platformok (OnlyFans), ahol az intimitás illúziója megvásárolható"
       ],
-      "selfDeceptionShield": "Csak levezetem a napi feszültséget, ez teljesen természetes biológiai szükséglet, és nem ártok vele senkinek.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🧠 Biológiai / Stresszoldó kifogás",
+          "monologue": "Csak levezetem a napi feszültséget és a szolgálat terheit, ez teljesen természetes biológiai szükséglet, és nem ártok vele senkinek."
+        },
+        {
+          "attitude": "💔 Magányosság / Érzelmi kompenzáció",
+          "monologue": "Senki nem ért meg és nem figyel rám igazán; Isten biztosan megérti, hogy ebben a magányban szükségem van egy kis melegségre és vigaszra."
+        },
+        {
+          "attitude": "🛡️ Ártalmatlanság illúziója",
+          "monologue": "Csak nézelődöm vagy beszélgetek, amíg nem lépek át egy fizikai határt a valóságban, addig ez nem igazi hűtlenség vagy bűn."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Ha a jobb szemed megbotránkoztat téged, vájd ki, és vesd el magadtól...",
@@ -180,7 +206,20 @@
         "Kényszeres akcióvadászat és felesleges tárgyak halmozása",
         "Mérgező 'hustle culture' (pihenés nélküli pénzhajsza)"
       ],
-      "selfDeceptionShield": "Én nem vagyok kapzsi, csak a családom jövőjét akarom bebiztosítani – ha meglesz a következő tízmillió, utána tényleg leállok.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🛡️ Családfenntartó felelősség",
+          "monologue": "Én nem vagyok kapzsi, csak a családom jövőjét akarom bebiztosítani – ha meglesz a következő tartalék, utána tényleg leállok és többet pihenek."
+        },
+        {
+          "attitude": "🕊️ Kegyes célok / Adakozási ígéret",
+          "monologue": "Azért hajtok ennyire a pénzért, hogy később annál bőkezűbben tudjam támogatni a gyülekezetet és a missziót – Istennek szüksége van tehetős emberekre."
+        },
+        {
+          "attitude": "⚖️ Áldás-teológia / Önigazolás",
+          "monologue": "A kemény munkát Isten megáldja, és semmi rossz nincs abban, ha élvezem az eredményét – végül is Ábrahám és Salamon is gazdag volt."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Ne gyűjtsetek magatoknak kincseket a földön... Nézzétek az égi madarakat!",
@@ -248,7 +287,20 @@
         "Kommentháborúk és digitális lincselés (cancel culture)",
         "Közúti agresszió és otthoni feszültséglevezetés"
       ],
-      "selfDeceptionShield": "Én nem vagyok indulatos, csak kiállok az igazságért – ha nem szólok be neki keményen, azt hiszi, bármit megtehet.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Szent igazságérzet (Teológiai köntös)",
+          "monologue": "Jézus is ostorral űzte ki a kufárokat a templomból. Ha most nem csapok az asztalra keményen, azzal magát az igazságot árulom el."
+        },
+        {
+          "attitude": "🛡️ Nevelő szándék / Határhúzás",
+          "monologue": "Én nem vagyok indulatos, csak kiállok az igazságért – ha nem szólok be neki keményen, azt hiszi, bármit megtehet."
+        },
+        {
+          "attitude": "⚖️ Áldozati reakció",
+          "monologue": "Bárki más az én helyemben már rég felrobbant volna. Én csak visszatükrözöm azt a tiszteletlenséget, ahogy velem bántak."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Előbb békülj ki atyádfiával, és csak azután menj el, és mutasd be áldozatodat!",
@@ -316,7 +368,20 @@
         "LinkedIn szakmai szorongás ('mindenki sikeresebb nálam')",
         "Ismerősök utazásainak, házának és gyerekeinek méricskélése"
       ],
-      "selfDeceptionShield": "Nem irigylem tőle, csak igazságtalannak tartom, hogy neki ilyen könnyen összejött minden, miközben én sokkal többet dolgozom.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "⚖️ Igazságérzet / Teljesítmény-mérés",
+          "monologue": "Nem irigylem tőle, csak igazságtalannak tartom, hogy neki ilyen könnyen összejött minden, miközben én sokkal többet dolgozom és szolgálok."
+        },
+        {
+          "attitude": "🕊️ Lelki aggódás / Kritikus látás",
+          "monologue": "Örülök a sikerének, tényleg, csak féltem őt, mert ekkora elismerés és anyagi áldás mellett nagyon könnyű elbizakodottá válni."
+        },
+        {
+          "attitude": "😔 Kisebbrendűség / Önsajnálat",
+          "monologue": "Nyilván neki könnyű hálásnak és derűsnek lennie ilyen háttérrel – ha nekem is ennyi lehetőségem lenne, én is sokkal többre vittem volna."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Vagy a te szemed azért gonosz, mert én jó vagyok? ... Mi közöd hozzá? Te kövess engem!",
@@ -384,7 +449,20 @@
         "'Binge-watching' (éjszakába nyúló sorozatdarálás)",
         "Túlzott koffein-, energiaital- vagy alkoholfogyasztás stresszkezelésre"
       ],
-      "selfDeceptionShield": "Egész nap keményen dolgoztam, megérdemlem ezt a kis kényeztetést – majd holnaptól odafigyelek.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🔋 Megérdemelt jutalom / Öngondoskodás",
+          "monologue": "Egész nap keményen dolgoztam és másoknak adtam, megérdemlem ezt a kis kényeztetést – majd holnaptól odafigyelek."
+        },
+        {
+          "attitude": "🕊️ Keresztény szabadság / Hála",
+          "monologue": "Minden teremtménye jó Istennek, és semmi sem elvetendő, ha hálaadással élünk vele – nem szabad törvényeskedővé válni."
+        },
+        {
+          "attitude": "🤝 Közösségi / Vendégszereteti kifogás",
+          "monologue": "Nem akartam megbántani a vendéglátót vagy elrontani a közösségi hangulatot azzal, hogy visszautasítom a repetát."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Nemcsak kenyérrel él az ember, hanem minden igével, amely Isten szájából származik.",
@@ -410,7 +488,6 @@
         "Képernyőmentes étkezés: ne egyél tévé vagy telefon előtt, hogy az agyad érzékelje a jóllakottságot."
       ]
     },
-
     {
       "id": "restseg",
       "name": "Restség / Lelki Fáradtság",
@@ -453,7 +530,20 @@
         "Krónikus halogatás és döntésképtelenség",
         "Videójáték- és szórakozásfüggőség a valódi élet feladatai helyett"
       ],
-      "selfDeceptionShield": "Most csak feltöltődöm és kipihenem magam, mert túl sokat vállaltam – holnap tiszta fejjel biztosan nekikezdek.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Kegyes várakozás / Passzivitás",
+          "monologue": "Most nem szabad erőlködni és a magam erejéből kapkodni; bölcsebb, ha csendben várok, amíg Isten magától kinyitja az ajtókat."
+        },
+        {
+          "attitude": "🔋 Hamis önvédelem / Kiégés-kerülés",
+          "monologue": "Isten nem akarja, hogy kiégjek. Most csak feltöltődöm és görgetek egy kicsit, mert túl sokat vállaltam – holnap tiszta fejjel biztosan nekikezdek."
+        },
+        {
+          "attitude": "😔 Kicsinyhitűség / Tehetetlenség",
+          "monologue": "Minek kezdjek bele ebbe a feladatba vagy szolgálatba, úgyis túl gyenge és alkalmatlan vagyok hozzá, mások sokkal jobban megcsinálják."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Te gonosz és rest szolga... Jól van, jó és hű szolgám, kevésen voltál hű, sokra bízlak ezután!",
@@ -521,7 +611,20 @@
         "Morális pózolás (online felháborodás olyan ügyekben, amelyekért a valóságban semmit nem teszünk)",
         "Vállalati és intézményi 'greenwashing' / ál-empatikus PR-kommunikáció"
       ],
-      "selfDeceptionShield": "Nem akartam botrányt okozni vagy rossz példát mutatni másoknak, ezért inkább megtartom magamnak a problémáimat, és mosolygok.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🛡️ Példamutatás / Botránykerülés",
+          "monologue": "Nem akartam botrányt okozni vagy rossz példát mutatni a gyülekezetnek, ezért inkább megtartom magamnak a bűneimet, és mosolygok."
+        },
+        {
+          "attitude": "🙏 Kegyes elvárásoknak való megfelelés",
+          "monologue": "Ha őszintén elmondanám, mivel küzdök, megbotránkoznának rajtam, és nem bíznának rám többé szolgálatot – az Úr ügye érdekében jobb, ha erősnek látszom."
+        },
+        {
+          "attitude": "⚖️ Kettős mérce / Önigazolás",
+          "monologue": "Az én botlásom csak egy pillanatnyi gyengeség a nagy nyomás alatt, de amit ő csinál, az már valódi engedetlenség és tiszteletlenség."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Te pedig amikor imádkozol, menj be a belső szobádba, és ajtódat bezárva imádkozzál Atyádhoz titokban!",
@@ -589,7 +692,20 @@
         "Önéletrajzok, sikerek és pénzügyi helyzetek kozmetikázása",
         "Clickbait és manipulált kontextusú információk terjesztése"
       ],
-      "selfDeceptionShield": "Nem akartam megbántani az igazsággal, és különben is csak egy apró füllentés volt, amivel senkinek nem ártottam.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "❤️ Kegyes tapintat / Kímélet",
+          "monologue": "Nem akartam megbántani az igazsággal, és különben is csak egy apró füllentés volt, amivel senkinek nem ártottam."
+        },
+        {
+          "attitude": "🤐 Féligazság / Elhallgatás",
+          "monologue": "Tulajdonképpen nem hazudtam, csak nem mondtam el minden részletet – nem kötelességem mindent kiteregetni, ha nem kérdeztek rá pontosan."
+        },
+        {
+          "attitude": "🛡️ Önvédelem / Békesség megőrzése",
+          "monologue": "Ha most kimondanám a teljes igazságot, abból csak felesleges vita és széthúzás lenne, a békesség pedig fontosabb."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "A ti beszédetekben az igen legyen igen, a nem pedig nem; ami ezen felül van, az a gonosztól van.",
@@ -657,7 +773,20 @@
         "Munkamánia és karrier-bálványozás (a teljesítmény mint az egyetlen értékforrás)",
         "Politikai ideológiák, hírességek vagy sportcsapatok fanatikus követése"
       ],
-      "selfDeceptionShield": "Nekem csak a munkámhoz és a kapcsolattartáshoz kell állandóan a telefonom, bármikor le tudnám tenni, ha akarnám.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "💼 Szükségszerűség / Munka",
+          "monologue": "Nekem csak a munkámhoz és a gyülekezeti/családi kapcsolattartáshoz kell állandóan a telefonom, bármikor le tudnám tenni, ha akarnám."
+        },
+        {
+          "attitude": "🕊️ Lelki tartalomfogyasztás",
+          "monologue": "Hiszen keresztény podcastokat, prédikációkat és híreket követek online – ez épít, nem pedig időpazarlás vagy függőség."
+        },
+        {
+          "attitude": "🔋 Megérdemelt kikapcsolódás",
+          "monologue": "Egész nap másoknak szolgáltam és dolgoztam, estére jár ennyi zsibbadás a képernyő előtt, hogy kikapcsoljon az agyam."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Az Urat, a te Istenedet imádd, és csak neki szolgálj!",
@@ -716,7 +845,7 @@
         },
         {
           "step": 4,
-          "phase": "Bénultság és K hitetlenség",
+          "phase": "Bénultság és Hitetlenség",
           "description": "A jelen örömének elvesztése és a cselekvőképesség beszűkülése."
         }
       ],
@@ -725,7 +854,20 @@
         "Egészségügyi szorongás (tünetek végtelen keresése az interneten)",
         "Pénzügyi és gazdasági pánik-tartalmak fogyasztása"
       ],
-      "selfDeceptionShield": "Én nem aggódom, csak előrelátó és felelősségteljes vagyok – valakinek a legrosszabbra is fel kell készülnie.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🧠 Felelősségtudat / Józan előrelátás",
+          "monologue": "Én nem aggódom, csak előrelátó és felelősségteljes vagyok – valakinek a legrosszabbra is fel kell készülnie, Isten is jó sáfárságot vár el."
+        },
+        {
+          "attitude": "❤️ Szeretet és gondoskodás álcája",
+          "monologue": "Azért nem tudok aludni éjszaka a szeretteim miatt, mert ennyire mélyen szeretem őket; aki ilyenkor nyugodt, az közömbös."
+        },
+        {
+          "attitude": "⚖️ Realizmus / Tapasztalat",
+          "monologue": "Ez nem hitetlenség, hanem józan realizmus. A mai világban naivitás lenne egyszerűen csak hátradőlni és bízni."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Ne aggódjatok tehát a holnap miatt, mert a holnap majd aggódik magáért: elég minden napnak a maga baja.",
@@ -751,7 +893,7 @@
         "Hírfogyasztás korlátozása napi 1×15 percre."
       ]
     },
-        {
+    {
       "id": "manipulacio",
       "name": "Manipuláció / Érzelmi Zsarolás",
       "latinName": "Manipulatio",
@@ -794,7 +936,20 @@
         "Love bombing (túlzott, gyors rajongás, majd hirtelen érzelmi megvonás)",
         "Sötét pszichológiai marketing és szektás közösségi nyomásgyakorlás"
       ],
-      "selfDeceptionShield": "Én csak jót akarok neki, és mivel ő nem látja át a helyzetet, kénytelen vagyok egy kicsit terelgetni a helyes irányba.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🛡️ Jóindulatú terelgetés",
+          "monologue": "Én csak jót akarok neki, és mivel ő lelkileg még éretlen és nem látja át a helyzetet, kénytelen vagyok egy kicsit a helyes irányba terelgetni."
+        },
+        {
+          "attitude": "💔 Mártíromság / Önfeláldozás",
+          "monologue": "Én mindent feláldoztam értetek, az egész életemet nektek adtam, és csak ennyit kértem cserébe – ha most nemet mondasz, azzal engem teszel tönkre."
+        },
+        {
+          "attitude": "🕊️ Lelki bűntudatkeltés",
+          "monologue": "Ha igazán szeretnéd az Urat és engem, akkor nem is lenne kérdés, hogy ezt megteszed-e – nagyon elszomorít a keményszívűséged."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "A ti beszédetekben az igen legyen igen, a nem pedig nem; ami ezen felül van, az a gonosztól van.",
@@ -863,7 +1018,20 @@
         "Munkahelyi sikkasztás, számlagyárak és adócsalás",
         "Szellemi tulajdon és mások munkájának ellopása (plágium)"
       ],
-      "selfDeceptionShield": "Csak visszaveszem azt, ami amúgy is járna nekem ennyi munka után – a cég/állam úgysem veszi észre ezt az összeget.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Kegyes / Lelki igazolás",
+          "monologue": "Isten azt akarja, hogy a családnak mindene meglegyen, és különben is a gyülekezetnek vagy jó célra is adok majd belőle."
+        },
+        {
+          "attitude": "⚖️ Igazságérzet / Kompenzáció",
+          "monologue": "Csak visszaveszem azt, ami amúgy is járna nekem ennyi túlóra és alulfizetett munka után – a cég vagy az állam úgysem érzi meg."
+        },
+        {
+          "attitude": "⏳ Átmeneti megoldás",
+          "monologue": "Ez nem lopás, csak egy átmeneti kölcsön – amint rendeződik a helyzetem, kamatostul visszateszem."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Aki a legkevesebben hű, az a sokon is hű; és aki a legkevesebben hamis, az a sokon is hamis.",
@@ -927,7 +1095,20 @@
         "Nepotizmus (szakértelem helyett rokonok/barátok pozícióba ültetése)",
         "Hálapénz és kivételezés az egészségügyben, oktatásban vagy hivatalokban"
       ],
-      "selfDeceptionShield": "Mindenki így csinálja, ez a rendszer része – ha én nem fogadom el, más úgyis elteszi, legalább jó helyre kerül.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Missziós / Közösségi érdek",
+          "monologue": "Ha én nem fogadom el és nem osztom vissza a megfelelő köröknek, más úgyis elteszi – így legalább jó ügyekre és hívő emberekhez kerül a forrás."
+        },
+        {
+          "attitude": "🤝 Testvéri / Baráti lojalitás",
+          "monologue": "A Szentírás is azt mondja, hogy elsősorban a hitben való testvéreinkkel tegyünk jót – ez nem kivételezés, hanem összetartás."
+        },
+        {
+          "attitude": "⚙️ Rendszerkényszer / Pragmatizmus",
+          "monologue": "Mindenki így csinálja, ez a rendszer része; ha nem alkalmazkodom a játékszabályokhoz, teljesen partvonalra kerülök és semmit sem tudok elérni."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "A pogányok fejedelmei uralkodnak rajtuk... Köztetek azonban ne így legyen, hanem aki naggyá akar lenni köztetek, az legyen a szolgátok!",
@@ -991,7 +1172,20 @@
         "Iskolai és munkahelyi zaklatás (bullying / mobbing)",
         "Online gyűlöletkampányok és fizikai erőszakra buzdítás"
       ],
-      "selfDeceptionShield": "Ő provokált ki belőlem mindent, nem hagyott más választást – ha rendesen viselkedett volna, nem kellett volna felemelnem a kezem/hangom.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Torzított tekintélyelv / Fegyelmezés",
+          "monologue": "Isten rendje szerint nekem kell fenntartanom a fegyelmet és a rendet; aki kíméli a vesszőt, az gyűlöli a rábízottakat – ez az ő javukat szolgálja."
+        },
+        {
+          "attitude": "⚖️ Áldozathibáztatás / Provokáció",
+          "monologue": "Ő provokált ki belőlem mindent, nem hagyott más választást – ha rendesen és tisztelettudóan viselkedett volna, nem kellett volna felemelnem a hangom vagy a kezem."
+        },
+        {
+          "attitude": "🛡️ Önvédelem / Erődemonstráció",
+          "monologue": "Ebben a világban csak az erőből értenek az emberek; ha nem mutatok határozott keménységet, eltipornak."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Boldogok a békességszerzők, mert ők Isten fiainak mondatnak.",
@@ -1060,7 +1254,24 @@
         "Munkahelyi fúrás és háttérben történő intrikálás",
         "Bulvár- és kibeszélő csoportok a közösségi médiában"
       ],
-      "selfDeceptionShield": "Én nem pletykálok és nem rágalmazok, csak tényeket közlök – végül is mindenkinek joga van tudni, milyen ember valójában.",
+      "selfDeceptionShields": [
+        {
+          "attitude": "🕊️ Kegyes / Lelki köntös",
+          "monologue": "Csak azért mesélem el neked ezt a bizalmas dolgot róla, hogy célzottan és pontosan tudj imádkozni az életéért."
+        },
+        {
+          "attitude": "🛡️ Védelmező / Gondoskodó attitűd",
+          "monologue": "Szeretlek annyira, hogy megvédjelek tőle – jobb, ha tudod, mire képes, mielőtt még naivan megbízol benne."
+        },
+        {
+          "attitude": "⚖️ Áldozati / Tehermegosztó szerep",
+          "monologue": "Muszáj volt ezt valakivel kibeszélnem, mert egyedül már nem bírom cipelni ezt a lelki terhet, amit az ő viselkedése okoz."
+        },
+        {
+          "attitude": "🧠 Racionális / Tényközlő hozzáállás",
+          "monologue": "Én nem pletykálok és nem rágalmazok, csak tényeket közlök – végül is mindenkinek joga van tudni, milyen ember valójában."
+        }
+      ],
       "masterAndDisciplesSolution": {
         "jesusTeaching": {
           "quote": "Ha vétkezik atyádfia, menj el hozzá, intsd meg négyszemközt!",
@@ -1086,7 +1297,6 @@
         "Pletyka-megszakítás: ha valaki másról kezd rosszat mondani, kérdezd meg: 'És ezt vele is megbeszélted már?'"
       ]
     }
-
   ],
   "triggers": [
     {
