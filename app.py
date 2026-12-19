@@ -51,6 +51,73 @@ HEALTHY_REALITY_CASES = [
         "explanation": "A józan tervezés és tartalékolás (Példabeszédek 21:20) nem aggodalmaskodás vagy kapzsiság, ha békesség és hála kíséri."
     }
 ]
+# Szellemi dimenzió és hadviselés (Efézus 6:12) a 16 kísértéshez
+SPIRITUAL_WARFARE_MAP = {
+    "kevelyseg": {
+        "tactic": "A 'Saját trón' megtévesztése (Ézsaiás 14:13–14): elszigetel a kegyelemtől és a testvéri korrekciótól, mert azt suttogja, hogy nincs szükséged senkire.",
+        "weapon": "Tudatos megalázkodás Isten hatalmas keze alatt (1Péter 5:5–6), dicsőítés (a fókusz áthelyezése Istenre) és mások szolgálata."
+    },
+    "paraznasag": {
+        "tactic": "A szentség megszentségtelenítése és a 'Szégyen-vádolás' lánca (Jelenések 12:10): előbb elhiteti, hogy ártalmatlan, utána pedig bűntudattal bénít meg, hogy ne merj Isten elé állni.",
+        "weapon": "Menekülés (1Korinthus 6:18), a szem szövetsége (Jób 31:1), megvallás világosságban (1János 1:7) és Krisztus vérének megváltó ereje."
+    },
+    "kapzsisag": {
+        "tactic": "A Mammon szelleme (Máté 6:24): hamis biztonságérzetet és 'isteni' gondoskodást ígér a pénz által, miközben aláássa az Atyába vetett bizalmat.",
+        "weapon": "Bőkezű, önkéntes adakozás (megtöri a Mammon hatalmát) és az Isten országának elsőbbsége (Máté 6:33)."
+    },
+    "harag": {
+        "tactic": "'Helyet adni az ördögnek' (Efézus 4:26–27): a jogosnak tűnő indulatot keserűséggé és gyűlöletté mélyíti, amely megmérgezi a közösséget (Zsidók 12:15).",
+        "weapon": "Azonnali megbocsátás döntése (Máté 6:14–15), áldás mondása a másikra és a bosszú átadása Istennek (Róma 12:19)."
+    },
+    "irigység": {
+        "tactic": "A 'Gonosz szem' (Máté 20:15) és lázadás Isten szuverenitása ellen: elhiteti, hogy Isten fukar veled, és mások áldása tőled vesz el.",
+        "weapon": "Hálaadás a saját elhívásodért és tudatos közbenjáró imádság azért, akire irigy vagy."
+    },
+    "torkossag": {
+        "tactic": "A testi vágyak uralma a szellem felett (Filippi 3:19): a lelki éhséget testi pótszerekkel tompítja el, hogy elaltassa a szellemi éberséget.",
+        "weapon": "Böjt és imádság (Máté 17:21) – a test alárendelése a Szentlélek vezetésének."
+    },
+    "restseg": {
+        "tactic": "A 'Bénultság és Kábulat' szelleme (Ézsaiás 29:10): elrabolja a szellemi éberséget, elhiteti, hogy a tetteidnek nincs súlya, és elásatja a talentumaidat.",
+        "weapon": "Ébredés és virrasztás (Efézus 5:14), az Ige hangos kimondása és azonnali engedelmesség az apró lépésekben."
+    },
+    "kepmutatas": {
+        "tactic": "A 'Vallásos álarc' (2Timóteus 3:5): megőrzi a kegyesség látszatát, de megtagadja annak belső átformáló erejét, elzárva a valódi gyógyulástól.",
+        "weapon": "Bűnvallás egymásnak (Jakab 5:16) – a sötétségben rejtegetett dolgok világosságra hozása megtöri az ellenség hatalmát."
+    },
+    "hazugsag": {
+        "tactic": "A 'Hazugság atyjának' (János 8:44) közvetlen eszköze: párhuzamos valóságot épít, amelyben az ember elszakad az Igazság Szellemétől.",
+        "weapon": "Az igazság öve (Efézus 6:14) – radikális őszinteség Isten és ember előtt, az elhallgatások azonnali korrekciója."
+    },
+    "balvanyimadas": {
+        "tactic": "A figyelem és imádat eltérítése (1Korinthus 10:20): minden olyan dolog mögött, ami Isten helyére lép, szellemi kötődés és rabság alakul ki.",
+        "weapon": "A bálványok lerombolása (böjt a képernyőtől/tárgytól) és a szív trónjának visszaadása Krisztusnak."
+    },
+    "aggodalmaskodas": {
+        "tactic": "A 'Félelem szelleme' (2Timóteus 1:7): jövőbeli hazugságokkal és hamis próféciákkal bénítja meg a hitet, hogy ne tudj a jelenben szolgálni.",
+        "weapon": "A hit pajzsa (Efézus 6:16) és a hálaadó imádság (Filippi 4:6–7), amely Isten békességével őrzi meg a szívet és az elmét."
+    },
+    "manipulacio": {
+        "tactic": "A 'Kontroll és Jézabel-szellem' (Jelenések 2:20): Isten Szelleme helyett félelemmel, bűntudatkeltéssel és lelki nyomással próbál uralkodni mások szabad akaratán.",
+        "weapon": "A szabadság tisztelete (2Korinthus 3:17), imádság a másikért (irányítás helyett) és szellemi megkülönböztetés."
+    },
+    "csalas_sikkasztas": {
+        "tactic": "A 'Tolvaj' (János 10:10) mentalitása: elhiteti, hogy az áldás megszerzéséhez meg kell kerülni Isten törvényeit és a becsületes munkát.",
+        "weapon": "Zákeus-féle jóvátétel (Lukács 19:8) és a tisztességes sáfárság helyreállítása."
+    },
+    "korrupcio": {
+        "tactic": "A sötétség fejedelemségei (Efézus 6:12): a hatalmi pozíciókon keresztül rendszerszintű igazságtalanságot és vakságot épít ki.",
+        "weapon": "Feddhetetlenség, az ajándékok/kivételezések elutasítása és az igazság nyílt képviselete."
+    },
+    "eroszak_bantalmazas": {
+        "tactic": "A 'Gyilkos' szelleme (János 8:44): az Isten képmására teremtett ember méltóságának megtörése és megfélemlítése.",
+        "weapon": "A békesség evangéliuma (Efézus 6:15), szelídség (Galata 5:22–23) és az erőszakos minták megtörése Krisztusban."
+    },
+    "ragalmazas_karaktergyilkossag": {
+        "tactic": "A 'Vádló' (Diabolosz – szétdobáló) működése: a nyelvet a pokol tüzével gyújtja fel (Jakab 3:6), hogy szétszakítsa a testvéri egységet.",
+        "weapon": "A nyelv megfékezése, áldó beszéd (Efézus 4:29) és a Máté 18:15 szerinti négyszemközti tisztázás."
+    }
+}
 
 # Segédfüggvény a pajzsok egységes lekéréséhez (visszafelé is kompatibilis)
 def get_shields(item):
