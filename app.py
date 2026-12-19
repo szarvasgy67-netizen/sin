@@ -659,9 +659,54 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             if next_char_btn:
                 st.session_state.char_quiz = random.choice(BIBLICAL_CHARACTERS)
                 st.rerun()
-    
-            # 1. MÓD: BIBLIAI -> MODERN
-                mode_ai = st.radio(
+
+    # --- TAB 3: AI MODERN PÁRHUZAM & EXTRA BIBLIAI KARAKTER LEKÉRDEZŐ ---
+    with tab3:
+        st.write("Vess össze bibliai és modern karaktereket, és tárd fel a **szellemi, pszichés és döntési lépcsőfokokat**!")
+
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+        if not api_key:
+            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...")
+
+        if not api_key:
+            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon megjelent mezőbe!")
+        else:
+            from google import genai
+            client = genai.Client(api_key=api_key)
+
+            def generate_with_fallback(prompt_text):
+                candidate_models = [
+                    "gemini-3-flash-preview",
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-pro-preview",
+                    "gemini-3.1-pro-preview",
+                    "gemini-2.5-flash",
+                    "gemini-2.5-pro"
+                ]
+                try:
+                    for m in client.models.list():
+                        m_name = m.name.replace("models/", "")
+                        if "gemini" in m_name and m_name not in candidate_models:
+                            if any(tag in m_name for tag in ["flash", "pro"]) and "embedding" not in m_name:
+                                candidate_models.append(m_name)
+                except Exception:
+                    pass
+
+                last_error = None
+                for model_name in candidate_models:
+                    try:
+                        resp = client.models.generate_content(
+                            model=model_name,
+                            contents=prompt_text
+                        )
+                        return resp.text, model_name
+                    except Exception as e:
+                        last_error = e
+                        continue
+
+                raise RuntimeError(f"Egyik Gemini modell sem volt elérhető. Utolsó hiba: {last_error}")
+
+            mode_ai = st.radio(
                 "Válassz elemzési irányt:",
                 [
                     "🔄 Bibliai karakter → Modern archetípus",
@@ -671,6 +716,7 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                 horizontal=True
             )
 
+            # 1. MÓD: BIBLIAI -> MODERN
             if mode_ai == "🔄 Bibliai karakter → Modern archetípus":
                 char_options = {f"{c['name']} ({c['level']}/10)": c for c in BIBLICAL_CHARACTERS}
                 selected_char_label = st.selectbox("Válassz bibliai karaktert:", list(char_options.keys()))
