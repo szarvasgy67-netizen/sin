@@ -897,17 +897,24 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
             if st.button("3 hang szétválasztása 🕊️🧭🐍", type="primary") and user_action:
                 with st.spinner("A három válaszforrás szétválasztása folyamatban..."):
-                    prompt = f"""
-                    Te egy érett keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
-                    A felhasználó megadott egy konkrét cselekvést vagy élethelyzetet. A feladatod, hogy megmutasd, milyen három különböző belső válasz/hang érkezhet erre a helyzetre:
 
-                    Cselekvés / Helyzet: {user_action}
+                    prompt = f"""
+                    Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
+                    A felhasználó megadott egy konkrét cselekvést, belső gondolatot vagy egy helyzet megértésére irányuló reflexiót.
+
+                    KÖTELEZŐ TEOLÓGIAI ALAPELV (A Jézusi határvonal):
+                    - A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16; János 7:24) – azaz a tanítások, gyümölcsök, hatalmi vagy pszichés mechanizmusok megvizsgálása az Írások és a valóság fényében – NEM ítélkezés, hanem bibliai kötelesség és éberség!
+                    - Az **ítélkezés** (Máté 7:1; 1Kor 4:5; Jakab 4:12) az emberi szív végső kárhoztatása és az üdvösség/kárhozat feletti döntés, ami kizárólag Isten privilégiuma.
+                    - Soha ne nevezd a béreai vizsgálódást vagy a káros mintázatok megértését ítélkezésnek! Támogasd a felhasználó józan tisztánlátását, miközben segítesz megőrizni a belső békéjét.
+
+                    Cselekvés / Helyzet / Gondolat: {user_action}
 
                     Add meg a választ pontosan ebben a 3 blokkban, gyakorlatias, bibliailag hű és léleképítő stílusban:
-                    1. **🕊️ A Szent Szellem válasza (Meggyőzés, igazság és helyreállítás):** (Mit mond Isten Szelleme erre a helyzetre? Ha bűn történt, hogyan hív bűnbánatra és rendezésre megszégyenítés nélkül; ha helyes határhúzás történt, hogyan erősít meg békességgel? Adj hozzá 1-2 pontos bibliai igét!)
-                    2. **🧭 A Lelkiismeret válasza (A belső jelzőrendszer):** (Hogyan reagál az emberi lelkiismeret? Mutass rá arra is, hogy ha valaki törvénykező vagy perfekcionista háttérből jön, hogyan torzulhat el a lelkiismeret jelzése!)
-                    3. **🐍 A Démoni befolyás válasza (Vádolás, önigazolás vagy megtévesztés):** (Hogyan próbálja a sötétség kihasználni ezt a helyzetet – akár hamis önigazolással, akár bénító vádolással és elszigeteléssel –, és hogyan kell ezt azonnal visszautasítani?)
+                    1. **🕊️ A Szent Szellem válasza (Béreai tisztánlátás, igazság és szabadság):** (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a gyümölcsök felismerését, miközben szabaddá tesz a félelemtől és békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
+                    2. **🧭 A Lelkiismeret válasza (A belső jelzőrendszer):** (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy a béreai vizsgálódás ne forduljon át végtelen rágódásba vagy hamis bűntudatba.)
+                    3. **🐍 A Démoni befolyás válasza (Hamis vádolás vagy keserűség):** (Hogyan próbálja a sötétség kihasználni ezt a helyzetet – akár azzal, hogy a béreai vizsgálódásra rásüti az „ítélkezés” bélyegét és hamis bűntudatot kelt, akár azzal, hogy keserűségbe és megszállott rágódásba húzza vissza a szívet –, és hogyan kell ezt azonnal visszautasítani?)
                     """
+
                     try:
                         models_to_try = [
                             "gemini-3.1-flash-lite",
