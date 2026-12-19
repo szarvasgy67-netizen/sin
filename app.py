@@ -1047,7 +1047,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     (Hogyan erősíti meg Isten Szelleme a józan vizsgálódást és a szabadságot, miközben békességet ad? Adj hozzá 1-2 pontos bibliai igét!)
 
                     ### 2. 🧭 A Lelkiismeret válasza (A belső jelzőrendszer)
-                    (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a határok meghúzásában, és mire figyeljen a felhasználó, hogy ne csússzon át hamis bűntudatba vagy rágódásba.)
+                    (Hogyan reagál az emberi lelkiismeret? Mutass rá, hogyan segít a lelkiismeret a határok meghúzásában, és mire figyeljen a felhasználó, hogy ne csússzon át hamis bűntudatba vagy rágódásba.)
 
                     ### 3. 🐍 A Démoni befolyás 4 arca (Ellentmondásos támadások)
                     Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
@@ -1065,11 +1065,8 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely mindkét felet figyelembe veszi"}}
                     ```
                     """
+                    try:
 
-
-                    KÖTELEZŐ TEOLÓGIAI ALAPELV (A Jézusi határvonal):
-                    - A **béreai vizsgálódás** (ApCsel 17:11; 1Thessz 5:21; Máté 7:16; János 7:24) – azaz a tanítások, gyümölcsök, hatalmi vagy pszichés mechanizmusok megvizsgálása az Írások és a valóság fényében – NEM ítélkezés, hanem bibliai kötelesség és éberség!
-                    - Az **ítélkezés** (Máté 7:1; 1Kor 4:5; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
 
                     Cselekvés / Helyzet / Gondolat: {user_action}
                     {slider_context}
