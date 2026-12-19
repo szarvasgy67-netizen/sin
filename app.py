@@ -993,7 +993,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
         else:
             st.error(f"📊 **Pozíció: +{balance_val} (Erős jobb oldali szélsőség)**\n\n{s_data['right_extreme']}")
 
-
     # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
     with tab_v2:
         st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát, a **Harmónia Pontját**, és elhelyezi a helyzetedet az **Erény-Egyensúly Csúszkán**!")
@@ -1074,13 +1073,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely a helyszínt és mindkét felet figyelembe veszi"}}
                     ```
                     """
-
-
-                    Választható erénypárok pontos nevei: {available_pairs}
-                    ```json
-                    {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, amely mindkét felet figyelembe veszi"}}
-                    ```
-                    """
                     try:
                         models_to_try = [
                             "gemini-3.1-flash-lite",
@@ -1128,7 +1120,6 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                             if slider_eval and "score" in slider_eval:
                                 new_score = int(max(-50, min(50, slider_eval.get("score", 0))))
                                 st.session_state.ai_linked_slider = round(new_score / 5) * 5
-
                         else:
                             st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
