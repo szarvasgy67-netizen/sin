@@ -996,7 +996,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
     # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
     with tab_v2:
-        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát és a **Harmónia Pontját**!")
+        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja a három válaszforrást, a 4 démoni taktikát, a **Harmónia Pontját**, és elhelyezi a helyzetedet az **Erény-Egyensúly Csúszkán**!")
 
         api_key = st.secrets.get("GEMINI_API_KEY", "")
         if not api_key:
@@ -1006,15 +1006,25 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
             st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon!")
         else:
             from google import genai
+            import re
             client = genai.Client(api_key=api_key)
+
+            # Az 1. fülön beállított csúszka kontextusának kiolvasása (ha már használta)
+            prev_pair = st.session_state.get("selected_slider_pair_key", None)
+            prev_val = st.session_state.get("virtue_balance_slider", None)
+            slider_context = ""
+            if prev_pair and prev_val is not None:
+                st.caption(f"🔗 Összekötve az 1. fül csúszkájával: **{prev_pair}** (aktuális pozíció: `{prev_val}`)")
+                slider_context = f"\nA felhasználó az 1. fülön ezt az erénypárt és pozíciót állította be: {prev_pair} -> {prev_val} (-50 = bal szélsőség, 0 = Krisztusi szintézis, +50 = jobb szélsőség)."
 
             user_action = st.text_area(
                 "Írd le a cselekvést vagy a helyzetet:",
                 placeholder="Írd ide a konkrét cselekvést, helyzetet vagy belső vívódást..."
             )
 
-            if st.button("3 hang szétválasztása & Harmónia Pontja 🕊️⚖️", type="primary") and user_action:
-                with st.spinner("A válaszforrások és a Harmónia Pontjának elemzése folyamatban..."):
+            if st.button("3 hang szétválasztása & Csúszka-kiértékelés 🕊️🎚️", type="primary") and user_action:
+                with st.spinner("A válaszforrások, a Harmónia Pontja és az egyensúlyi pozíció elemzése..."):
+                    available_pairs = list(VIRTUE_SLIDERS.keys())
                     prompt = f"""
                     Te egy érett, empatikus keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
                     A felhasználó megadott egy konkrét cselekvést, belső gondolatot vagy egy helyzet megértésére irányuló reflexiót.
@@ -1024,6 +1034,7 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                     - Az **ítélkezés** (Máté 7:1; 1Kor 4:5; Jakab 4:12) az emberi szív végső kárhoztatása, ami kizárólag Isten privilégiuma.
 
                     Cselekvés / Helyzet / Gondolat: {user_action}
+                    {slider_context}
 
                     Add meg a választ pontosan ebben a struktúrában, gyakorlatias, bibliailag hű és léleképítő stílusban:
 
@@ -1035,13 +1046,19 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
 
                     ### 3. 🐍 A Démoni befolyás 4 arca (Ellentmondásos támadások)
                     Bontsd le pontosan erre a 4 bibliai taktikára, és mindegyikhez adj egy rövid, konkrét ellenállási mondatot:
-                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket – akár hamis önigazolással, akár a józan éberség 'lázadásként' való beállításával?)
-                    - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál szégyenbe zárni, megbélyegezni és elszigetelni Istentől vagy másoktól?)
-                    - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat, méltóságot vagy életkedvet kioltani – pl. gyűlölettel, keserűséggel vagy önpusztítással?)
-                    - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel vagy katasztrófa-gondolattal próbál megbénítani vagy kapkodó reakcióra kényszeríteni?)
+                    - **🎭 A Hazugság atyja (János 8:44 – A valóság torzítója):** (Hogyan próbálja elferdíteni a tényeket?)
+                    - **⚖️ A Vádló (Jelenések 12:10 – Az identitás támadója):** (Hogyan próbál szégyenbe zárni és elszigetelni?)
+                    - **🗡️ Az Embergyilkos (János 8:44; 10:10 – A romboló):** (Hogyan próbál kapcsolatokat, bizalmat vagy életkedvet kioltani?)
+                    - **😨 A Félelemkeltő (2Timóteus 1:7 – A pánikkeltő):** (Milyen fenyegetéssel próbál megbénítani vagy kapkodásra kényszeríteni?)
 
                     ### 4. ⚖️ A Harmónia Pontja (Békesség-szintézis – Kolossé 3:15)
-                    (Mutasd meg röviden, hogyan mondanak ellent egymásnak a fenti démoni támadások, és fogalmazz meg **egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést**, amely egyszerre őrzi meg a nyitott, szerető szívet és a bölcs határokat!)
+                    (Fogalmazz meg egyetlen tiszta, józan, békességet adó egyensúlyi álláspontot és gyakorlati lépést!)
+
+                    VÉGÜL a válasz legeslegvégére illessz be egyetlen JSON blokkot ebben a pontos formátumban, amely megmutatja, melyik erénypár érintett leginkább az alábbiak közül, és hol áll jelenleg a felhasználó a -50 és +50 közötti skálán (0 = tökéletes Krisztusi szintézis, -50 = bal szélsőség, +50 = jobb szélsőség):
+                    Választható erénypárok pontos nevei: {available_pairs}
+                    ```json
+                    {{"pair": "pontos név a fenti listából", "score": 0, "reason": "1 mondatos indoklás, miért ezen a ponton áll a mutató"}}
+                    ```
                     """
                     try:
                         models_to_try = [
@@ -1073,12 +1090,70 @@ elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
                                 continue
 
                         if res_text:
-                            st.caption(f"🤖 Felhasznált modell: `{used_m}`")
-                            st.markdown(res_text)
+                            # JSON kinyerése a válasz végéről a csúszka beállításához
+                            slider_eval = None
+                            json_match = re.search(r"```json\s*(\{.*?\})\s*```", res_text, re.DOTALL)
+                            if json_match:
+                                try:
+                                    slider_eval = json.loads(json_match.group(1))
+                                except Exception:
+                                    slider_eval = None
+                                clean_text = res_text[:json_match.start()].strip()
+                            else:
+                                clean_text = res_text
+
+                            st.session_state.ai_voice_result = clean_text
+                            st.session_state.ai_voice_model = used_m
+                            st.session_state.ai_slider_eval = slider_eval
                         else:
                             st.error(f"❌ Egyik modell sem válaszolt. Utolsó hiba részletei: {last_err}")
                     except Exception as err:
                         st.error(f"❌ Váratlan hiba történt: {err}")
+
+            # Eredmény és az összekötött interaktív csúszka megjelenítése
+            if "ai_voice_result" in st.session_state and st.session_state.ai_voice_result:
+                st.caption(f"🤖 Felhasznált modell: `{st.session_state.get('ai_voice_model', '')}`")
+                st.markdown(st.session_state.ai_voice_result)
+
+                s_eval = st.session_state.get("ai_slider_eval")
+                if s_eval and s_eval.get("pair") in VIRTUE_SLIDERS:
+                    st.divider()
+                    st.markdown("### 🎚️ Helyzeted az Erény-Egyensúly Csúszkán (Élő Kiértékelés)")
+                    matched_pair = s_eval["pair"]
+                    ai_score = int(max(-50, min(50, s_eval.get("score", 0))))
+                    ai_score = round(ai_score / 5) * 5  # 5-ös lépésközre kerekítés
+
+                    st.info(f"**Érintett erénypár:** {matched_pair}\n\n**AI diagnózis a pozíciódról (`{ai_score}`):** {s_eval.get('reason', '')}")
+
+                    p_data = VIRTUE_SLIDERS[matched_pair]
+                    c_a1, c_a2, c_a3 = st.columns([2, 1, 2])
+                    with c_a1:
+                        st.caption(f"⬅️ **-50:** {p_data['left_name']}")
+                    with c_a2:
+                        st.caption("🎯 **0:** Krisztusi Szintézis")
+                    with c_a3:
+                        st.caption(f"**+50:** {p_data['right_name']} ➡️")
+
+                    interactive_val = st.slider(
+                        "Próbáld ki a csúszka mozgatását a Krisztusi szintézis (0) irányába:",
+                        min_value=-50,
+                        max_value=50,
+                        value=ai_score,
+                        step=5,
+                        key="ai_linked_slider"
+                    )
+
+                    if interactive_val <= -25:
+                        st.error(f"📊 **Aktuális állás: {interactive_val}**\n\n{p_data['left_extreme']}")
+                    elif -25 < interactive_val < -10:
+                        st.warning(f"📊 **Aktuális állás: {interactive_val}**\n\n{p_data['left_warn']}")
+                    elif -10 <= interactive_val <= 10:
+                        st.success(f"📊 **Aktuális állás: {interactive_val} (Harmónia Pontja)**\n\n{p_data['synthesis']}")
+                    elif 10 < interactive_val < 25:
+                        st.warning(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_warn']}")
+                    else:
+                        st.error(f"📊 **Aktuális állás: +{interactive_val}**\n\n{p_data['right_extreme']}")
+
 
 
 # --- 7. MODUL: RÁGÓDÁS & KESERŰSÉG KALKULÁTOR ---
