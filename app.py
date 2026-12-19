@@ -598,6 +598,41 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             from google import genai
             client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
+            def generate_with_fallback(prompt_text):
+                # Későbbi és stabil modellek prioritási listája
+                candidate_models = [
+                    "gemini-3-flash-preview",
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-pro-preview",
+                    "gemini-3.1-pro-preview",
+                    "gemini-2.5-flash",
+                    "gemini-2.5-pro"
+                ]
+
+                # Élőben elérhető modellek hozzáfűzése tartalékként a fiókból
+                try:
+                    for m in client.models.list():
+                        m_name = m.name.replace("models/", "")
+                        if "gemini" in m_name and m_name not in candidate_models:
+                            if any(tag in m_name for tag in ["flash", "pro"]) and "embedding" not in m_name:
+                                candidate_models.append(m_name)
+                except Exception:
+                    pass
+
+                last_error = None
+                for model_name in candidate_models:
+                    try:
+                        resp = client.models.generate_content(
+                            model=model_name,
+                            contents=prompt_text
+                        )
+                        return resp.text, model_name
+                    except Exception as e:
+                        last_error = e
+                        continue
+
+                raise RuntimeError(f"Egyik Gemini modell sem volt elérhető. Utolsó hiba: {last_error}")
+
             mode_ai = st.radio(
                 "Válassz funkciót:",
                 [
@@ -629,11 +664,12 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         3. Írd le, mi a modern ember számára a konkrét **kilépési pont / vészfék** ezen a szinten.
                         Legyél lényegre törő, mély és gyakorlatias.
                         """
-                        response = client.models.generate_content(
-                            model="gemini-2.5-flash",
-                            contents=prompt
-                        )
-                        st.markdown(response.text)
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
 
             else:
                 custom_char = st.text_input(
@@ -655,8 +691,10 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         - **Az Önámítás Pajzsa:** (mi lehetett a belső monológja / kifogása)
                         - **Kimenetel és Fordulópont:** (hogyan tért meg vagy miért keményedett meg, és mi a tanulság a mai hívők számára)
                         """
-                        response = client.models.generate_content(
-                            model="gemini-2.5-flash",
-                            contents=prompt
-                        )
-                        st.markdown(response.text)
+                        try:
+                            result_text, used_model = generate_with_fallback(prompt)
+                            st.caption(f"🤖 Felhasznált modell: `{used_model}`")
+                            st.markdown(result_text)
+                        except Exception as err:
+                            st.error(f"❌ Hiba történt a generálás során: {err}")
+
