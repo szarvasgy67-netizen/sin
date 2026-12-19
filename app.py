@@ -675,20 +675,20 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
             client = genai.Client(api_key=api_key)
 
             def generate_with_fallback(prompt_text):
-                        models_to_try = [
-                            "gemini-3.1-flash-lite",
-                            "gemini-3.1-flash-lite-preview",
-                            "gemini-3-flash",
-                            "gemini-3-flash-preview",
-                            "gemini-3.1-pro",
-                            "gemini-3.1-pro-preview",
-                            "gemini-3-pro-preview"
-                        ]
+                candidate_models = [
+                    "gemini-3.1-flash-lite",
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-flash",
+                    "gemini-3-flash-preview",
+                    "gemini-3.1-pro",
+                    "gemini-3.1-pro-preview",
+                    "gemini-3-pro-preview"
+                ]
 
                 try:
                     for m in client.models.list():
                         m_name = m.name.replace("models/", "")
-                        if "gemini" in m_name and m_name not in candidate_models:
+                        if "gemini" in m_name and "2.5" not in m_name and m_name not in candidate_models:
                             if any(tag in m_name for tag in ["flash", "pro"]) and "embedding" not in m_name:
                                 candidate_models.append(m_name)
                 except Exception:
@@ -707,6 +707,7 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                         continue
 
                 raise RuntimeError(f"Egyik Gemini modell sem volt elérhető. Utolsó hiba: {last_error}")
+
 
             mode_ai = st.radio(
                 "Válassz elemzési irányt:",
