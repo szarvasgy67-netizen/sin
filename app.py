@@ -137,7 +137,8 @@ if menu == "📚 Kísértés Katalógus":
                     score = sum([q1, q2, q3])
                     if score == 3:
                         st.success("✅ **Jogos igazságérzet / Egészséges határhúzás:** Ez nem bűn! A tények kimondása szeretettel és józansággal bibliai kötelesség (Efézus 4:15; Máté 18:15).")
-                    elif score in:
+                    elif score in (1, 2):
+
                         st.warning("⚠️ **Vegyes állapot:** A helyzet valós lehet, de az indulat vagy a módszer már csúszik át önigazolásba. Érdemes előbb megnyugodni.")
                     else:
                         st.info("Jelöld be a fenti állításokat, ha igazak a jelenlegi helyzetedre!")
