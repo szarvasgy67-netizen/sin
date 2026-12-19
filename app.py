@@ -133,7 +133,6 @@ st.markdown("*A kísértések anatómiája: hormonális csapdák, modern digitá
 st.divider()
 
 # Oldalsáv (Navigáció és Szűrők)
-st.sidebar.header("🔍 Navigáció & Szűrés")
 menu = st.sidebar.radio(
     "Válassz modult:",
     [
@@ -141,7 +140,8 @@ menu = st.sidebar.radio(
         "🗺️ Vizuális Folyamatábra",
         "🚨 SOS Vészhelyzeti Megszakító",
         "🎭 Önámítás-Detektor Kvíz",
-        "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek"
+        "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek",
+        "🕊️ Hang-Megkülönböztető Iránytű"
     ]
 )
 
@@ -815,3 +815,111 @@ elif menu == "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek":
                             st.markdown(result_text)
                         except Exception as err:
                             st.error(f"❌ Hiba történt a generálás során: {err}")
+# --- 6. MODUL: HANG-MEGKÜLÖNBÖZTETŐ IRÁNYTŰ ---
+elif menu == "🕊️ Hang-Megkülönböztető Iránytű":
+    st.subheader("🕊️ Kinek a hangját hallod? – Szent Szellem, Lelkiismeret vagy Démoni befolyás")
+    st.markdown("*Egyetlen cselekvésre vagy élethelyzetre három teljesen eltérő belső reakció érkezhet. Tanuld meg felismerni a forrást (1János 4:1; Róma 8:1).*")
+
+    VOICE_SCENARIOS = {
+        "😔 Elbuktál egy visszatérő kísértésben": {
+            "action": "Megint ugyanabba a bűnbe estél bele, amiből már sokszor meg akartál szabadulni.",
+            "holy_spirit": "🕊️ **Szent Szellem (Meggyőzés és Helyreállítás):** „Ez a tett nem méltó ahhoz, akivé Krisztusban tettelek. Valld meg őszintén, zárd be a kiskaput, és állj fel – az én kegyelmem elég neked.” *(1János 1:9; 2Korinthus 12:9)*",
+            "conscience": "🧭 **Lelkiismeret (Jelzőrendszer):** „Átléptél egy határt, amit helytelennek tartasz. Belső feszültséget érzel, amíg nem rendezed a dolgot.” *(Róma 2:15)*",
+            "demonic": "🐍 **Démoni befolyás (Vádolás és Kárhoztatás):** „Te egy reménytelen, képmutató keresztény vagy! Ne is merj most imádkozni vagy közösségbe menni, Istennek már elege van belőled.” *(Jelenések 12:10)*"
+        },
+        "🗣️ Türelmetlen és bántó voltál valakivel": {
+            "action": "Feszült voltál, és kemény, bántó szavakat vágtál egy családtagod vagy testvéred fejéhez.",
+            "holy_spirit": "🕊️ **Szent Szellem:** „A szavaiddal fájdalmat okoztál. Menj oda hozzá még ma, kérj tőle bocsánatot alázattal, és építsd fel, amit leromboltál.” *(Máté 5:23–24; Efézus 4:29)*",
+            "conscience": "🧭 **Lelkiismeret:** „Ez a hangnem nem volt igazságos és nem tükrözte az értékrendedet. Nyugtalan vagy, amíg elnézést nem kérsz.”",
+            "demonic": "🐍 **Démoni befolyás (Kettős csapda):** Először önigazolással támad: *„Megérdemelte, különben nem ért belőle!”* Ha ez nem működik, szégyennel bénít: *„Te alkalmatlan vagy bármilyen kapcsolatra.”*"
+        },
+        "🛌 Fáradt vagy, és nemet mondasz egy szolgálatra": {
+            "action": "Kimerült vagy testileg és lelkileg, ezért nemet mondasz egy újabb feladatra, hogy pihenj.",
+            "holy_spirit": "🕊️ **Szent Szellem:** „A test a Szentlélek temploma. A pihenés és a csendesség nem önzés, hanem a bölcs sáfárság része – nálam megnyugvást találsz.” *(Márk 6:31; Zsoltárok 23:2)*",
+            "conscience": "🧭 **Lelkiismeret (Ha törvénykező közegből jössz):** Ha gyerekkorodban azt tanultad, hogy csak akkor vagy értékes, ha mindig teljesítesz, a lelkiismereted tévesen bűntudatot jelezhet *(1Korinthus 8:7)*.",
+            "demonic": "🐍 **Démoni befolyás (Hamis bűntudat):** „Nézd, mások mennyit áldoznak, te meg csak lustálkodsz! Ha nemet mondasz, miattad fog szétesni a szolgálat.”"
+        },
+        "⚖️ Igazságtalanság ért a munkahelyeden vagy közösségben": {
+            "action": "Valaki méltatlanul bánt veled, vagy elvette az érdemedet mások előtt.",
+            "holy_spirit": "🕊️ **Szent Szellem:** „Látom, ami történt. Ne engedd, hogy a keserűség gyökeret verjen benned! Áldd meg őt, tisztázd a tényeket higgadtan, és az igazságszolgáltatást bízd rám.” *(Róma 12:19–21)*",
+            "conscience": "🧭 **Lelkiismeret:** „Ez a helyzet sérti az igazságérzetedet és a méltóságodat. Jelzi, hogy határt kell húznod.”",
+            "demonic": "🐍 **Démoni befolyás (Keserűség és Bosszú):** „Most azonnal vágj vissza, vagy meséld el mindenkinek, milyen aljas ember! Soha ne bocsáss meg neki, különben gyenge vagy.”"
+        }
+    }
+
+    tab_v1, tab_v2 = st.tabs(["📊 Szituációs Példák & Összehasonlítás", "🔍 Saját Cselekvés / Gondolat Szétszálazó (AI)"])
+
+    # --- TAB 1: SZITUÁCIÓS PÉLDÁK ---
+    with tab_v1:
+        selected_scene = st.selectbox("Válassz egy konkrét cselekvést / élethelyzetet:", list(VOICE_SCENARIOS.keys()))
+        scene = VOICE_SCENARIOS[selected_scene]
+
+        st.info(f"**📌 A cselekvés / helyzet:** {scene['action']}")
+
+        col_v1, col_v2, col_v3 = st.columns(3)
+        with col_v1:
+            st.success(scene["holy_spirit"])
+        with col_v2:
+            st.warning(scene["conscience"])
+        with col_v3:
+            st.error(scene["demonic"])
+
+        st.divider()
+        st.markdown("### 🧭 A 4 gyors megkülönböztető próba")
+        st.markdown("""
+        1. **Tett vagy Identitás?** A Szent Szellem konkrét tettet nevez meg és kiutat ad; a démoni vádolás a személyedet ítéli el és reménytelenséget kelt.
+        2. **Vonz vagy Elrejt?** A Szent Szellem Istenhez vonz (bűnvallásra indít); az ellenség elrejtőzésre kényszerít (mint Ádámot a fák közé).
+        3. **Békesség vagy Pánik?** A Szent Szellem józanságot ad; a démoni nyomás (és az adrenalin) kapkodásra, azonnali reakcióra sürget.
+        4. **A lelkiismeret kalibrálása:** A lelkiismeret tanult normák alapján működik, ezért tévedhet (túlzott bűntudat vagy tompaság) – mindig a Szentíráshoz kell igazítani.
+        """)
+
+    # --- TAB 2: SAJÁT CSELEKVÉS SZÉTSZÁLAZÓ (AI) ---
+    with tab_v2:
+        st.write("Írj le egy **konkrét cselekvést, döntést vagy belső gondolatot**, és az AI megmutatja, hogyan válaszol rá a három különböző forrás!")
+
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+        if not api_key:
+            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...", key="voice_api_key")
+
+        if not api_key:
+            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon!")
+        else:
+            from google import genai
+            client = genai.Client(api_key=api_key)
+
+            user_action = st.text_area(
+                "Írd le a cselekvést vagy a helyzetet (pl. 'Tegnap hazudtam a főnökömnek egy határidőről' vagy 'Úgy döntöttem, kilépek egy mérgező barátságból'):",
+                placeholder="Írd ide a konkrét cselekvést vagy belső vívódást..."
+            )
+
+            if st.button("3 hang szétválasztása 🕊️🧭🐍", type="primary") and user_action:
+                with st.spinner("A három válaszforrás szétválasztása folyamatban..."):
+                    prompt = f"""
+                    Te egy érett keresztény lelkigondozó, teológus és pszichológiai szakértő vagy.
+                    A felhasználó megadott egy konkrét cselekvést vagy élethelyzetet. A feladatod, hogy megmutasd, milyen három különböző belső válasz/hang érkezhet erre a helyzetre:
+
+                    Cselekvés / Helyzet: {user_action}
+
+                    Add meg a választ pontosan ebben a 3 blokkban, gyakorlatias, bibliailag hű és léleképítő stílusban:
+                    1. **🕊️ A Szent Szellem válasza (Meggyőzés, igazság és helyreállítás):** (Mit mond Isten Szelleme erre a helyzetre? Ha bűn történt, hogyan hív bűnbánatra és rendezésre megszégyenítés nélkül; ha helyes határhúzás történt, hogyan erősít meg békességgel? Adj hozzá 1-2 pontos bibliai igét!)
+                    2. **🧭 A Lelkiismeret válasza (A belső jelzőrendszer):** (Hogyan reagál az emberi lelkiismeret? Mutass rá arra is, hogy ha valaki törvénykező vagy perfekcionista háttérből jön, hogyan torzulhat el a lelkiismeret jelzése!)
+                    3. **🐍 A Démoni befolyás válasza (Vádolás, önigazolás vagy megtévesztés):** (Hogyan próbálja a sötétség kihasználni ezt a helyzetet – akár hamis önigazolással, akár bénító vádolással és elszigeteléssel –, és hogyan kell ezt azonnal visszautasítani?)
+                    """
+                    try:
+                        # Tartalékoló modellválasztás
+                        models_to_try = ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"]
+                        res_text, used_m = None, None
+                        for m_name in models_to_try:
+                            try:
+                                resp = client.models.generate_content(model=m_name, contents=prompt)
+                                res_text, used_m = resp.text, m_name
+                                break
+                            except Exception:
+                                continue
+                        if res_text:
+                            st.caption(f"🤖 Felhasznált modell: `{used_m}`")
+                            st.markdown(res_text)
+                        else:
+                            st.error("❌ Jelenleg egyik modell sem válaszolt.")
+                    except Exception as err:
+                        st.error(f"❌ Hiba történt: {err}")
