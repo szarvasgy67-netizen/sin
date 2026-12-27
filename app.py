@@ -164,7 +164,10 @@ menu = st.sidebar.radio(
         "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek",
         "🕊️ Hang-Megkülönböztető Iránytű",
         "🧮 Rágódás & Keserűség Kalkulátor"
-    ]
+        "⛓️ Átok & Áldás Metafizikai Iránytű",
+"🧬 Generációs Sémák & Szavak Pszichológiája",
+
+     ]
 )
 
 # --- 1. MODUL: KATALÓGUS ---
