@@ -241,7 +241,7 @@ def render():
 
                 # Beszélgetési előzmények összeállítása a promptba
                 history_text = "\n".join(
-                    [f"{'Felhasználó' if m['role'] == 'user' else 'Szakértő'}: {m['content']}" for m in st.session_state.schema_chat_history[-10:]]
+                    [f"{'Felhasználó' if m['role'] == 'user' else 'Szakértő'}: {m['content']}" for m in st.session_state.schema_chat_history[-30:]]
                 )
 
                 system_prompt = f"""
