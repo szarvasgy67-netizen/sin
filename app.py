@@ -156,6 +156,8 @@ st.divider()
 # Oldalsáv (Navigáció és Szűrők)
 menu = st.sidebar.radio(
     "Válassz modult:",
+menu = st.radio( # vagy st.selectbox / st.sidebar.radio
+    "Válassz modult:",
     [
         "📚 Kísértés Katalógus",
         "🗺️ Vizuális Folyamatábra",
@@ -163,11 +165,10 @@ menu = st.sidebar.radio(
         "🎭 Önámítás-Detektor Kvíz",
         "⚖️ 10-es Bűnszint-Mérő & Bibliai Karakterek",
         "🕊️ Hang-Megkülönböztető Iránytű",
-        "🧮 Rágódás & Keserűség Kalkulátor"
+        "🧮 Rágódás & Keserűség Kalkulátor",  # <--- Itt legyen vessző!
         "⛓️ Átok & Áldás Metafizikai Iránytű",
-"🧬 Generációs Sémák & Szavak Pszichológiája",
-
-     ]
+        "🧬 Generációs Sémák & Szavak Pszichológiája"
+    ]
 )
 
 # --- 1. MODUL: KATALÓGUS ---
