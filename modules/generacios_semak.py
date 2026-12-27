@@ -30,12 +30,13 @@ def render():
             "rewiring": "🛠️ **Kognitív & Bibliai újrahuzalozás:** Gyakorold a bűntudat nélküli nemet mondást. Az értéked Isten gyermekeként adott, nem a teljesítményedből fakad. *(Lukács 10:41–42)*"
         }
     }
-
-    tab_s1, tab_s2, tab_s3 = st.tabs([
-        "📚 Séma & Introjekció Katalógus + Identitás-Csúszka",
-        "✍️ AI Mondat- & Séma-Átkeretező Műhely",
-        "🎭 B-Klaszter Dinamikák & Generációs Örökség"
+    tab_s1, tab_s2, tab_s3, tab_s4 = st.tabs([
+        "📚 Séma & Introjekció Katalógus",
+        "✍️ AI Mondat-Átkeretező",
+        "🎭 B-Klaszter Dinamikák",
+        "💬 Mélyelemző Chat (AI)"
     ])
+
 
 
     with tab_s1:
@@ -176,3 +177,113 @@ def render():
             st.error(pd_data["generational_transfer"])
 
         st.success(pd_data["biblical_perspective"])
+    with tab_s4:
+        st.markdown("### 💬 Generációs Sémák, Kapcsolati Dinamikák & Lelkigondozói Chat")
+        st.caption("Beszélgess az AI-val egy családi mintáról, gyerekkori mondatról, vagy egy nehéz kapcsolati helyzetről (pl. nárcisztikus, borderline vagy manipulatív dinamika kezelése, határhúzás, bibliai perspektíva).")
+
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+        if not api_key:
+            api_key = st.sidebar.text_input("🔑 Gemini API kulcs:", type="password", placeholder="AIzaSy...", key="chat_schema_api_key")
+
+        if not api_key:
+            st.warning("⚠️ Add meg a `GEMINI_API_KEY` kulcsot a Streamlit Secrets-ben, vagy írd be a bal oldalsávon!")
+        else:
+            from google import genai
+            client = genai.Client(api_key=api_key)
+
+            # Beszélgetési előzmények inicializálása
+            if "schema_chat_history" not in st.session_state:
+                st.session_state.schema_chat_history = [
+                    {
+                        "role": "assistant",
+                        "content": "Szia! Itt nyugodtan kérdezhetsz bármilyen családi sémáról, gyerekkorban hallott mondatról, vagy akár egy nehéz (pl. nárcisztikus, borderline, manipulatív) kapcsolati helyzetről. Miről beszélgessünk?"
+                    }
+                ]
+
+            # Felső vezérlősáv: Kontextus jelzése + Beszélgetés törlése gomb
+            col_c1, col_c2 = st.columns([4, 1])
+            with col_c1:
+                active_schema = st.session_state.get("selected_schema_key", "")
+                active_pd = st.session_state.get("selected_pd_key", "")
+                st.caption("🧠 *Az asszisztens figyelembe veszi a sématerápia, a neurobiológia és a Szentírás alapelveit is.*")
+            with col_c2:
+                if st.button("🗑️ Új chat", use_container_width=True):
+                    st.session_state.schema_chat_history = [
+                        {
+                            "role": "assistant",
+                            "content": "Tiszta lappal indulunk! Milyen helyzetet, sémát vagy kérdést szeretnél átbeszélni?"
+                        }
+                    ]
+                    st.rerun()
+
+            # Görgethető chat-ablak
+            chat_container = st.container(height=420, border=True)
+            with chat_container:
+                for msg in st.session_state.schema_chat_history:
+                    with st.chat_message(msg["role"]):
+                        st.markdown(msg["content"])
+
+            # Üzenet beküldése (form-ot használunk, hogy szépen a fülön belül maradjon)
+            with st.form("schema_chat_form", clear_on_submit=True):
+                col_in1, col_in2 = st.columns([5, 1])
+                with col_in1:
+                    user_msg = st.text_input(
+                        "Üzenet:",
+                        placeholder="Írd ide a kérdésed vagy a helyzetet...",
+                        label_visibility="collapsed"
+                    )
+                with col_in2:
+                    send_btn = st.form_submit_button("Küldés ➤", type="primary", use_container_width=True)
+
+            if send_btn and user_msg.strip():
+                # Felhasználó üzenetének mentése
+                st.session_state.schema_chat_history.append({"role": "user", "content": user_msg.strip()})
+
+                # Beszélgetési előzmények összeállítása a promptba
+                history_text = "\n".join(
+                    [f"{'Felhasználó' if m['role'] == 'user' else 'Szakértő'}: {m['content']}" for m in st.session_state.schema_chat_history[-10:]]
+                )
+
+                system_prompt = f"""
+                Te egy empatikus, bölcs keresztény lelkigondozó, sématerápiás szemléletű szakértő és neurobiológiai tanácsadó vagy.
+                A felhasználóval a generációs sémák, a tekintélyszemélyek szavai, valamint a személyiség-dinamikák (nárcisztikus, borderline, hisztrionikus, antiszociális működés) és a bibliai szabadság témájában beszélgetsz.
+
+                IRÁNYELVEK:
+                1. Legyél közvetlen, meleg, támogató, de józan és tárgyilagos.
+                2. Ne diagnosztizálj senkit klinikai értelemben ('ő biztosan nárcisztikus'), hanem elemezd a **viselkedésmintákat és dinamikákat**.
+                3. Mindig védd a felhasználó méltóságát és bátorítsd az egészséges, bibliai határhúzásra (a keresztény megbocsátás nem egyenlő a bántalmazás eltűrésével!).
+                4. Válaszaid legyenek jól tagoltak, lényegretörőek (ne kisregény hosszúságúak, hiszen ez egy párbeszéd), és a végén tegyél fel 1 segítő, továbblendítő kérdést.
+
+                Eddigi beszélgetés:
+                {history_text}
+
+                Válaszolj a Felhasználó utolsó üzenetére!
+                """
+
+                models_to_try = [
+                    "gemini-3.1-flash-lite",
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-flash",
+                    "gemini-3-flash-preview",
+                    "gemini-3.1-pro",
+                    "gemini-3.1-pro-preview",
+                    "gemini-3-pro-preview"
+                ]
+
+                with st.spinner("Gondolkodom..."):
+                    res_text, last_err = None, None
+                    for m_name in models_to_try:
+                        try:
+                            resp = client.models.generate_content(model=m_name, contents=system_prompt)
+                            res_text = resp.text
+                            break
+                        except Exception as e:
+                            last_err = e
+                            continue
+
+                    if res_text:
+                        st.session_state.schema_chat_history.append({"role": "assistant", "content": res_text})
+                        st.rerun()
+                    else:
+                        st.error(f"❌ Egyik modell sem válaszolt: {last_err}")
+
