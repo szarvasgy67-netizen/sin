@@ -1303,4 +1303,13 @@ elif menu == "🧮 Rágódás & Keserűség Kalkulátor":
               2. **Külső bizalmi segítség:** Beszélj egy érett lelkigondozóval vagy keresztény szakemberrel, aki segít lezárni ezt a fejezetet.
               3. **Fókuszcsere (Filippi 4:8):** Tudatosan építs be új, alkotó célokat a napjaidba, hogy az agyad új idegpályákat építsen.
             """)
+# --- 8. MODUL: ÁTOK & ÁLDÁS METAFIZIKAI IRÁNYTŰ ---
+elif menu == "⛓️ Átok & Áldás Metafizikai Iránytű":
+    from modules import atok_metafizika
+    atok_metafizika.render()
+
+# --- 9. MODUL: GENERÁCIÓS SÉMÁK & SZAVAK PSZICHOLÓGIÁJA ---
+elif menu == "🧬 Generációs Sémák & Szavak Pszichológiája":
+    from modules import generacios_semak
+    generacios_semak.render()
 
