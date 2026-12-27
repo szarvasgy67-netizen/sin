@@ -31,10 +31,12 @@ def render():
         }
     }
 
-    tab_s1, tab_s2 = st.tabs([
+    tab_s1, tab_s2, tab_s3 = st.tabs([
         "📚 Séma & Introjekció Katalógus + Identitás-Csúszka",
-        "✍️ AI Mondat- & Séma-Átkeretező Műhely"
+        "✍️ AI Mondat- & Séma-Átkeretező Műhely",
+        "🎭 B-Klaszter Dinamikák & Generációs Örökség"
     ])
+
 
     with tab_s1:
         selected_schema = st.selectbox("Válassz egy vizsgálandó generációs vagy gyerekkori sémát:", list(SCHEMA_CATALOG.keys()))
@@ -131,3 +133,46 @@ def render():
                         st.markdown(res_text)
                     else:
                         st.error(f"❌ Egyik modell sem válaszolt: {last_err}")
+    with tab_s3:
+        st.markdown("### 🎭 Személyiség-dinamikák (B-klaszter) és a Generációs Sémák kapcsolata")
+        st.info("💡 **Fontos alapelv:** Ez az áttekintés nem klinikai diagnózisra vagy mások megbélyegzésére szolgál, hanem segít megérteni, hogyan alakulnak ki a mély gyermekkori túlélési páncélok, hogyan öröklődnek tovább a családban, és hogyan viszonyul mindehhez a bibliai felelősség és kegyelem *(Ezékiel 18:20; Efézus 4:22–24)*.")
+
+        PERSONALITY_DYNAMICS = {
+            "👑 Nárcisztikus dinamika (Grandiozitás és Szégyen-páncél)": {
+                "generational_root": "🌱 **Generációs gyökér:** Feltételekhez kötött szülői szeretet, megszégyenítés vagy éppen bálványozás. A kimondatlan családi szabály: *'Csak akkor vagy szerethető, ha különleges, erős és hibátlan vagy; a sebezhetőség megalázó.'*",
+                "neuro_defense": "🧠 **Idegrendszeri & Pszichés védekezés:** A mélyben húzódó elviselhetetlen szégyent egy grandiózus 'hamis én' takarja el. Az agy az empátiáért felelős területek (pl. elülső insula) csökkent aktivitásával és azonnali hárítással (projekció, gaslighting) védi magát a kritikától.",
+                "generational_transfer": "🔄 **Hogyan adódik tovább?** A nárcisztikus szülő a gyermekeit saját maga kiterjesztéseként kezeli. A gyermekből vagy ugyanilyen páncélt viselő nárcisztikus felnőtt lesz, vagy önfeladó, szorongó kódependens / borderline.",
+                "biblical_perspective": "✝️ **Bibliai tükör & Kiút:** A kevélység páncélja elszigetel a kegyelemtől *(Jakab 4:6)*. A gyógyulás első lépése a 'hamis én' halála és annak elfogadása, hogy Krisztusban nem kell tökéletesnek látszanunk ahhoz, hogy szeretve legyünk. *(Hozzátartozóknak: határozott határhúzás, nem szabad asszisztálni a manipulációhoz!)*"
+            },
+            "🌊 Borderline / Érzelmileg labilis dinamika (Elhagyatottság-pánik)": {
+                "generational_root": "🌱 **Generációs gyökér:** Érzelmileg érvénytelenítő, kiszámíthatatlan vagy bántalmazó családi közeg. A kimondatlan üzenet: *'A szeretet bizonytalan; bármikor elhagyhatnak, az érzéseid pedig túl sokak vagy rosszak.'*",
+                "neuro_defense": "🧠 **Idegrendszeri & Pszichés védekezés:** Túlpörgő amygdala (félelemközpont) és gyengébb prefrontális fék. Az idegrendszer az apró távolságtartást is életveszélyes elhagyásként éli meg, ami szélsőséges érzelmi viharokhoz és 'fekete-fehér' látásmódhoz (idealizálás vs. leértékelés) vezet.",
+                "generational_transfer": "🔄 **Hogyan adódik tovább?** A szülő érzelmi hullámvasútja miatt a gyermek koraérett 'gondozóvá' válik (parentifikáció), és megtanulja, hogy a kapcsolatok instabilak és fájdalmasak.",
+                "biblical_perspective": "✝️ **Bibliai tükör & Kiút:** A változás alapja az érzelemszabályozás tanulása (idegrendszeri megnyugtatás) és az identitás lehorgonyzása Isten változhatatlan hűségében, amely nem függ a pillanatnyi érzelmi viharoktól *(Zsidók 13:5; Zsoltárok 46:2–3)*."
+            },
+            "🎭 Hisztrionikus dinamika (Figyelem- és Megerősítés-kényszer)": {
+                "generational_root": "🌱 **Generációs gyökér:** Olyan család, ahol a gyermek csak akkor kapott figyelmet, ha látványosan viselkedett, produkálta magát, vagy ha krízis/dráma történt. Üzenet: *'Ha csendben vagy és önmagad vagy, láthatatlan és jelentéktelen maradsz.'*",
+                "neuro_defense": "🧠 **Idegrendszeri & Pszichés védekezés:** Folyamatos külső dopamin-keresés a környezet reakcióiból (teátrális érzelmek, drámázás, csábítás vagy állandó középpontba kerülés), mert a belső önértékelés üres.",
+                "generational_transfer": "🔄 **Hogyan adódik tovább?** A felszínes, érzelmileg túlfűtött kommunikáció miatt a következő generáció sem tanulja meg az őszinte, mély és csendes intimitást.",
+                "biblical_perspective": "✝️ **Bibliai tükör & Kiút:** Isten nem a külső látványt, hanem a szív rejtett emberét nézi *(1Péter 3:3–4; Máté 6:6)*. A szabadság ott kezdődik, amikor a felhasználó megtapasztalja, hogy a 'színfalak mögött', szereplés nélkül is teljes mértékben értékes."
+            },
+            "🧊 Antiszociális / Pszichopátiás dinamika (Érzelemmentes Kontroll)": {
+                "generational_root": "🌱 **Generációs gyökér:** Súlyos érzelmi elhanyagolás, kegyetlenség vagy olyan közeg, ahol a gyengeség azonnal büntetéssel járt (kiegészülve genetikai/temperamentumbeli hajlammal). Üzenet: *'A világ ragadozók és áldozatok harca; ne érezz semmit, használj ki másokat, mielőtt ők használnak ki téged!'*",
+                "neuro_defense": "🧠 **Idegrendszeri & Pszichés védekezés:** Az érzelmi empátiáért és a félelem-kondicionálásért felelős agyi hálózatok (amygdala, ventromediális prefrontális kéreg) alulműködése. A lelkiismeret elnémul, mások csupán eszközök a cél eléréséhez.",
+                "generational_transfer": "🔄 **Hogyan adódik tovább?** A hideg, manipuláló vagy erőszakos közeg mély traumákat és bizalmatlanságot hagy a gyermekekben, gyakran újratermelve az áldozat–elkövető dinamikát.",
+                "biblical_perspective": "✝️ **Bibliai tükör & Kiút:** A Biblia a 'megkeményedett, megbélyegzett lelkiismeret' állapotaként írja le *(1Timóteus 4:2; Efézus 4:19)*. Emberi erővel ez a legnehezebben áttörhető fal – csak Isten szuverén beavatkozása adhat új, érző szívet *(Ezékiel 36:26)*. Hozzátartozóként a legfontosabb a **zéró tolerancia és a biztonságos távolság**!"
+            }
+        }
+
+        selected_pd = st.selectbox("Válassz egy személyiség-dinamikát a generációs elemzéshez:", list(PERSONALITY_DYNAMICS.keys()))
+        pd_data = PERSONALITY_DYNAMICS[selected_pd]
+
+        st.warning(pd_data["generational_root"])
+
+        col_pd1, col_pd2 = st.columns(2)
+        with col_pd1:
+            st.info(pd_data["neuro_defense"])
+        with col_pd2:
+            st.error(pd_data["generational_transfer"])
+
+        st.success(pd_data["biblical_perspective"])
